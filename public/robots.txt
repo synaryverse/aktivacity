@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Block system files
+Disallow: /api/
+Disallow: /_next/
+Disallow: /404
+Disallow: /500
+
+# Optional: Block search or filter pages if they exist
+# Disallow: /search
+# Disallow: /*?*
+
+Sitemap: https://aktivacity.com/sitemap.xml
