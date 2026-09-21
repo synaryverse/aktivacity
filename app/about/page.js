@@ -256,8 +256,6 @@ export default function About() {
                     {/* Instagram Feed Section */}
                     <InstagramFeed />
 
-                    {/* About Testimonial */}
-                    <HomeTestimonial />
                 </div>
 
             </Layout>
