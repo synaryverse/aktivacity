@@ -197,7 +197,7 @@ export const contactCtaBlock = defineType({
     fields: [
         defineField({ name: 'heading', title: 'Heading', type: 'string', initialValue: 'Ready to Build Something Extraordinary?' }),
         defineField({ name: 'description', title: 'Description', type: 'text', initialValue: "Let's discuss your vision. Share your details, and our team will contact you to craft a personalized strategy for digital transformation." }),
-        defineField({ name: 'email', title: 'Support Email', type: 'string', initialValue: 'Hello@Aktivacity.Com' }),
+        defineField({ name: 'email', title: 'Support Email', type: 'string', initialValue: 'support@aktivacity.com' }),
         defineField({ name: 'buttonText', title: 'Button Text', type: 'string', initialValue: 'Get Started' }),
         defineField({ name: 'buttonLink', title: 'Button Link', type: 'string', initialValue: '/contact' })
     ]

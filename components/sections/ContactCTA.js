@@ -46,7 +46,7 @@ export default function ContactCTA({ data }) {
                                 </div>
                                 <div>
                                     <span className="d-block text-white opacity-50 mb-1">Email Us</span>
-                                    <h5 className="text-white mb-0">{data?.email || 'hello@aktivacity.com'}</h5>
+                                    <h5 className="text-white mb-0" style={{ textTransform: 'lowercase' }}>support@aktivacity.com</h5>
                                 </div>
                             </div>
                         </div>

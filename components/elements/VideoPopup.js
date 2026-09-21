@@ -1,11 +1,22 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 export default function VideoPopup({ style, videoUrl }) {
     const [isOpen, setOpen] = useState(false)
     
     // Apni local video ka path ya dynamic path
     const localVideoPath = videoUrl || "/A2.mp4"
+
+    useEffect(() => {
+        if (isOpen) {
+            document.body.style.overflow = 'hidden'
+        } else {
+            document.body.style.overflow = 'auto'
+        }
+        return () => {
+            document.body.style.overflow = 'auto'
+        }
+    }, [isOpen])
 
     return (
         <>
@@ -32,7 +43,7 @@ export default function VideoPopup({ style, videoUrl }) {
 
             {/* Custom Video Modal */}
             {isOpen && (
-                <div className="modal-overlay" style={{
+                <div className="modal-overlay" onClick={() => setOpen(false)} style={{
                     position: 'fixed',
                     top: 0,
                     left: 0,
@@ -44,7 +55,7 @@ export default function VideoPopup({ style, videoUrl }) {
                     justifyContent: 'center',
                     alignItems: 'center'
                 }}>
-                    <div className="modal-content" style={{
+                    <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{
                         position: 'relative',
                         width: '80%',
                         maxWidth: '800px'
@@ -59,23 +70,22 @@ export default function VideoPopup({ style, videoUrl }) {
                                 border: 'none',
                                 color: 'white',
                                 fontSize: '24px',
-                                cursor: 'pointer'
+                                cursor: 'pointer',
+                                zIndex: 10000
                             }}
                         >
                             ✕
                         </button>
-                        <video 
-                            controls 
-                            autoPlay 
-                            style={{
-                                width: '100%',
-                                height: 'auto',
-                                borderRadius: '8px'
-                            }}
-                        >
-                            <source src={localVideoPath} type="video/mp4" />
-                            Your browser does not support the video tag.
-                        </video>
+                        <iframe 
+                            width="100%" 
+                            height="500" 
+                            src="https://www.youtube.com/embed/_2hPrctfFms?autoplay=1" 
+                            title="YouTube video player" 
+                            frameBorder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowFullScreen
+                            style={{ borderRadius: '8px', maxWidth: '100%', height: '70vh' }}
+                        ></iframe>
                     </div>
                 </div>
             )}

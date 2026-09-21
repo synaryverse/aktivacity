@@ -193,10 +193,10 @@ export default function Menu() {
                                         <div className="mega-column" style={{ animationDelay: `${idx * 0.1}s` }}>
                                             {col.titleHref ? (
                                                 <Link href={col.titleHref} className="category-title-link">
-                                                    <h5 className="category-title mb-6 fw-bold text-uppercase ls-1">{col.category}</h5>
+                                                    <p className="category-title mb-6 fw-bold text-uppercase ls-1 m-0">{col.category}</p>
                                                 </Link>
                                             ) : (
-                                                <h5 className="category-title mb-6 fw-bold text-uppercase ls-1">{col.category}</h5>
+                                                <p className="category-title mb-6 fw-bold text-uppercase ls-1 m-0">{col.category}</p>
                                             )}
                                             <div className="mega-links-grid d-flex flex-column gap-3">
                                                 {col.links.map((item, lIdx) => (

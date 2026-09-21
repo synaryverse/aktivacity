@@ -14,6 +14,7 @@ export default function PrivacyPolicy() {
       <section className="pt-space pb-space">
         <div className="container">
           <div className="row">
+            
             <div className="col-lg-10 offset-lg-1">
               <h2 className="mb-4">Privacy Policy of Aktivacity</h2>
               <p className="pra-clr mb-4">At Aktivacity, the privacy of our clients is our top priority, and we respect it as our own. This policy describes how we collect, use, and protect your personal information. We are committed to maintaining the confidentiality of the data you share with us and ensuring compliance with applicable privacy laws.</p>
@@ -33,7 +34,7 @@ export default function PrivacyPolicy() {
               <p className="pra-clr mb-3">The information we collect is used to enhance the quality of our services and improve your experience with us. Specifically, we use your personal data for the following purposes:</p>
               <ul className="mb-4 list-unstyled pra-clr" style={{ display: 'grid', gap: '10px' }}>
                 <li className="d-flex align-items-center gap-2"><i className="fas fa-arrow-right theme-clr"></i> To process and confirm your orders or service requests</li>
-                <li className="d-flex align-items-start gap-2"><i className="fas fa-arrow-right theme-clr mt-1"></i> To communicate with you about your account, including providing updates, notifications, and customer support</li>
+                <li className="d-flex align-items-start gap-2"><i className="fas fa-ar row-right theme-clr mt-1"></i> To communicate with you about your account, including providing updates, notifications, and customer support</li>
                 <li className="d-flex align-items-start gap-2"><i className="fas fa-arrow-right theme-clr mt-1"></i> To send promotional materials, newsletters, or updates on our services (where you have opted-in)</li>
                 <li className="d-flex align-items-center gap-2"><i className="fas fa-arrow-right theme-clr"></i> To improve the design and functionality of our website and services</li>
                 <li className="d-flex align-items-start gap-2"><i className="fas fa-arrow-right theme-clr mt-1"></i> To respond to queries, concerns, or feedback submitted via our contact forms</li>
