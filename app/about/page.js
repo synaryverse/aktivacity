@@ -258,9 +258,6 @@ export default function About() {
 
                     {/* About Testimonial */}
                     <HomeTestimonial />
-
-                    {/* About Conversion Section */}
-                    <AboutConversion />
                 </div>
 
             </Layout>

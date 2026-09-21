@@ -37,7 +37,7 @@ export default function Hero1({ data }) {
                 {/* Hero Content */}
                 <div className="container hero-content-wrapper h-100 d-flex flex-column align-items-center justify-content-center text-center">
                     <div className="hero-content">
-                        <h1 className="hero-title mb-xxl-4 mb-4 " style={{ fontSize: "40px" }} dangerouslySetInnerHTML={{ __html: data?.title || '<span class="theme-clr" style="font-size: inherit; line-height: inherit;">AI-Powered</span> Creative Tech <br /> & Digital Agency' }} />
+                        <h1 className="hero-title mb-xxl-4 mb-4 " style={{ fontSize: "32px" }} dangerouslySetInnerHTML={{ __html: '<span class="theme-clr" style="font-size: inherit; line-height: inherit;">AI-Powered</span> Creative & Digital Agency' }} />
                         <p className="hero-subtitle  text-white mb-xxl-5 mb-5 mx-auto" style={{ maxWidth: '800px', fontSize: '1rem' }}>
                             {data?.subtitle || 'We combine AI, creativity, and technology to help brands grow, scale, and stay ahead in a competitive market.'}                        </p>
                         <div className="d-flex justify-content-center mt-4" style={{ marginTop: '10px' }}>
@@ -98,7 +98,7 @@ export default function Hero1({ data }) {
                 .hero-content-wrapper {
                     position: relative;
                     z-index: 10;
-                    padding-top: 55vh; /* Increased from 25vh */
+                    padding-top: 62vh;
                 }
 
                 .hero-title {

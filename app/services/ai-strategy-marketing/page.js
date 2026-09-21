@@ -1146,9 +1146,6 @@ export default function AiStrategyMarketing() {
                     `}</style>
                 </section>
                 
-
-                <PortfolioCTA />
-
                 {/* STICKY CTA */}
                 <div className={`sticky-cta-wrap transition-all ${scrolled ? 'visible' : ''}`}>
                     <button onClick={() => setModalOpen(true)} className="sticky-cta-btn d-flex align-items-center gap-3 py-3 px-6 rounded-pill bg-theme shadow-lg">

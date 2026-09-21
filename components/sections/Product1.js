@@ -45,9 +45,6 @@ export default function Product1({ data }) {
                                             </ul>
                                         </div>
 
-                                        <p className="white-clr mb-0 fs-6 opacity-75" style={{ lineHeight: '1.75' }} data-aos="fade-up" data-aos-duration={2100}>
-                                            {data?.description || 'We go beyond traditional agency models by combining AI, creativity, and technology into one streamlined workflow. By rethinking how digital work is planned and executed, we help your team move faster, reduce back-and-forth, and maintain strong brand consistency across every channel. Acting as an extension of your business, we deliver high-quality design, development, and marketing that not only looks good but performs, scales, and drives measurable growth.'}
-                                        </p>
                                     </div>
                                     {/* <div className="discover-dating" data-aos="fade-up" data-aos-duration={2200}>
                                         <div className="allyear d-flex align-items-center justify-content-between mb-xxl-4 mb-xl-3">
