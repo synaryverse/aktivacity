@@ -14,7 +14,7 @@
     --ink: #fff;
     --ink-muted: rgba(255, 255, 255, 0.65);
     --surface: #000;
-    --surface-2: #070707;
+    --surface-2: #000;
     --accent-text: #e9fe49;
 }
 
@@ -312,8 +312,9 @@ main :is(h1, h2, h3, h4, h5) { font-weight: 500 !important; }
 
 main :is(h1, h2, h3, h4, h5, h6):is(.fw-bold, .fw-bolder, .fw-black, .fw-semibold, .fw-medium, .fw-normal) { font-weight: 500 !important; }
 
-/* footer keeps its original dark grey in both themes */
-.footer-version-three.bg1-clr, .footer-version-three { background: #161616 !important; }
+/* footer: pure black in the dark theme (like every section), dark grey in the light theme */
+.footer-version-three.bg1-clr, .footer-version-three { background: #000 !important; }
+[data-theme="light"] .footer-version-three.bg1-clr, [data-theme="light"] .footer-version-three { background: #161616 !important; }
 
 /* blog card titles: smaller */
 .blog-widget-item .blog-cont h5, .blog-widget-item .blog-cont h5 a, .blog-cont h5 a { font-size: 19px !important; line-height: 1.4 !important; }
@@ -335,4 +336,21 @@ main :is(h1, h2, h3, h4, h5, h6):is(.fw-bold, .fw-bolder, .fw-black, .fw-semibol
     background-size: 100% 100%;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
+}
+
+/* ---------- light theme: link hovers that turned lime (unreadable on cream) ---------- */
+[data-theme="light"] :is(
+    .blog-widget-item:hover h5 a,
+    .blog-widget-itemv4:hover h5 a,
+    .blog-content-wrapperv3 .blog-v3-inner:hover h5 a,
+    .blog-post-details .single-blog-post .post-content h3 a:hover,
+    .blog-right-bar .box .category ul li a:hover,
+    .blog-right-bar .box .category ul li a:hover span,
+    .blog-right-bar .box .recent-postwrap .recent-items:hover .recent-content a,
+    .blog-right-bar .box .tagwrap a:hover
+) {
+    color: var(--ink) !important;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
 }

@@ -11,7 +11,6 @@ import HomeTestimonial from "@/components/sections/HomeTestimonial"
 // import TextSLider1 from "@/components/sections/TextSLider1"
 // import TextSLider2 from "@/components/sections/TextSLider2"
 import TextSLider3 from "@/components/sections/TextSLider3"
-import Watch1 from "@/components/sections/Watch1"
 import Faq1 from "@/components/sections/Faq1"
 import ContactCTA from "@/components/sections/ContactCTA"
 import AboutConversion from "@/components/sections/AboutConversion"
@@ -73,7 +72,8 @@ export default async function Home() {
                                     case 'teamBlock': return <Team1 key={index} data={block} />
                                     case 'blogBlock': return <Blog1 key={index} data={block} />
                                     case 'faqBlock': return <Faq1 key={index} data={block} />
-                                    case 'videowatchBlock': return <Watch1 key={index} data={block} />
+                                    // video "watch" section removed from the homepage
+                                    case 'videowatchBlock': return null
                                     case 'contactCtaBlock': return <ContactCTA key={index} data={block} />
                                     default: return null
                                 }

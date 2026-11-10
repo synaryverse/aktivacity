@@ -1,93 +1,86 @@
+import Link from "next/link"
 
+const DEFAULT_RESULTS = [
+    'Your team moves faster, with fewer bottlenecks and clearer direction.',
+    'From design to development to marketing, everything works together seamlessly.',
+    'Your brand stays consistent, execution stays sharp, and growth stays optimized.'
+]
 
-import { urlForImage } from "@/sanity/lib/image"
+const RESULT_META = [
+    { icon: 'fa-bolt', label: 'Speed' },
+    { icon: 'fa-layer-group', label: 'Alignment' },
+    { icon: 'fa-chart-line', label: 'Growth' },
+]
 
 export default function Product1({ data }) {
+    const results = data?.resultsList?.length ? data.resultsList : DEFAULT_RESULTS
+
     return (
-        <>
-
-            <section className="about-product pt-space">
-                <div className="container">
-                    <div className="row g-xxl-7 g-5">
-                        <div className="col-lg-6 col-md-6 col-sm-8">
-                            <div className="about-product-thumb w-100" data-aos="zoom-in" data-aos-duration={2000}>
-                                <img src={data?.image ? urlForImage(data.image).url() : "/assets/img/element/about.png"} alt="img" className="w-100" />
+        <section className="wcu-section">
+            <div className="container">
+                <div className="row g-5 align-items-center">
+                    {/* Visual */}
+                    <div className="col-lg-6">
+                        <div className="wcu-visual" data-aos="fade-up" data-aos-duration={1400}>
+                            <div className="wcu-main-img">
+                                <img src="/assets/img/about/about_team_strategy.png" alt="Aktivacity hybrid team of engineers and designers planning a project" loading="lazy" />
                             </div>
-                        </div>
-                        <div className="col-lg-6">
-                            <div className="about-product-content ps-xxl-10">
-                                <div className="pricing-title">
-                                    <div className="radius-btn text-uppercase cmn-border d-inline-flex radius100 py-xxl-2 py-2 px-xxl-4 px-4 theme-clr gap-xxl-4 gap-3 mb-xxl-7 mb-xl-6 mb-5" data-aos="fade-up-right" data-aos-duration={1500}>
-                                        {data?.tagline || 'WHY CHOOSE US'}
-                                    </div>
-                                    <h2 className="stitle mb-xxl-8 mb-xl-7 mb-xl-5 mb-4" data-aos="fade-up" data-aos-duration={1600} dangerouslySetInnerHTML={{ __html: data?.heading || 'Beyond Services: AI-First Creative <br><span class="theme-clr" style="font-style: normal;">& Growth Execution</span>' }} />
-                                    <div className="new-content-wrapper mb-xxl-9 mb-xl-7 mb-xl-6 mb-6">
-                                        <p className="white-clr mb-4 fs-5 fw-medium" style={{ lineHeight: '1.7', opacity: '0.9' }} data-aos="fade-up" data-aos-duration={1700}>
-                                            {data?.subHeading || 'Moving beyond traditional agency services, we combine strategy with modern, AI-first technology and efficient workflows. With our hybrid team of engineers and artists, we bring everything under one roof, so you don’t have to juggle multiple vendors.'}
-                                        </p>
-
-                                        <div className="result-panel p-4 p-xl-5 mb-4 rounded-4" style={{ background: 'rgba(233, 254, 73, 0.08)', border: '1px solid rgba(233, 254, 73, 0.18)' }} data-aos="fade-up" data-aos-duration={1900}>
-                                            <h5 className="theme-clr mb-3 fs-5 fw-semibold" style={{ letterSpacing: '1px' }}>{data?.resultsTitle || 'THE RESULT?'}</h5>
-                                            <ul className="list-unstyled d-flex flex-column gap-3 mb-0">
-                                                {(data?.resultsList && data.resultsList.length > 0 ? data.resultsList : [
-                                                    'Your team moves faster, with fewer bottlenecks and clearer direction.',
-                                                    'From design to development to marketing, everything works together seamlessly.',
-                                                    'Your brand stays consistent, execution stays sharp, and growth stays optimized.'
-                                                ]).map((item, idx) => (
-                                                    <li key={idx} className="d-flex align-items-start gap-3 white-clr fs-6 opacity-75">
-                                                        <i className="fas fa-check-circle theme-clr mt-1"></i>
-                                                        <span>{item}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-
-                                    </div>
-                                    {/* <div className="discover-dating" data-aos="fade-up" data-aos-duration={2200}>
-                                        <div className="allyear d-flex align-items-center justify-content-between mb-xxl-4 mb-xl-3">
-                                            <h5 className="fw-medium theme-clr">
-                                                2019
-                                            </h5>
-                                            <h5 className="fw-medium theme-clr">
-                                                2021
-                                            </h5>
-                                            <h5 className="fw-medium theme-clr">
-                                                2023
-                                            </h5>
-                                        </div>
-                                        <div className="allyear-content d-flex justify-content-between">
-                                            <div className="allyear-item">
-                                                <h5 className="white-clr mb-xxl-3 mb-2">
-                                                    Awwwards
-                                                </h5>
-                                                <span className="spantext-clr">
-                                                    Website of the day
-                                                </span>
-                                            </div>
-                                            <div className="allyear-item">
-                                                <h5 className="white-clr mb-xxl-3 mb-2">
-                                                    Awwwards
-                                                </h5>
-                                                <span className="spantext-clr">
-                                                    National design contest
-                                                </span>
-                                            </div>
-                                            <div className="allyear-item">
-                                                <h5 className="white-clr mb-xxl-3 mb-2">
-                                                    Awwwards
-                                                </h5>
-                                                <span className="spantext-clr">
-                                                    Apps of the day
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div> */}
-                                </div>
+                            <div className="wcu-inset-img d-none d-sm-block">
+                                <img src="/assets/img/about/about_creative_workspace.png" alt="AI-assisted design and development workflow" loading="lazy" />
+                            </div>
+                            <div className="wcu-badge">
+                                <span className="wcu-badge-icon"><i className="fas fa-wand-magic-sparkles" /></span>
+                                <span>
+                                    <strong>AI-First</strong>
+                                    <small>Engineers + Artists</small>
+                                </span>
                             </div>
                         </div>
                     </div>
+
+                    {/* Content */}
+                    <div className="col-lg-6">
+                        <div className="wcu-content ps-xl-4">
+                            <span className="wcu-tag" data-aos="fade-up" data-aos-duration={1000}>
+                                <span className="wcu-dot" />
+                                {data?.tagline || 'WHY CHOOSE US'}
+                            </span>
+                            <h2
+                                className="stitle wcu-title"
+                                data-aos="fade-up"
+                                data-aos-duration={1200}
+                                dangerouslySetInnerHTML={{ __html: data?.heading || 'AI-First Creative <br><span class="theme-clr" style="font-style: normal;">& Growth Execution</span>' }}
+                            />
+                            <p className="wcu-lead" data-aos="fade-up" data-aos-duration={1400}>
+                                {data?.subHeading || 'Moving beyond traditional agency services, we combine strategy with modern, AI-first technology and efficient workflows. With our hybrid team of engineers and artists, we bring everything under one roof, so you don’t have to juggle multiple vendors.'}
+                            </p>
+
+                            <h3 className="wcu-results-title" data-aos="fade-up" data-aos-duration={1500}>
+                                {data?.resultsTitle || 'THE RESULT?'}
+                            </h3>
+                            <ul className="wcu-results">
+                                {results.map((item, idx) => {
+                                    const meta = RESULT_META[idx % RESULT_META.length]
+                                    return (
+                                        <li key={idx} className="wcu-result" data-aos="fade-up" data-aos-duration={1500 + idx * 150}>
+                                            <span className="wcu-result-icon"><i className={`fas ${meta.icon}`} /></span>
+                                            <span className="wcu-result-body">
+                                                <span className="wcu-result-num">0{idx + 1}</span>
+                                                <span className="wcu-result-text">{item}</span>
+                                            </span>
+                                        </li>
+                                    )
+                                })}
+                            </ul>
+
+                            <Link href="/contact" className="wcu-cta" data-aos="fade-up" data-aos-duration={1800}>
+                                Start a project
+                                <i className="fas fa-arrow-right" />
+                            </Link>
+                        </div>
+                    </div>
                 </div>
-            </section>
-        </>
+            </div>
+        </section>
     )
 }

@@ -30,14 +30,14 @@ export default function AboutConversion() {
 
             <style jsx>{`
                 .final-conversion-section {
-                    background: radial-gradient(circle at top, rgba(233, 254, 73, 0.15) 0%, #030303 70%);
+                    background: #030303;
                 }
                 .atmospheric-glow {
                     position: absolute;
                     top: 0; left: 50%;
                     transform: translateX(-50%);
                     width: 100%; height: 100%;
-                    background: radial-gradient(ellipse at center, rgba(233, 254, 73, 0.1) 0%, transparent 60%);
+                    display: none;
                     z-index: 0;
                     pointer-events: none;
                 }

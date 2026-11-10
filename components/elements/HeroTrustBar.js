@@ -1,5 +1,4 @@
 'use client'
-import { SOCIAL } from '../layout/Sidebar'
 
 const TRUST = [
     { icon: 'fa-users', value: '50+', label: 'Clients Served' },
@@ -8,7 +7,7 @@ const TRUST = [
 ]
 
 /**
- * Trust strip pinned to the bottom of a hero: rating, clients, projects, experience, social links.
+ * Trust strip pinned to the bottom of a hero: rating, clients, projects, experience.
  * onMedia = the hero sits on a photo/video, so always use light text regardless of theme.
  */
 export default function HeroTrustBar({ onMedia = false }) {
@@ -28,11 +27,6 @@ export default function HeroTrustBar({ onMedia = false }) {
                             <div className="sh-t-txt"><strong>{t.value}</strong><span>{t.label}</span></div>
                         </div>
                     ))}
-                    <ul className="sh-trust-social">
-                        {SOCIAL.map((x) => (
-                            <li key={x.label}><a href={x.href} target="_blank" rel="noopener noreferrer" aria-label={x.label}>{x.icon}</a></li>
-                        ))}
-                    </ul>
                 </div>
             </div>
 
@@ -40,6 +34,8 @@ export default function HeroTrustBar({ onMedia = false }) {
                 .sh-trust { position: absolute; left: 0; right: 0; bottom: 0; z-index: 12; padding-bottom: 26px; animation: sh-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both; }
                 .sh-trust-row { display: flex; align-items: center; justify-content: center; gap: 26px; padding-top: 22px; border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
                 .sh-trust-item { display: flex; align-items: center; gap: 12px; position: relative; padding-right: 26px; }
+                .sh-trust-item:last-child { padding-right: 0; }
+                .sh-trust-item:last-child::after { display: none; }
                 .sh-trust-item::after { content: ""; position: absolute; right: 0; top: 50%; width: 1px; height: 28px; transform: translateY(-50%); background: color-mix(in srgb, var(--ink) 16%, transparent); }
                 .sh-rating { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 100px; border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); background: color-mix(in srgb, var(--ink) 4%, transparent); }
                 .sh-stars { display: inline-flex; gap: 3px; }
@@ -49,9 +45,6 @@ export default function HeroTrustBar({ onMedia = false }) {
                 .sh-t-txt { display: flex; flex-direction: column; line-height: 1.25; }
                 .sh-t-txt strong { color: var(--ink); font-size: 15px; font-weight: 600; }
                 .sh-t-txt span { color: var(--ink-muted); font-size: 12.5px; }
-                .sh-trust-social { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
-                .sh-trust-social a { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); color: var(--ink) !important; transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease; }
-                .sh-trust-social a:hover { background: #e9fe49; border-color: #e9fe49; color: #0a0a0a !important; transform: translateY(-2px); }
 
                 .sh-trust.on-media { --ink: #fff; --ink-muted: rgba(255, 255, 255, 0.72); --accent-strong: #e9fe49; }
                 [data-theme="light"] .sh-trust.on-media .sh-stars i { color: #e9fe49; }

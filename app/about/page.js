@@ -5,6 +5,7 @@ import { Tilt } from 'react-tilt'
 import { Autoplay, Navigation, Pagination } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
 import CreativeTechStack from "@/components/sections/CreativeTechStack"
+import AboutStory from "@/components/sections/AboutStory"
 import CompanyCompass from "@/components/sections/CompanyCompass"
 import WorkplaceCulture from "@/components/sections/WorkplaceCulture"
 import InstagramFeed from "@/components/sections/InstagramFeed"
@@ -71,81 +72,7 @@ export default function About() {
                 breadcrumbSubTitle="Aktivacity unifies AI, strategy, and creative execution into one system that helps businesses move faster and grow smarter."
             >
                 <div className="about-page">
-                    <section id="about-story" className="pt-space pb-space section-bg">
-                        <div className="container">
-                            <div className="row g-6 justify-content-between">
-                                <div className="col-lg-6 pe-lg-5 mb-5 mb-lg-0">
-                                    <div className="row g-2 position-relative z-index-1 align-items-center">
-                                        {/* Left Column of Collage */}
-                                        <div className="col-6 d-flex flex-column gap-2" data-aos="zoom-in-right" data-aos-duration={1500}>
-                                            <div className="about-image-collage rounded-5 overflow-hidden shadow-lg border border-secondary border-opacity-25" style={{ height: '400px' }}>
-                                                <img src="/assets/img/about/about_team_strategy.png" alt="Aktivacity Team Strategy" className="img-fluid w-100 h-100 object-fit-cover" />
-                                            </div>
-                                            <div className="about-image-collage rounded-5 overflow-hidden shadow-lg border border-secondary border-opacity-25" style={{ height: '350px' }}>
-                                                <img src="/assets/img/about/about_creative_workspace.png" alt="Creative Workspace" className="img-fluid w-100 h-100 object-fit-cover" />
-                                            </div>
-                                        </div>
-                                        {/* Right Column of Collage */}
-                                        <div className="col-6 d-flex flex-column gap-2 mt-sm-5" data-aos="zoom-in-left" data-aos-duration={1700}>
-                                            <div className="about-image-collage rounded-5 overflow-hidden shadow-lg border border-secondary border-opacity-25" style={{ height: '240px' }}>
-                                                <img src="/assets/img/about/about_ai_tech.png" alt="Aktivacity AI Tech" className="img-fluid w-100 h-100 object-fit-cover" />
-                                            </div>
-                                            <div className="about-image-collage rounded-5 overflow-hidden shadow-lg border border-secondary border-opacity-25" style={{ height: '260px' }}>
-                                                <img src="/assets/img/about/about_data_analytics.png" alt="Data Analytics" className="img-fluid w-100 h-100 object-fit-cover" />
-                                            </div>
-                                            <div className="about-image-collage rounded-5 overflow-hidden shadow-lg border border-secondary border-opacity-25" style={{ height: '300px' }}>
-                                                <img src="/assets/img/about/about_digital_growth.png" alt="Aktivacity Digital Growth" className="img-fluid w-100 h-100 object-fit-cover" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-lg-6">
-                                    <div className="about-samll-content">
-                                        <div className="pricing-title">
-                                            <div className="radius-btn text-uppercase cmn-border d-inline-flex radius100 py-xxl-2 py-2 px-xxl-4 px-4 theme-clr gap-xxl-4 gap-3 mb-xxl-8 mb-xl-6 mb-5" data-aos="zoom-in-left" data-aos-duration={1400}>
-                                                ABOUT AKTIVACITY
-                                            </div>
-                                            <h2 className="stitle mb-xxl-8 mb-xl-7 mb-lg-6 mb-5" data-aos="zoom-in-left" data-aos-duration={1700}>
-                                                Our Story &amp; Purpose
-                                            </h2>
-                                            <div data-aos="zoom-in-up" data-aos-duration={1400} className="mb-xxl-8 mb-xl-8 mb-5">
-                                                <p className="about-sub mb-4">
-                                                    In a fast-changing digital world, businesses often struggle to manage separate teams for technology, marketing, and design. Aktivacity was created to simplify that complexity.
-                                                </p>
-                                                <p className="about-sub mb-4">
-                                                    What started as a vision to connect creativity with advanced technology has evolved into a unified system where AI, strategy, and execution work together. The goal is simple—help businesses move faster, make smarter decisions, and achieve sustainable growth.
-                                                </p>
-                                                <p className="about-sub mb-0">
-                                                    Today, Aktivacity supports startups, SMEs, and enterprises by delivering solutions that are built to scale, adapt, and perform in competitive markets.
-                                                </p>
-                                            </div>
-                                            <div className="built-differently-box p-4 p-md-5 rounded-4 mt-5" style={{ background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.05)' }} data-aos="zoom-in-up" data-aos-duration={1800}>
-                                                <h4 className="theme-clr mb-3 fs-3" style={{ fontWeight: 500 }}>Built Differently: AI-First, Execution-Focused</h4>
-                                                <p className="white-clr opacity-75 mb-4 fs-6">
-                                                    Traditional agencies focus on services. Aktivacity focuses on outcomes.<br/>Every project is approached with:
-                                                </p>
-                                                <ul className="list-unstyled mb-4">
-                                                    <li className="d-flex align-items-center gap-3 mb-3 white-clr fs-5">
-                                                        <i className="fas fa-check-circle theme-clr"></i>
-                                                        AI-driven workflows
-                                                    </li>
-                                                    <li className="d-flex align-items-center gap-3 mb-3 white-clr fs-5">
-                                                        <i className="fas fa-check-circle theme-clr"></i>
-                                                        Data-backed decision making
-                                                    </li>
-                                                    <li className="d-flex align-items-center gap-3 white-clr fs-5">
-                                                        <i className="fas fa-check-circle theme-clr"></i>
-                                                        Cross-functional execution
-                                                    </li>
-                                                </ul>
-                                              
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
+                    <AboutStory />
                     {/* Cmn About End */}
 
                     {/* Creative Tech Stack */}
@@ -293,7 +220,6 @@ export default function About() {
                         .about-page :is(.mb-xxl-15, .mb-xxl-12) { margin-bottom: 56px !important; }
                         .about-page .mt-xxl-15 { margin-top: 0 !important; }
                         .about-page .bridge-section { padding-top: 90px !important; }
-                        .about-page .company-compass .row.g-xxl-8 { margin-bottom: 72px !important; }
                         @media (max-width: 991px) {
                             .about-page .about-sub { font-size: 16px; }
                             .about-page .pt-space { padding-top: 64px; }
@@ -310,10 +236,6 @@ export default function About() {
 
                         /* light theme: no drop shadows anywhere on the page (flat cards like Services) */
                         [data-theme="light"] .about-page :is(.shadow, .shadow-sm, .shadow-lg) { box-shadow: none !important; }
-                        [data-theme="light"] .about-page .about-image-collage { border-color: var(--card-border) !important; }
-                        [data-theme="light"] .about-page .built-differently-box { background: var(--card-bg) !important; border-color: var(--card-border) !important; }
-                        [data-theme="light"] .about-page .built-differently-box .theme-clr { color: var(--ink) !important; }
-                        [data-theme="light"] .about-page .built-differently-box .fa-check-circle { color: #110f0c !important; }
                     `}</style>
                 </div>
 

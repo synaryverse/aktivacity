@@ -100,7 +100,7 @@ export default function CreativeTechStack() {
             overflow: 'hidden'
         }}>
             {/* Subtle glow effect behind */}
-            <div className="position-absolute top-50 start-0 translate-middle-y" style={{ width: '40vw', height: '40vw', background: 'radial-gradient(circle, rgba(227,255,4,0.03) 0%, rgba(0,0,0,0) 70%)', zIndex: -1, borderRadius: '50%' }}></div>
+            <div className="position-absolute top-50 start-0 translate-middle-y" style={{ width: '40vw', height: '40vw', background: 'none', zIndex: -1, borderRadius: '50%' }}></div>
 
             <div className="container position-relative z-index-1" style={{ padding: '2rem 0' }}>
                 <div className="row g-5 align-items-center">

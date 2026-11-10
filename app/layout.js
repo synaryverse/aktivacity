@@ -6,7 +6,14 @@ import "/public/assets/css/swiper.min.css";
 import "/public/assets/css/aos.css";
 import "/public/assets/css/main.css";
 import "/public/assets/css/theme-light.css";
+import "/public/assets/css/why-choose-us.css";
+import "/public/assets/css/case-study-stack.css";
+import "/public/assets/css/about-sections.css";
+import "/public/assets/css/scroll-crawl.css";
+import "/public/assets/css/preloader.css";
+import "/public/assets/css/buttons.css";
 import { Manrope, Plus_Jakarta_Sans } from "next/font/google";
+import InitialLoader from "@/components/elements/InitialLoader";
 
 const manrope = Manrope({
   weight: ["300", "400", "500", "600", "700"],
@@ -111,6 +118,8 @@ export default function RootLayout({ children }) {
         /> */}
 
 
+        {/* page loader: only on the first full load of the website, not on page changes */}
+        <InitialLoader />
         {children}
       </body>
     </html>

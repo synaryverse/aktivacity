@@ -123,7 +123,7 @@ export default function SEOServices() {
                             background: #e9fe49; 
                             border-radius: 40px; 
                             padding: 70px 0; 
-                            box-shadow: 0 30px 100px rgba(233, 254, 73, 0.15); 
+                            box-shadow: none; 
                             border: 1px solid rgba(0, 0, 0, 0.05);
                             margin: 0 auto;
                             width: 92%;
@@ -538,7 +538,7 @@ export default function SEOServices() {
                         .image-overlay-glow {
                             position: absolute;
                             inset: 0;
-                            background: linear-gradient(45deg, rgba(233, 254, 73, 0.1), transparent);
+                            background: none;
                             pointer-events: none;
                         }
                         .decor-box {
@@ -554,7 +554,7 @@ export default function SEOServices() {
                             to { transform: rotate(360deg); }
                         }
                         .italic { font-style: italic; }
-                        .bg-black-2 { background-color: #080808; }
+                        .bg-black-2 { background-color: var(--surface, #000); }
 
                         @media (max-width: 991px) {
                             .image-hover-effect { height: 400px; margin-top: 50px; }
@@ -629,7 +629,7 @@ export default function SEOServices() {
                         .deliverable-item.active {
                             padding-left: 20px !important;
                             border-bottom-color: rgba(233, 254, 73, 0.5) !important;
-                            background: linear-gradient(90deg, rgba(233, 254, 73, 0.05), transparent);
+                            background: none;
                         }
                         .deliverable-body {
                             max-height: 0;
@@ -690,7 +690,7 @@ export default function SEOServices() {
                         .cta-capsule-wrapper {
                             background: rgba(10, 10, 10, 0.8);
                             border: 1px solid rgba(233, 254, 73, 0.2);
-                            box-shadow: 0 0 40px rgba(233, 254, 73, 0.03);
+                            box-shadow: none;
                             overflow: hidden;
                             backdrop-filter: blur(10px);
                         }

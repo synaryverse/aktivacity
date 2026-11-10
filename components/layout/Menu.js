@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect, useRef } from 'react'
+import { SERVICE_GROUPS } from "@/components/data/serviceMenu"
 
 export default function Menu() {
     const pathname = usePathname() || '/'
@@ -41,11 +42,11 @@ export default function Menu() {
             if (e.type === 'mouseleave') span.style.transform = ''
         }
 
+        // the circle follows the mouse inside the navbar
         const editCursor = (e) => {
             if (!cursor) return
-            const { clientX: x, clientY: y } = e
-            cursor.style.left = x + 'px'
-            cursor.style.top = y + 'px'
+            cursor.style.left = e.clientX + 'px'
+            cursor.style.top = e.clientY + 'px'
         }
 
         links.forEach(b => b.addEventListener('mousemove', animateIt))
@@ -156,41 +157,7 @@ export default function Menu() {
                     <div className="mega-menu-content p-xxl-12 p-xl-10 p-lg-8" style={{ opacity: 0, visibility: 'hidden', pointerEvents: 'none', transform: 'translateX(-50%) translateY(20px)' }}>
                         <div className="container-fluid px-0">
                             <div className="row g-6">
-                                {[
-                                    {
-                                        category: "Development",
-                                        titleHref: null,
-                                        links: [
-                                            { title: "Web Development Services", href: "/services/web-development-services" },
-                                            { title: "Software Development", href: "/services/software-development" }
-                                        ]
-                                    },
-                                    {
-                                        category: "Digital Marketing",
-                                        titleHref: null,
-                                        links: [
-                                            { title: "Digital Marketing Services", href: "/services/digital-marketing-services" },
-                                            { title: "SEO Services", href: "/services/seo-services" }
-                                        ]
-                                    },
-                                    {
-                                        category: "AI Services",
-                                        titleHref: null,
-                                        links: [
-                                            { title: "Ai Strategy & Marketing", href: "/services/ai-strategy-marketing" },
-                                            { title: "AI Automation", href: "/services/ai-automation-services" },
-                                            { title: "Ai Film Making & Video Production", href: "/services/ai-film-making-video-production" }
-                                        ]
-                                    },
-                                    {
-                                        category: "Creative & Branding",
-                                        titleHref: null,
-                                        links: [
-                                            { title: "Graphic Design & Branding", href: "/services/graphic-design-branding" },
-                                            { title: "UI/UX Design", href: "/services/ui-ux-design" }
-                                        ]
-                                    }
-                                ].map((col, idx) => (
+                                {SERVICE_GROUPS.map((g) => ({ category: g.category, titleHref: null, links: g.links })).map((col, idx) => (
                                     <div key={idx} className="col-lg-3">
                                         <div className="mega-column" style={{ animationDelay: `${idx * 0.1}s` }}>
                                             {col.titleHref ? (
@@ -215,7 +182,7 @@ export default function Menu() {
                         </div>
                     </div>
                 </li>
-                <div className="custom-cursor" ref={cursorRef}></div>
+                <div className="custom-cursor" ref={cursorRef} aria-hidden="true"></div>
             </ul>
 
             <style jsx>{`
@@ -249,11 +216,15 @@ export default function Menu() {
                     transition: transform 0.1s linear;
                 }
 
+                /* hover circle: follows the mouse and grows over the hovered link, inverting what is
+                   under it (white text -> black). Inverting LIME gives blue, so while the mouse is in
+                   the navbar the lime current-page link turns white; lime returns when it leaves. */
                 .custom-cursor {
                     pointer-events: none;
                     position: fixed;
-                    padding: 8px;
-                    background-color: #fff; /* Changed to white to match common magnetic cursor style */
+                    width: 16px;
+                    height: 16px;
+                    background-color: #fff;
                     border-radius: 50%;
                     mix-blend-mode: difference;
                     transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s ease;
@@ -261,17 +232,14 @@ export default function Menu() {
                     transform: translate(-50%, -50%) scale(1);
                     left: -100px;
                     top: -100px;
-                    opacity: 0; /* Hidden by default */
+                    opacity: 0;
                 }
+                .custom-nav:hover .custom-cursor { opacity: 1; }
+                .hover-this:hover ~ .custom-cursor { transform: translate(-50%, -50%) scale(8); }
+                .linkss span { transition: transform 0.1s linear, color 0.25s ease; }
+                :global([data-theme="dark"]) .custom-nav:hover :global(.linkss.active-link),
+                :global([data-theme="dark"]) .custom-nav:hover :global(.linkss.active-link span) { color: #fff !important; }
 
-                .custom-nav:hover .custom-cursor {
-                    opacity: 1; /* Only visible on navbar hover */
-                }
-
-                .hover-this:hover ~ .custom-cursor {
-                     transform: translate(-50%, -50%) scale(8); /* Large scaling as per user reference */
-                }
-                
                 /* Magnetic Scaling Effect */
                 .hover-this:hover .linkss span {
                     transform: scale(1.1); /* Subtle scale up of text */

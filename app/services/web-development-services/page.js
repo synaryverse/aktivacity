@@ -485,7 +485,7 @@ export default function WebApp() {
                 </section>
 
                 {/* ================= Work ================= */}
-                <section className="wd-block" id="work">
+                <section className="wd-block csx-host" id="work">
                     <div className="wd-sec-head">
                         <h2>Real digital results</h2>
                         <span className="wd-eyebrow">Case studies</span>
@@ -558,7 +558,7 @@ export default function WebApp() {
 
                 /* ---------- hero ---------- */
                 .wd-hero { position: relative; isolation: isolate; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 120px 6vw 90px; }
-                .wd-hero__glow { position: absolute; top: -20vh; left: -10vw; width: 90vw; height: 90vh; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(233, 254, 73, 0.10), rgba(233, 254, 73, 0) 70%); }
+                .wd-hero__glow { position: absolute; top: -20vh; left: -10vw; width: 90vw; height: 90vh; z-index: -1; pointer-events: none; display: none; }
                 .wd-hero__meta { display: flex; align-items: center; gap: 12px; margin: 0 0 38px; font-family: var(--lv-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lv-muted); }
                 .wd-dot { width: 6px; height: 6px; border-radius: 50%; background: #e9fe49; display: inline-block; animation: wd-pulse 2s ease-in-out infinite; }
                 [data-theme="light"] .wd-dot { background: #110f0c; }
@@ -596,7 +596,7 @@ export default function WebApp() {
                 .wd-lv .wd-pin { position: relative; overflow: visible; }
                 .wd-pin__sticky { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 6vw; overflow: hidden; }
                 .wd-philosophy { height: 280vh; }
-                .wd-philosophy__glow { position: absolute; right: -10vw; bottom: -40vh; width: 80vw; height: 90vh; pointer-events: none; background: radial-gradient(closest-side, rgba(233, 254, 73, 0.07), rgba(233, 254, 73, 0) 70%); }
+                .wd-philosophy__glow { position: absolute; right: -10vw; bottom: -40vh; width: 80vw; height: 90vh; pointer-events: none; display: none; }
                 .wd-philosophy__label { margin-bottom: 44px; }
                 .wd-philosophy__text { margin: 0; max-width: 100%; font-size: clamp(2rem, 4.6vw, 4.4rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.03em; }
                 .wd-pinbar { position: relative; width: min(420px, 60vw); height: 1px; margin-top: 56px; background: var(--lv-hair); }
@@ -670,7 +670,7 @@ export default function WebApp() {
 
                 /* ---------- final CTA ---------- */
                 .wd-cta { position: relative; overflow: hidden; min-height: 92vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 6vw; border-top: 1px solid var(--lv-hair); }
-                .wd-cta__glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(58% 46% at 50% 60%, rgba(233, 254, 73, 0.10), rgba(233, 254, 73, 0) 72%); }
+                .wd-cta__glow { position: absolute; inset: 0; pointer-events: none; display: none; }
                 .wd-cta__label { margin-bottom: 46px; }
                 .wd-cta__link { position: relative; display: flex; align-items: center; gap: 0.35em; font-family: var(--lv-mono); font-size: clamp(1.4rem, 5.2vw, 4.4rem); font-weight: 400; letter-spacing: -0.02em; color: var(--ink) !important; }
                 .wd-cta__link:hover, .wd-cta__chevron { color: var(--lv-acc) !important; }

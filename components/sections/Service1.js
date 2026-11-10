@@ -3,26 +3,10 @@ import React, { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { urlForImage } from "@/sanity/lib/image"
 
-// Nested pages for each service (same links as the site menu)
-const categoryMapping = {
-    "Development Services": [
-        { title: "Web Development Services", href: "/services/web-development-services" },
-        { title: "Software Development", href: "/services/software-development" }
-    ],
-    "Digital Marketing (SEO & PPC)": [
-        { title: "Digital Marketing Services", href: "/services/digital-marketing-services" },
-        { title: "SEO Services", href: "/services/seo-services" }
-    ],
-    "AI Services (AI Videos, Filmmaking & Consulting)": [
-        { title: "AI Strategy & Marketing", href: "/services/ai-strategy-marketing" },
-        { title: "AI Film Making & Video Production", href: "/services/ai-film-making-video-production" },
-        { title: "AI Automation", href: "/services/ai-automation-services" }
-    ],
-    "Designs & Branding": [
-        { title: "Graphic Design & Branding", href: "/services/graphic-design-branding" },
-        { title: "UI/UX Design", href: "/services/ui-ux-design" }
-    ]
-}
+import { groupForTitle } from "@/components/data/serviceMenu"
+
+// Nested pages for each service: exactly the links in the navbar Services menu
+const linksFor = (title) => groupForTitle(title)?.links || []
 
 const serviceImage = (service) => {
     const t = (service.title || '').toLowerCase()
@@ -86,7 +70,7 @@ const Service1 = ({ data }) => {
 
                 <div className="rs-list">
                     {serviceData.map((service, idx) => {
-                        const subs = categoryMapping[service.title] || []
+                        const subs = linksFor(service.title)
                         const href = subs[0]?.href || '/services'
                         const open = active === idx
                         return (
@@ -128,13 +112,7 @@ const Service1 = ({ data }) => {
                                                 </li>
                                             ))}
                                         </ul>
-                                        <Link href={href} className="rs-btn" tabIndex={open ? 0 : -1}>
-                                            <span className="rs-btn-text">View service details</span>
-                                            <span className="rs-btn-icon" aria-hidden="true">
-                                                <svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
-                                            </span>
-                                        </Link>
-                                        <Link href={href} className="rs-media" tabIndex={-1} aria-hidden="true">
+                                        <Link href={href} className="rs-media" tabIndex={open ? 0 : -1} aria-label={`View ${mainTitle(service.title)} service details`}>
                                             <img src={serviceImage(service)} alt="" loading="lazy" />
                                         </Link>
                                     </div>
@@ -213,7 +191,7 @@ const Service1 = ({ data }) => {
                 .rs-sublist a:hover::before { background: var(--accent-text); border-color: var(--accent-text); }
                 .rs-sublist a:hover::after { opacity: 1; visibility: visible; transform: translateX(0); }
 
-                .rs-media { grid-area: 1 / 2 / 3 / 3; position: relative; display: block; width: 100%; aspect-ratio: 76 / 48; overflow: hidden; background: #111; }
+                .rs-media { grid-area: 1 / 2 / 3 / 3; justify-self: end; position: relative; display: block; width: 100%; max-width: 380px; aspect-ratio: 76 / 48; overflow: hidden; background: #111; }
                 .rs-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.2s var(--rs-ease); }
                 .rs-card.is-active .rs-media img { transform: scale(1); }
                 .rs-media:hover img { transform: scale(1.04) !important; }
@@ -244,7 +222,7 @@ const Service1 = ({ data }) => {
                     .rs-title { gap: 1.25rem; padding: 1.5rem 0.25rem; }
                     .rs-lines { display: none; }
                     .rs-content { grid-template-columns: 1fr; padding: 0.5rem 0.25rem 2.5rem; }
-                    .rs-media { grid-area: auto; order: -1; }
+                    .rs-media { grid-area: auto; order: -1; justify-self: stretch; max-width: 100%; }
                     .rs-sublist { grid-area: auto; grid-template-columns: 1fr; }
                     .rs-btn { grid-area: auto; }
                 }

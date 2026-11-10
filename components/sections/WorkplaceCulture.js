@@ -1,58 +1,52 @@
 'use client'
 import Link from 'next/link';
 
+const CULTURE = [
+    { icon: 'fa-microchip', title: 'Daily AI Workshops', desc: 'Hands-on sessions to learn and apply new AI tools.' },
+    { icon: 'fa-bolt', title: 'Creative Sprints', desc: 'Short, focused bursts that turn ideas into work.' },
+    { icon: 'fa-seedling', title: 'Growth Every Day', desc: 'Room to build skills and advance your career.' },
+]
+
 export default function WorkplaceCulture() {
     return (
         <>
-            <section className="workplace-culture pt-space pb-space bg2-clr overflow-hidden">
+            <section className="workplace-culture abx-culture">
                 <div className="container">
-                    <div className="row g-xxl-10 g-5 align-items-center">
-                        {/* Image Column */}
-                        <div className="col-lg-6" data-aos="zoom-in-right" data-aos-duration={1500}>
-                            <div className="culture-img-wrapper position-relative p-3 rounded-5">
-                                {/* overlay + badge are positioned inside the image box, so nothing spills into the frame padding */}
-                                <div className="position-relative rounded-5 overflow-hidden" style={{ height: '450px' }}>
-                                    <img src="/assets/img/about/about_creative_workspace.png" alt="Aktivacity Workplace Culture" className="img-fluid w-100 h-100 object-fit-cover transition-all" />
-                                    <div className="position-absolute top-0 start-0 w-100 h-100" style={{ background: 'linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.6))' }}></div>
-                                    {/* Floating badge: always a dark glass chip with white text (both themes) */}
-                                    <div className="culture-badge position-absolute bottom-0 start-0 m-4 px-4 py-3 rounded-4">
-                                        <div className="d-flex align-items-center gap-3 mb-2">
-                                            <i className="fas fa-microchip"></i>
-                                            <span>Daily AI Workshops</span>
-                                        </div>
-                                        <div className="d-flex align-items-center gap-3">
-                                            <i className="fas fa-users"></i>
-                                            <span>Creative Sprints</span>
-                                        </div>
-                                    </div>
+                    <div className="row g-5 align-items-center">
+                        {/* Copy */}
+                        <div className="col-lg-6 order-2 order-lg-1" data-aos="fade-up" data-aos-duration={1300}>
+                            <div className="pe-xl-4">
+                                <div className="radius-btn text-uppercase cmn-border d-inline-flex radius100 py-2 px-4 theme-clr gap-3 mb-5">
+                                    CULTURE
                                 </div>
+                                <h2 className="stitle mb-4">
+                                    More Than a <span className="theme-clr">Workplace</span>
+                                </h2>
+                                <p className="about-sub mb-5">
+                                    The atmosphere at Aktivacity thrives on the dynamic collaboration of engineers, strategists and designers&apos; ideas and energy. We value ongoing growth and focus on daily development in AI-focused workshops, creative sprints, and creating an energetic environment that is favorable for personal development and professional advancement.
+                                </p>
+                                <ul className="abx-culture-list">
+                                    {CULTURE.map((c) => (
+                                        <li key={c.title}>
+                                            <span className="abx-culture-ico"><i className={`fas ${c.icon}`} /></span>
+                                            <span>
+                                                <strong>{c.title}</strong>
+                                                <small>{c.desc}</small>
+                                            </span>
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
                         </div>
 
-                        {/* Content Column */}
-                        <div className="col-lg-6" data-aos="fade-left" data-aos-duration={1500}>
-                            <div className="pricing-title">
-                                <div className="radius-btn text-uppercase cmn-border d-inline-flex radius100 py-xxl-2 py-2 px-xxl-4 px-4 theme-clr gap-xxl-4 gap-3 mb-xxl-8 mb-xl-6 mb-5">
-                                    CULTURE
-                                </div>
-                                <h2 className="stitle mb-xxl-8 mb-xl-7 mb-lg-6 mb-5" style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', lineHeight: '1.1' }}>
-                                    More Than a <span className="theme-clr">Workplace</span>
-                                </h2>
-                                <p className="about-sub mb-xxl-8 mb-xl-7 mb-lg-6 mb-5">
-                                    The atmosphere at Aktivacity thrives on the dynamic collaboration of engineers, strategists and designers&apos; ideas and energy. We value ongoing growth and focus on daily development in AI-focused workshops, creative sprints, and creating an energetic environment that is favorable for personal development and professional advancement.
-                                </p>
-                                
-                                {/* <div className="culture-stats-row d-flex flex-wrap gap-xxl-8 gap-xl-6 gap-4">
-                                    <div className="d-flex align-items-center gap-3">
-                                        <h4 className="theme-clr mb-0 fw-bold fs-2">AI</h4>
-                                        <span className="white-clr opacity-50">Focused Growth</span>
-                                    </div>
-                                    <div className="vr white-clr opacity-25 d-none d-sm-block"></div>
-                                    <div className="d-flex align-items-center gap-3">
-                                        <h4 className="theme-clr mb-0 fw-bold fs-2">Energy</h4>
-                                        <span className="white-clr opacity-50">High-Impact Results</span>
-                                    </div>
-                                </div> */}
+                        {/* Image */}
+                        <div className="col-lg-6 order-1 order-lg-2" data-aos="fade-up" data-aos-duration={1500}>
+                            <div className="abx-culture-media">
+                                <img src="/assets/img/about/about_creative_workspace.png" alt="Aktivacity workplace culture" loading="lazy" />
+                                <span className="abx-culture-tag">
+                                    <i className="fas fa-users" />
+                                    Engineers · Strategists · Designers
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -97,10 +91,6 @@ export default function WorkplaceCulture() {
             </section>
 
             <style jsx global>{`
-                .workplace-culture .culture-img-wrapper { background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: none; }
-                .culture-badge { background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(10px); border-left: 3px solid #e9fe49; }
-                .culture-badge span { color: #fff !important; font-weight: 500; }
-                .culture-badge i { color: #e9fe49 !important; width: 16px; text-align: center; }
                 .bridge-section .leadership-cta-box { background: var(--card-bg) !important; border-color: var(--card-border) !important; }
                 .bridge-section .leadership-cta-box > span { color: var(--ink-muted) !important; opacity: 1 !important; }
             `}</style>
