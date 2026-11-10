@@ -12,6 +12,7 @@ import "/public/assets/css/about-sections.css";
 import "/public/assets/css/scroll-crawl.css";
 import "/public/assets/css/preloader.css";
 import "/public/assets/css/buttons.css";
+import "/public/assets/css/back-to-top.css";
 import { Manrope, Plus_Jakarta_Sans } from "next/font/google";
 import InitialLoader from "@/components/elements/InitialLoader";
 

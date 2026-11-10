@@ -1,0 +1,89 @@
+/* =========================================================
+   Back-to-top button (components/elements/BackToTop.js)
+   Dark round button; a lime ring around it fills with scroll progress.
+   ========================================================= */
+#progress.btt {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 9999;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: #111;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 10px 30px rgba(0, 0, 0, 0.35);
+    color: #fff;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px) scale(0.9);
+    transition: opacity 0.35s ease, visibility 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+#progress.btt.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+/* light theme: keep it dark so the lime ring stands out on cream */
+[data-theme="light"] #progress.btt {
+    background: #110f0c;
+    box-shadow: 0 10px 30px rgba(17, 15, 12, 0.22);
+}
+
+.btt-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg); /* start filling from the top */
+    pointer-events: none;
+}
+
+.btt-ring circle {
+    fill: none;
+    stroke-width: 3;
+}
+
+.btt-track { stroke: rgba(255, 255, 255, 0.12); }
+
+.btt-fill {
+    stroke: #e9fe49;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 0.12s linear;
+}
+
+.btt-arrow {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+#progress.btt:hover { background: #e9fe49; }
+#progress.btt:hover .btt-arrow { color: #000; transform: translateY(-3px); }
+#progress.btt:hover .btt-track { stroke: rgba(0, 0, 0, 0.12); }
+#progress.btt:hover .btt-fill { stroke: #000; }
+
+#progress.btt:focus-visible { outline: 2px solid #e9fe49; outline-offset: 3px; }
+
+@media (max-width: 575px) {
+    #progress.btt { right: 16px; bottom: 16px; width: 46px; height: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #progress.btt, .btt-fill, .btt-arrow { transition: none; }
+}
