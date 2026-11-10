@@ -3,6 +3,15 @@ import Link from "next/link"
 import { urlForImage } from "@/sanity/lib/image"
 import AiUseCasesSlider from "../elements/AiUseCasesSlider"
 
+// Picks the artwork that matches the case-study title (same on every page)
+const caseImage = (item) => {
+    const t = (item.title || '').toLowerCase()
+    if (/social media|checklist/.test(t)) return "/assets/img/case/social-media-insights.png"
+    if (/transform|challenge|opportunit/.test(t)) return "/assets/img/case/transforming-challenges.png"
+    if (item.image && item.image.asset) return urlForImage(item.image).url()
+    return item.imageUrl || "/assets/img/case/social-media-insights.png"
+}
+
 export default function CaseStudy1({ data }) {
     const cases = data?.cases || [
         {
@@ -10,28 +19,28 @@ export default function CaseStudy1({ data }) {
             title: "A Simple Social Media Marketing Checklist",
             category: "Creative",
             link: "/study-details",
-            imageUrl: "/assets/img/case/study-grid1.png"
+            imageUrl: "/assets/img/case/social-media-insights.png"
         },
         {
             _key: '2',
             title: "Transforming Challenges into Opportunities",
             category: "Branding",
             link: "/study-details",
-            imageUrl: "/assets/img/case/study-grid2.png"
+            imageUrl: "/assets/img/case/transforming-challenges.png"
         },
         {
             _key: '3',
             title: "A Simple Social Media Marketing Checklist",
             category: "Creative",
             link: "/study-details",
-            imageUrl: "/assets/img/case/study-grid1.png"
+            imageUrl: "/assets/img/case/social-media-insights.png"
         },
         {
             _key: '4',
             title: "Transforming Challenges into Opportunities",
             category: "Branding",
             link: "/study-details",
-            imageUrl: "/assets/img/case/study-grid2.png"
+            imageUrl: "/assets/img/case/transforming-challenges.png"
         }
     ]
 
@@ -54,7 +63,7 @@ export default function CaseStudy1({ data }) {
                             category: item.category || "Case Study",
                             title: item.title || "Case Study Title",
                             desc: item.description || "Explore how we helped this brand achieve their goals and transform their digital presence.",
-                            image: item.image && item.image.asset ? urlForImage(item.image).url() : (item.imageUrl || "/assets/img/case/study-grid1.png"),
+                            image: caseImage(item),
                             link: item.link || "/study-details"
                         }))} />
                     </div>

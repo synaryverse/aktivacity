@@ -3,6 +3,7 @@ import Blog1 from "@/components/sections/Blog1"
 import CaseStudy1 from "@/components/sections/CaseStudy1"
 import Hero1 from "@/components/sections/Hero1"
 import IntroSection from "@/components/sections/IntroSection"
+import SmoothScroll from "@/components/elements/SmoothScroll"
 import Product1 from "@/components/sections/Product1"
 import Service1 from "@/components/sections/Service1"
 import Team1 from "@/components/sections/Team1"
@@ -55,7 +56,8 @@ export default async function Home() {
     return (
         <>
             <Layout headerStyle={1} footerStyle={3}>
-                <div className="position-relative overflow-hidden">
+                <SmoothScroll />
+                <div className="position-relative" style={{ overflow: "clip" }}>
                     <div className="line-shape cus-z-1 first w-100 h-100 d-flex flex-wrap" />
 
                     {pageBuilder && pageBuilder.length > 0 && pageBuilder.some(b => ['heroBlock', 'introBlock', 'aboutBlock', 'serviceBlock', 'caseStudyBlock', 'testimonialBlock', 'teamBlock', 'blogBlock', 'faqBlock', 'videowatchBlock', 'contactCtaBlock'].includes(b._type)) ? (

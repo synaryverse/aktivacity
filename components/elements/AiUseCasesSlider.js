@@ -55,16 +55,14 @@ export default function AiUseCasesSlider({ slides: propSlides }) {
       {currentSlides.map((s, i) => (
         <div key={i} className={`slide-item ${i === index ? 'active' : 'inactive'}`} aria-hidden={i !== index}>
           <div className="row g-0 align-items-stretch">
-            <div className="col-lg-6 p-xxl-15 p-xl-12 p-lg-10 p-6 d-flex flex-column justify-content-center bg-white-opacity" style={{ minHeight: '600px' }}>
-              <div className="d-flex align-items-center gap-3 mb-6">
+            <div className="col-lg-6 p-xxl-15 p-xl-12 p-lg-10 p-6 d-flex flex-column justify-content-center bg-white-opacity slide-text" style={{ minHeight: '600px' }}>
+              <div className="d-flex align-items-center gap-3 mb-3">
                 <span className="category-tag text-uppercase fw-bold ls-2 fs-xs theme-clr">{s.category}</span>
                 <div className="line theme-bg" style={{ width: '40px', height: '1px' }} />
               </div>
-              <h3 className="white-clr display-6 fw-bold mb-6 lh-sm">{s.title}</h3>
-              <div className="stars-wrap d-flex gap-1 mb-8"></div>
+              <h3 className="white-clr display-6 fw-bold mb-3 lh-sm">{s.title}</h3>
               <div className="impact-points">
-                <div className="d-flex gap-4 mb-4">
-                  <div className="point-icon theme-bg rounded-circle flex-shrink-0 mt-2" style={{ width: '8px', height: '8px' }} />
+                <div>
                   <p className="pra-clr fs-5 mb-0" style={{ lineHeight: '1.6' }}>{s.desc}</p>
                 </div>
               </div>
@@ -108,9 +106,11 @@ export default function AiUseCasesSlider({ slides: propSlides }) {
         .bg-white-opacity {
             background-color: #030303 !important;
         }
-        .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 20; width:44px; height:44px; border-radius:50%; background: rgba(0,0,0,0.5); color: #e9fe49; border:none; display:flex; align-items:center; justify-content:center; font-size:1.4rem; cursor:pointer; }
-        .prev-btn { left: 12px; }
-        .next-btn { right: 12px; }
+        .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 20; width:64px; height:64px; line-height:1; font-weight:300; padding-bottom:6px; border-radius:50%; background: transparent !important; color: #fff; border:none; box-shadow: none; text-shadow: 0 0 8px rgba(0,0,0,0.9), 0 0 16px rgba(0,0,0,0.7); display:flex; align-items:center; justify-content:center; font-size:3.5rem; cursor:pointer; }
+        .nav-btn:hover, .nav-btn:focus, .nav-btn:active { background: transparent !important; border: none !important; outline: none; box-shadow: none; color: #fff; }
+        @media (min-width: 992px) { .slide-text { padding-left: 110px !important; padding-right: 40px !important; } }
+        .prev-btn { left: 16px; }
+        .next-btn { right: 16px; }
         .dots { position: relative; z-index: 30; }
         .dot-btn { width: 10px; height:10px; border-radius:50%; background: rgba(233,254,73,0.25); border:none; }
         .dot-btn.active { background: #e9fe49; }

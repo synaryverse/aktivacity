@@ -20,8 +20,26 @@ export const metadata = {
 
 export default function Blogs() {
     return (
-        <Layout headerStyle={2} footerStyle={3} breadcrumbTitle="Our Blogs" breadcrumbSubTitle="AI, SEO, and digital insights to help businesses grow smarter.">
-            <section className="blog-grid pt-space pb-space">
+        <Layout
+            headerStyle={2}
+            footerStyle={3}
+            // same split hero as the About & Services pages
+            breadcrumbHero={{
+                handImage: "/assets/img/about/hero-diamond-orbit.png",
+                still: true,
+                centered: true,
+                imageWidth: "min(36vw, 560px)",
+                primaryLabel: "Read Articles",
+                primaryTarget: "#blog-list",
+                secondaryLabel: "Get In Touch",
+                secondaryHref: "/contact",
+            }}
+            breadcrumbTitle={'Insights on AI, <br/> Marketing & <br/> <span class="theme-clr">Digital Growth</span>'}
+            breadcrumbLabel="BLOG"
+            breadcrumbFullScreen
+            breadcrumbSubTitle="AI, SEO, and digital insights to help businesses grow smarter."
+        >
+            <section id="blog-list" className="blog-grid pt-space pb-space">
                 <div className="container">
                     <div className="row g-xxl-7 g-xl-6 g-6">
                         {blogs.map((blog) => (

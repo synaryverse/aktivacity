@@ -1,1277 +1,715 @@
 'use client'
 import Layout from "@/components/layout/Layout"
-import Link from "next/link"
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import ShowcaseSlider from '@/components/elements/ShowcaseSlider'
-import WebDevelopmentChooseCarousel from '@/components/elements/WebDevelopmentChooseCarousel'
 import WebDevelopmentTestimonialCarousel from '@/components/elements/WebDevelopmentTestimonialCarousel'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
 
+/* ===========================================================================
+   Content
+   Paragraphs use **double asterisks** for accent words (they resolve to lime).
+   =========================================================================== */
+const PHILOSOPHY = 'We build websites and web apps that stay **fast**, **secure**, **easy to manage** and ready to **scale** with your business. Built in Karachi, **never a template**.'
+
+const CAPABILITIES = [
+    {
+        id: 'websites', title: 'Custom Websites', diagram: 'website',
+        text: 'Responsive, conversion-focused websites built around your brand. Every layout is designed to turn **clicks into customers** and to load **under a second** on every device.',
+    },
+    {
+        id: 'webapps', title: 'Web Applications', diagram: 'architecture',
+        text: 'Enterprise platforms and SaaS tools engineered to **scale**. Clean architecture, secure backends and seamless **API integrations** working as one connected system.',
+    },
+    {
+        id: 'ecommerce', title: 'E-Commerce Stores', diagram: 'commerce',
+        text: 'Shopify, custom stores and multi-vendor marketplaces **designed to sell**. Secure payment gateways, optimised product pages and checkouts that **reduce abandonment**.',
+    },
+    {
+        id: 'mobile', title: 'Mobile Apps', diagram: 'mobile',
+        text: 'Native iOS and Android apps built for **performance** and delight, from architecture and UI design to launch and **post-launch support**.',
+    },
+    {
+        id: 'uiux', title: 'UI/UX Design', diagram: 'wireframe',
+        text: 'Research-led wireframes and interactive prototypes, tested and refined until every touchpoint feels **intuitive** and **converts**.',
+    },
+    {
+        id: 'cms', title: 'CMS Development', diagram: 'cms',
+        text: 'WordPress, custom and headless CMS builds with Contentful or Sanity that give your team **full control**, publishing without the **technical headaches**.',
+    },
+]
+
+const PROCESS_TEXT = 'Requirements analysis and **UI/UX prototyping**, then agile development, **testing & QA** across devices, and secure cloud deployment with **ongoing maintenance**.'
+
+const TOOLS = ['flutter', 'kotlin', 'laravel', 'nodejs', 'python', 'react-native', 'shopify-logo', 'swift', 'webflow', 'wordpress-logo']
+
+const PROBLEMS = [
+    { stat: '67%', title: 'Outdated or slow websites', text: 'Poor performance drives 67% of users away within 3 seconds.' },
+    { stat: 'UX', title: 'Low engagement & conversions', text: 'Bad UI/UX design limits business growth and revenue.' },
+    { stat: '58%', title: 'No mobile optimisation', text: '58% of traffic abandons non-responsive platforms.' },
+    { stat: '10×', title: 'Scalability issues', text: 'Systems fail as traffic grows without proper architecture.' },
+]
+
+const WHY = [
+    { title: 'Experienced web team', desc: 'Years of hands-on experience building websites and applications for businesses across Pakistan — we know what works in your market.' },
+    { title: 'Modern stack, built to scale', desc: "React, Next.js and Node.js — the same technologies powering the world's fastest, most scalable products." },
+    { title: 'Mobile-first performance', desc: 'Optimised for speed, Core Web Vitals and flawless performance on every device — because slow websites lose customers.' },
+    { title: 'Agile, fully transparent', desc: "No black boxes: a clear roadmap, weekly deliverables and constant communication, so you're always in control." },
+    { title: 'Local insight, global standards', desc: 'Deep understanding of the Pakistani market with code quality and design standards that compete globally.' },
+    { title: 'Support after launch', desc: 'Maintenance, updates and technical support after launch, so your digital product keeps growing.' },
+]
+
+const FAQS = [
+    { q: 'How long does web development take in Pakistan?', a: 'The timeline for web development depends on the complexity and scope of your project. A simple business or portfolio website typically takes 4 to 6 weeks from design to launch. Custom web applications and SaaS platforms require 3 to 6 months, covering architecture, development, testing, and deployment. Mobile app development — both iOS and Android — generally takes 12 to 20 weeks. At our Karachi-based agency, we share a clear project timeline before work begins so you always know exactly where your project stands.' },
+    { q: 'Do you build mobile-friendly websites in Pakistan?', a: 'Yes — every website we develop is fully mobile-friendly by default. We follow a mobile-first development approach, meaning your site is designed and optimized for smartphones before scaling up to desktop. All our builds include responsive web design that adapts seamlessly across all screen sizes and devices. We also integrate Progressive Web App (PWA) capabilities, allowing your website to function like a native app — fast, offline-capable, and installable — giving Pakistani users the best possible experience on any device.' },
+    { q: 'Do you offer web development services across Pakistan?', a: "Yes — while our headquarters is based in Karachi, we actively serve clients across all major cities including Lahore, Islamabad, and Faisalabad. Our remote delivery model means geography is never a barrier — we work with businesses from every corner of Pakistan through streamlined digital collaboration, regular video calls, and project management tools that keep communication clear and efficient. Whether you're a startup in Islamabad or an enterprise in Lahore, we deliver the same quality of service." },
+    { q: 'Can you develop custom web applications for my business?', a: 'Absolutely. We specialize in building fully custom web applications tailored to your specific business processes and goals. Our team develops scalable backend systems using modern frameworks, with clean code architecture built to handle growth. We handle complex third-party API integrations — payment gateways, CRMs, ERPs, and more — to make your application work as one connected platform. All our web applications are deployed on cloud infrastructure, ensuring high availability, security, and performance for businesses operating in Pakistan and beyond.' },
+    { q: 'Do you provide ongoing support after website launch?', a: "Yes — our relationship doesn't end at launch. We offer comprehensive monthly maintenance packages that include regular security updates, bug fixes, and software upgrades to keep your website protected and up to date. Our team also provides continuous performance monitoring, ensuring fast load times and a smooth user experience at all times. Whether you need minor content updates or major feature additions down the road, our support plans are flexible and designed to grow with your business needs." },
+    { q: 'How much does web development cost in Pakistan?', a: 'Web development costs in Pakistan vary based on project type and complexity. A basic business website typically ranges from PKR 50,000 to PKR 150,000. A custom web application or e-commerce store can range from PKR 200,000 to PKR 800,000 or more, depending on features and integrations. Mobile app development is generally priced between PKR 300,000 and PKR 1,500,000 for a fully custom native app. We provide detailed proposals with transparent pricing after understanding your specific requirements — no hidden charges, no surprises.' },
+    { q: 'Which is the best web development company in Karachi, Pakistan?', a: 'The best web development company for your business is one that combines technical expertise, industry experience, and a deep understanding of the Pakistani market. Our Karachi-based agency offers end-to-end web and app development services — from custom website design and e-commerce development to mobile apps and CMS solutions. We have delivered projects for businesses across retail, real estate, healthcare, and e-commerce sectors throughout Pakistan, with a proven track record of on-time delivery and measurable results.' },
+    { q: 'Should I choose WordPress or a custom website for my business in Pakistan?', a: 'Both are valid options — the right choice depends on your business needs and budget. WordPress is ideal for blogs, small business websites, and content-heavy platforms. It is cost-effective, easy to manage, and has a large ecosystem of plugins. A custom-built website is the better choice when you need unique functionality, complex integrations, high performance, or a scalable web application that WordPress cannot accommodate. For most small to medium businesses in Pakistan, we recommend starting with WordPress and migrating to a custom solution as your business grows.' },
+    { q: 'What is the difference between a website and a web application?', a: 'A website is primarily informational — it presents your brand, services, and content to visitors, like a digital brochure or blog. A web application is interactive and functional — it allows users to log in, manage data, process transactions, and perform complex tasks, like an online store, booking system, or project management tool. In Pakistan, many growing businesses start with a website and later invest in a custom web application as their operations scale. Our team develops both, and we help you determine which solution best fits your current and future business needs.' },
+    { q: 'Do I need a mobile app or is a website enough for my business in Pakistan?', a: "For most Pakistani businesses, a well-optimized, mobile-first website is the strongest starting point. It covers the majority of your audience across all devices without the added cost of app development. However, a dedicated mobile app becomes valuable when you need push notifications, offline functionality, loyalty programs, or a highly personalized user experience — common in e-commerce, food delivery, health, and fintech sectors. The best approach depends on your audience behavior, business model, and growth stage. We consult with you to recommend the right solution — whether that's a PWA, a native app, or both." },
+]
+
+// film-grain noise (kept out of the styled-jsx block on purpose, see .wd-grain)
+const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
+
+const pad = (n) => String(n).padStart(2, '0')
+const openQuote = (e) => { if (e) e.preventDefault(); window.dispatchEvent(new Event('openQuoteModal')) }
+
+/* ===========================================================================
+   Building blocks
+   =========================================================================== */
+
+// Paragraph whose words un-blur as you scroll ("crawl"). range = progress window "start,end".
+function Crawl({ text, range = '0.1,0.78', className = '' }) {
+    const parts = text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean)
+    const words = []
+    parts.forEach((p, pi) => {
+        const accent = p.startsWith('**')
+        p.replace(/\*\*/g, '').split(/(\s+)/).forEach((w, wi) => {
+            if (!w) return
+            if (/^\s+$/.test(w)) words.push(' ')
+            else words.push(<span key={`${pi}-${wi}`} className="w" data-a={accent ? '1' : undefined}>{w}</span>)
+        })
+    })
+    return <p className={`crawl ${className}`} data-range={range}>{words}</p>
+}
+
+// Line diagrams: every .draw element is traced with stroke-dashoffset as the card scrolls
+const A = 'st-a' // accent stroke
+function Diagram({ type }) {
+    const t = (x, y, s, cls = 'tx-2') => <text className={`draw ${cls}`} data-fade x={x} y={y}>{s}</text>
+    const common = { className: 'wd-card__svg', viewBox: '0 0 420 340', fill: 'none' }
+    switch (type) {
+        case 'website':
+            return (
+                <svg {...common} role="img" aria-label="Diagram: a responsive website with performance scores">
+                    <rect className={`draw ${A}`} x="40" y="30" width="340" height="200" rx="10" />
+                    <path className="draw st-2" d="M40 64 H380" />
+                    <circle className="draw fl-a" data-fade cx="62" cy="47" r="3" />
+                    <circle className="draw fl-2" data-fade cx="76" cy="47" r="3" />
+                    <circle className="draw fl-2" data-fade cx="90" cy="47" r="3" />
+                    <rect className="draw st-1" x="64" y="88" width="170" height="12" rx="6" />
+                    <rect className="draw st-3" x="64" y="112" width="250" height="10" rx="5" />
+                    <rect className="draw st-3" x="64" y="132" width="210" height="10" rx="5" />
+                    <rect className={`draw ${A}`} x="64" y="172" width="110" height="28" rx="14" />
+                    <rect className="draw st-2" x="290" y="150" width="66" height="60" rx="8" />
+                    <path className="draw st-3" d="M40 272 H380" />
+                    <path className={`draw ${A} sw-2`} d="M40 272 L118 272" />
+                    {t(40, 300, 'LCP 0.8s', 'tx-a')}
+                    {t(150, 300, 'SEO 100')}
+                    {t(262, 300, 'MOBILE ✓')}
+                </svg>
+            )
+        case 'architecture':
+            return (
+                <svg {...common} role="img" aria-label="Diagram: frontend, API and auth over a database">
+                    <rect className={`draw ${A}`} x="60" y="30" width="300" height="62" rx="8" />
+                    <rect className="draw st-1" x="20" y="140" width="170" height="62" rx="8" />
+                    <rect className="draw st-1" x="230" y="140" width="170" height="62" rx="8" />
+                    <rect className="draw st-3" x="110" y="250" width="200" height="62" rx="8" />
+                    <path className="draw st-2" d="M150 92 V116 H105 V140" />
+                    <path className="draw st-2" d="M270 92 V116 H315 V140" />
+                    <path className="draw st-2" d="M105 202 V226 H210 V250" />
+                    <path className="draw st-2" d="M315 202 V226 H210 V250" />
+                    <circle className="draw fl-a" data-fade cx="210" cy="61" r="3" />
+                    {t(76, 66, 'frontend')}
+                    {t(36, 176, 'api')}
+                    {t(246, 176, 'auth')}
+                    {t(126, 286, 'database', 'tx-3')}
+                </svg>
+            )
+        case 'commerce':
+            return (
+                <svg {...common} role="img" aria-label="Diagram: products flowing into a cart and a secure checkout">
+                    {[30, 150, 270].map((x, i) => (
+                        <g key={x}>
+                            <rect className={`draw ${i === 1 ? A : 'st-1'}`} x={x} y="30" width="120" height="120" rx="10" />
+                            <rect className="draw st-3" x={x + 16} y="46" width="88" height="56" rx="6" />
+                            <rect className="draw st-2" x={x + 16} y="114" width="60" height="8" rx="4" />
+                        </g>
+                    ))}
+                    <path className="draw st-2" d="M90 150 V186 H210 V214" />
+                    <path className={`draw ${A}`} d="M210 150 V214" />
+                    <path className="draw st-2" d="M330 150 V186 H210" />
+                    <rect className="draw st-1" x="130" y="214" width="160" height="50" rx="8" />
+                    <rect className={`draw ${A}`} x="150" y="286" width="120" height="30" rx="15" />
+                    <circle className="draw fl-a" data-fade cx="168" cy="301" r="3" />
+                    {t(146, 244, 'cart · 3 items')}
+                    {t(180, 305, 'checkout', 'tx-a')}
+                    {t(300, 305, 'paid ✓', 'tx-3')}
+                </svg>
+            )
+        case 'mobile':
+            return (
+                <svg {...common} role="img" aria-label="Diagram: a mobile app shipping to iOS and Android">
+                    <rect className="draw st-1" x="140" y="20" width="140" height="300" rx="22" />
+                    <rect className="draw st-3" x="190" y="34" width="40" height="8" rx="4" />
+                    {[66, 116, 166, 216].map((y, i) => (
+                        <g key={y}>
+                            <rect className={`draw ${i === 0 ? A : i < 2 ? 'st-1' : 'st-3'}`} x="158" y={y} width="104" height="38" rx="8" />
+                            <circle className={`draw ${i === 0 ? 'fl-a' : 'fl-2'}`} data-fade cx="174" cy={y + 19} r="3" />
+                        </g>
+                    ))}
+                    <rect className="draw st-2" x="186" y="282" width="48" height="6" rx="3" />
+                    <path className="draw st-2" d="M140 120 H80 V260 H140" />
+                    <path className="draw st-2" d="M280 170 H340 V60" />
+                    <path className={`draw ${A}`} d="M326 46 a14 14 0 0 1 28 0 v14 h-28 z" />
+                    {t(54, 284, 'android')}
+                    {t(320, 92, 'ios', 'tx-a')}
+                    {t(300, 30, 'push', 'tx-3')}
+                </svg>
+            )
+        case 'wireframe':
+            return (
+                <svg {...common} role="img" aria-label="Diagram: a wireframe turning into a prototype">
+                    <rect className="draw st-1" x="30" y="40" width="170" height="250" rx="12" />
+                    <rect className="draw st-3" x="48" y="62" width="134" height="70" rx="6" />
+                    <path className="draw st-3" d="M48 62 L182 132 M182 62 L48 132" />
+                    <rect className="draw st-3" x="48" y="148" width="100" height="8" rx="4" />
+                    <rect className="draw st-3" x="48" y="166" width="134" height="8" rx="4" />
+                    <rect className="draw st-3" x="48" y="184" width="120" height="8" rx="4" />
+                    <rect className="draw st-2" x="48" y="226" width="74" height="26" rx="13" />
+                    <path className="draw st-2" d="M210 165 H226" />
+                    <path className={`draw ${A}`} d="M226 158 L236 165 L226 172" />
+                    <rect className={`draw ${A}`} x="246" y="40" width="150" height="250" rx="12" />
+                    <rect className="draw st-1" x="262" y="62" width="118" height="70" rx="6" />
+                    <rect className="draw st-1" x="262" y="148" width="90" height="8" rx="4" />
+                    <rect className="draw st-2" x="262" y="166" width="118" height="8" rx="4" />
+                    <rect className={`draw ${A}`} x="262" y="226" width="74" height="26" rx="13" />
+                    <path className={`draw ${A}`} d="M318 248 l10 24 l4 -10 l10 -4 z" />
+                    {t(30, 320, 'wireframe', 'tx-3')}
+                    {t(246, 320, 'prototype', 'tx-a')}
+                </svg>
+            )
+        case 'cms':
+            return (
+                <svg {...common} role="img" aria-label="Diagram: content blocks publishing to a live page">
+                    <rect className="draw st-1" x="30" y="40" width="150" height="260" rx="10" />
+                    <rect className={`draw ${A}`} x="46" y="58" width="118" height="40" rx="6" />
+                    <rect className="draw st-2" x="46" y="110" width="118" height="70" rx="6" />
+                    <rect className="draw st-2" x="46" y="192" width="118" height="40" rx="6" />
+                    <rect className="draw st-3" x="46" y="244" width="118" height="40" rx="6" />
+                    <path className="draw st-2" d="M180 170 H232" />
+                    <path className={`draw ${A}`} d="M224 162 L234 170 L224 178" />
+                    <rect className="draw st-1" x="244" y="40" width="150" height="260" rx="10" />
+                    <path className="draw st-3" d="M244 70 H394" />
+                    <rect className={`draw ${A}`} x="260" y="86" width="96" height="10" rx="5" />
+                    <rect className="draw st-2" x="260" y="108" width="118" height="70" rx="6" />
+                    <rect className="draw st-3" x="260" y="192" width="118" height="8" rx="4" />
+                    <rect className="draw st-3" x="260" y="210" width="100" height="8" rx="4" />
+                    {t(58, 82, 'title', 'tx-a')}
+                    {t(58, 150, 'media')}
+                    {t(58, 216, 'text')}
+                    {t(196, 160, 'publish', 'tx-3')}
+                    {t(260, 324, 'live page ✓', 'tx-a')}
+                </svg>
+            )
+        case 'process':
+            return (
+                <svg {...common} className="wd-card__svg wd-card__svg--wide" role="img" aria-label="Diagram: analyse, prototype, build, test and deploy">
+                    {[['analyse', 30, 30], ['prototype', 230, 92], ['build', 30, 154], ['test & qa', 230, 216], ['deploy', 30, 278]].map(([label, x, y], i, arr) => (
+                        <g key={label}>
+                            <rect className={`draw ${i === arr.length - 1 ? A : 'st-1'}`} x={x} y={y} width="160" height="44" rx="8" />
+                            <circle className={`draw ${i === arr.length - 1 ? 'fl-a' : 'fl-2'}`} data-fade cx={x + 18} cy={y + 22} r="3" />
+                            {t(x + 32, y + 26, `${pad(i + 1)}  ${label}`, i === arr.length - 1 ? 'tx-a' : 'tx-2')}
+                        </g>
+                    ))}
+                    <path className="draw st-2" d="M190 52 H210 V114 H230" />
+                    <path className="draw st-2" d="M230 114 H210 V176 H190" />
+                    <path className="draw st-2" d="M190 176 H210 V238 H230" />
+                    <path className={`draw ${A}`} d="M230 238 H210 V300 H190" />
+                </svg>
+            )
+        default:
+            return null
+    }
+}
+
+/* ===========================================================================
+   Page
+   =========================================================================== */
 export default function WebApp() {
-    const [activeDeliv, setActiveDeliv] = useState(0)
-    const [openFaq, setOpenFaq] = useState(null);
-    const [modalOpen, setModalOpen] = useState(false)
-    const [scrolled, setScrolled] = useState(false)
+    const rootRef = useRef(null)
+    const [openFaq, setOpenFaq] = useState(0)
 
     useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 500)
+        const root = rootRef.current
+        if (!root) return
+        const clamp = (v) => Math.max(0, Math.min(1, v))
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        const pins = Array.from(root.querySelectorAll('[data-pin]'))
+
+        // colours the words fade between (dark / light theme)
+        const palette = () => document.documentElement.dataset.theme === 'light'
+            ? { dim: [196, 191, 180], ink: [17, 15, 12], acc: [17, 15, 12] }
+            : { dim: [78, 78, 74], ink: [255, 255, 255], acc: [233, 254, 73] }
+        let pal = palette()
+
+        // prepare line drawings: dash = full length, offset = length (hidden)
+        pins.forEach((pin) => pin.querySelectorAll('.draw').forEach((el) => {
+            if (el.dataset.fade !== undefined || !el.getTotalLength) { el.style.opacity = '0'; return }
+            try {
+                const len = el.getTotalLength()
+                if (len > 0) { el.style.strokeDasharray = String(len); el.style.strokeDashoffset = String(len) } else el.style.opacity = '0'
+            } catch { el.style.opacity = '0' }
+        }))
+
+        // one progress value (0..1) drives a pinned section: words, lines, bar
+        const update = (pin, t) => {
+            pin.querySelectorAll('p.crawl').forEach((p) => {
+                const [a, b] = (p.dataset.range || '0,1').split(',').map(Number)
+                const u0 = clamp((t - a) / (b - a))
+                const ws = p.querySelectorAll('.w')
+                const head = u0 * (ws.length + 2.2)
+                ws.forEach((w, i) => {
+                    const x = clamp((head - i) / 2.2)
+                    const u = x * x * (3 - 2 * x)
+                    const to = w.dataset.a ? pal.acc : pal.ink
+                    const c = pal.dim.map((d, k) => Math.round(d + (to[k] - d) * u))
+                    w.style.filter = `blur(${((1 - u) * 8).toFixed(2)}px)`
+                    w.style.opacity = (0.22 + 0.78 * u).toFixed(3)
+                    w.style.color = `rgb(${c[0]},${c[1]},${c[2]})`
+                    if (w.dataset.a) w.style.setProperty('--mark', `rgba(233,254,73,${(u * 0.9).toFixed(3)})`)
+                })
+            })
+            const draws = pin.querySelectorAll('.draw')
+            const n = draws.length
+            draws.forEach((el, r) => {
+                const k = clamp((1.5 * t - 0.05 - (r / n) * 0.35) * 2.2)
+                const len = parseFloat(el.style.strokeDasharray)
+                if (len) el.style.strokeDashoffset = (len * (1 - k)).toFixed(1)
+                else el.style.opacity = k.toFixed(2)
+            })
+            const fill = pin.querySelector('[data-pinfill]')
+            if (fill) fill.style.width = `${(t * 100).toFixed(1)}%`
         }
-        window.addEventListener('scroll', handleScroll)
-        return () => window.removeEventListener('scroll', handleScroll)
+
+        const progressOf = (pin) => {
+            const r = pin.getBoundingClientRect()
+            const span = r.height - window.innerHeight
+            return span <= 0 ? (r.top < window.innerHeight * 0.5 ? 1 : 0) : clamp(-r.top / span)
+        }
+
+        // hero copy fades & lifts as you leave it
+        const heroIn = root.querySelector('.wd-hero-in')
+        const heroFade = (y) => {
+            if (!heroIn) return
+            heroIn.style.opacity = clamp(1 - y / (window.innerHeight * 0.85)).toFixed(3)
+            heroIn.style.transform = `translateY(${(-0.12 * y).toFixed(1)}px)`
+        }
+
+        if (reduce) { pins.forEach((p) => update(p, 1)); return }
+        pins.forEach((p) => update(p, progressOf(p)))
+        heroFade(window.scrollY)
+
+        // theme switch: recolour immediately
+        const themeObs = new MutationObserver(() => { pal = palette(); pins.forEach((p) => update(p, progressOf(p))) })
+        themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+
+        // ---- drive everything straight from the scroll position ----
+        // (no async plugin needed: works the moment the page mounts, with or without Lenis)
+        let frame = 0
+        const render = () => {
+            frame = 0
+            const vh = window.innerHeight
+            pins.forEach((pin) => {
+                const r = pin.getBoundingClientRect()
+                if (r.bottom < -vh * 0.25 || r.top > vh * 1.25) return // off screen: skip the work
+                update(pin, progressOf(pin))
+            })
+            heroFade(window.scrollY)
+        }
+        const onScroll = () => { if (!frame) frame = requestAnimationFrame(render) }
+        window.addEventListener('scroll', onScroll, { passive: true })
+        window.addEventListener('resize', onScroll)
+
+        // smooth scroll with the reference's feel (1.1s, ease-out cubic)
+        const lenis = new Lenis({ duration: 1.1, easing: (e) => 1 - Math.pow(1 - e, 3), autoRaf: true })
+        window.__lenis = lenis
+        lenis.on('scroll', onScroll)
+
+        // in-page anchors glide with Lenis ("#" alone is the quote button, skip it)
+        const onAnchor = (e) => {
+            const a = e.target.closest && e.target.closest('a[href^="#"]')
+            const href = a && a.getAttribute('href')
+            if (!href || href.length < 2 || e.button !== 0 || e.metaKey || e.ctrlKey) return
+            const el = document.querySelector(href)
+            if (!el) return
+            e.preventDefault()
+            const y = el.getBoundingClientRect().top + window.scrollY
+            lenis.scrollTo(y, { duration: Math.min(4, Math.max(1.2, Math.abs(y - window.scrollY) / 1200)), easing: (k) => -(Math.cos(Math.PI * k) - 1) / 2 })
+        }
+        root.addEventListener('click', onAnchor)
+
+        return () => {
+            if (frame) cancelAnimationFrame(frame)
+            window.removeEventListener('scroll', onScroll)
+            window.removeEventListener('resize', onScroll)
+            themeObs.disconnect()
+            root.removeEventListener('click', onAnchor)
+            if (window.__lenis === lenis) delete window.__lenis
+            lenis.destroy()
+        }
     }, [])
 
-    const toggleAccordion = (index) => {
-        setActiveDeliv(activeDeliv === index ? null : index)
-    }
-
-    const deliverables = [
-        {
-            title: "Custom Website Development",
-            desc: "Your website is your most powerful sales tool — and we build it to perform. We craft fully responsive, visually compelling websites tailored to your brand identity and business goals. Every layout is strategically designed with conversion in mind, guiding visitors through a seamless journey that turns clicks into customers."
-        },
-        {
-            title: "Web Application Developmentt",
-            desc: "From complex enterprise platforms to lightweight SaaS tools, we engineer web applications built to scale with your business. Our team develops robust backend systems with clean architecture, ensuring speed, security, and reliability at every layer. We integrate third-party APIs and microservices seamlessly, so your application works as one connected, high-performing ecosystem."
-        },
-        {
-            title: "E-Commerce Website Development",
-            desc: "We build online stores that are designed to sell — not just look good. Whether you need a powerful Shopify store, a fully custom e-commerce solution, or a multi-vendor marketplace, we deliver it with precision. Our builds include secure payment gateway integrations, optimized product pages, and streamlined checkout flows that reduce cart abandonment and maximize revenue."
-        },
-        {
-            title: "Mobile App Development",
-            desc: "We bring your idea to life across every device with native iOS and Android app development built for performance and user delight. Our mobile development process covers everything from architecture planning and UI design to launch and post-deployment support. Whether you need a standalone app or a cross-platform solution, we deliver smooth, fast, and intuitive experiences that users keep coming back to."
-        },
-        {
-            title: "UI/UX Design",
-            desc: "Great design is more than aesthetics — it's the difference between a user who stays and one who leaves. We begin every project with deep user research, crafting wireframes and interactive prototypes that map the ideal digital experience. Through continuous usability testing and iterative improvements, we ensure every touchpoint is intuitive, engaging, and aligned with your business objectives."
-        },
-        {
-            title: "CMS Development",
-            desc: "We build content management systems that give your team full control without the technical headaches. From custom-built CMS platforms and WordPress development to modern headless architectures powered by tools like Contentful or Sanity, we tailor the solution to your workflow. Our CMS builds are fast, flexible, and scalable — making it easy to publish, update, and manage your content as your business grows."
-        }
-    ]
-
     return (
-        <>
-            <Layout headerStyle={2} footerStyle={3}>
-                <section className="services-hero-section d-flex align-items-center overflow-hidden">
-                    {/* Animated Grid Background */}
-                    <div className="premium-grid" />
+        <Layout headerStyle={2} footerStyle={3}>
+            <div className="wd-lv" ref={rootRef}>
+                <div className="wd-grain" aria-hidden="true" style={{ backgroundImage: GRAIN }} />
 
-                    <div className="container-fluid px-lg-5 position-relative z-1">
-                        <div className="hero-main-box">
-                            {/* Noise Texture Overlay */}
-                            <div className="noise-texture" />
-
-                            {/* Decorative Background Elements */}
-                            <div className="box-blur-blob blob-1" />
-                            <div className="box-blur-blob blob-2" />
-
-                            <div className="container ps-lg-10">
-                                <div className="row align-items-center g-xxl-10 g-5 position-relative z-1">
-                                    <div className="col-lg-7">
-                                        <div className="services-hero-content text-start">
-                                            <div className="hero-badge mb-4 d-inline-block">
-                                                <span className="text-uppercase fw-bold ls-2">Innovation & Growth</span>
-                                            </div>
-                                            <h1 className="black-clr mb-xxl-8 mb-xl-6 mb-5 display-3 fw-bold">
-                                                Web Development Services in Karachi
-                                            </h1>
-                                            <h4 className="black-clr mb-xxl-6 mb-xl-5 mb-4 fw-medium opacity-75">
-                                                Your Trusted Partner for Custom Websites & Web Applications That Drive Real Business Growth
-                                            </h4>
-                                            <p className="black-clr mb-xxl-10 mb-xl-8 mb-6 fs-5 opacity-75">
-                                                Aktivacity is a Karachi-based web development agency helping businesses across Pakistan build powerful digital experiences. We specialize in custom websites, web applications, e-commerce stores, and mobile apps — combining modern technology with strategic design to drive user engagement, expand your digital presence, and deliver measurable business growth. Partner with us and get a digital solution built to perform.                                            </p>
-                                            <div className="hero-cta-form">
-                                                <form className="d-flex flex-sm-row flex-column gap-3">
-                                                    <button type="submit" className="hero-box-btn py-3 px-xxl-10 px-6 fw-bold whitespace-nowrap">
-                                                        Book a Free Consultation
-                                                        <span className="rot60 d-inline-block ms-2">
-                                                            <i className="fas fa-arrow-up" />
-                                                        </span>
-                                                    </button>
-                                                </form>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="col-lg-5">
-                                        <div className="services-hero-thumb position-relative text-center">
-                                            <img src="/assets/img/web-app/web-app-hero-image.png" alt="Web & App Development" className="img-fluid floating-img" />
-                                            {/* Tech Tags */}
-                                            <div className="tech-tag tag-react">React</div>
-                                            <div className="tech-tag tag-node">Node.js</div>
-                                            <div className="tech-tag tag-ios">iOS/Android</div>
-                                            <div className="tech-tag tag-aws">AWS</div>
-
-                                            {/* Glow Effect behind image */}
-                                            <div className="img-glow-effect" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                {/* ================= Hero ================= */}
+                <section className="wd-hero">
+                    <div className="wd-hero__glow" aria-hidden="true" />
+                    <div className="wd-hero-in">
+                        <p className="wd-hero__meta"><span className="wd-dot" /> Aktivacity <span className="wd-sep">/</span> Karachi, PK</p>
+                        <h1 className="wd-hero__title">
+                            <span>Web Development in Karachi.</span>
+                            <span className="wd-dim">Built to perform.</span>
+                        </h1>
+                        <p className="wd-hero__lede">We design and build websites, web apps and online stores for businesses across Pakistan. No templates. No black boxes. You own all of it.</p>
+                        <div className="wd-hero__actions">
+                            <a href="#" className="wd-btn" onClick={openQuote}>Book a free consultation</a>
+                            <a href="#capabilities" className="wd-textlink">See what we build</a>
                         </div>
                     </div>
-
-                    <style jsx>{`
-                        .services-hero-section {
-                            padding-top: 140px; /* Space for fixed navbar */
-                            padding-bottom: 60px;
-                            background: #000; /* Dark background behind the yellow box */
-                        }
-                        .hero-main-box { 
-                            background: #e9fe49; 
-                            border-radius: 40px; 
-                            padding: 70px 0; 
-                            box-shadow: 0 30px 100px rgba(233, 254, 73, 0.15); 
-                            border: 1px solid rgba(0, 0, 0, 0.05);
-                            margin: 0 auto;
-                            width: 92%;
-                            max-width: 1500px;
-                            position: relative;
-                            overflow: hidden;
-                        }
-                        .noise-texture {
-                            position: absolute;
-                            inset: 0;
-                            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
-                            opacity: 0.1;
-                            pointer-events: none;
-                            z-index: 1;
-                        }
-                        .black-clr { color: #000 !important; }
-                        .hero-badge {
-                            background: rgba(0, 0, 0, 0.05);
-                            padding: 8px 18px;
-                            border-radius: 100px;
-                            border: 1px solid rgba(0, 0, 0, 0.08);
-                        }
-                        .hero-badge span {
-                            font-size: 0.8rem;
-                            letter-spacing: 2px;
-                            color: #000;
-                        }
-                        .high-perf-tag {
-                            font-size: inherit;
-                            font-weight: inherit;
-                            color: #000;
-                            background: none;
-                            border: none;
-                            padding: 0;
-                            margin-left: 0;
-                            display: inline-block;
-                        }
-                        .hero-box-btn {
-                            background: #000;
-                            color: #fff;
-                            border: none;
-                            border-radius: 100px;
-                            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-                            position: relative;
-                            overflow: hidden;
-                            z-index: 2;
-                        }
-                        .hero-box-btn:hover {
-                            transform: translateY(-5px) scale(1.03);
-                            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
-                        }
-                        .floating-img {
-                            animation: float 6s ease-in-out infinite;
-                            max-width: 100%;
-                            height: auto;
-                            position: relative;
-                            z-index: 2;
-                        }
-                        .tech-tag {
-                            position: absolute;
-                            background: rgba(255, 255, 255, 0.95);
-                            padding: 6px 14px;
-                            border-radius: 10px;
-                            font-size: 0.75rem;
-                            font-weight: 700;
-                            color: #000;
-                            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-                            z-index: 3;
-                            animation: floatTag 4s ease-in-out infinite alternate;
-                        }
-                        .tag-react { top: 15%; left: -5%; }
-                        .tag-node { top: 5%; right: 5%; }
-                        .tag-ios { bottom: 25%; left: -10%; }
-                        .tag-aws { bottom: 10%; right: 0%; }
-
-                        @keyframes floatTag {
-                            from { transform: translateY(0px) rotate(-2deg); }
-                            to { transform: translateY(-12px) rotate(2deg); }
-                        }
-                        @keyframes float {
-                            0% { transform: translateY(0px); }
-                            50% { transform: translateY(-18px); }
-                            100% { transform: translateY(0px); }
-                        }
-                        .img-glow-effect {
-                            position: absolute;
-                            top: 50%;
-                            left: 50%;
-                            transform: translate(-50%, -50%);
-                            width: 100%;
-                            height: 100%;
-                            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
-                            filter: blur(50px);
-                            z-index: 1;
-                        }
-                        .box-blur-blob {
-                            position: absolute;
-                            width: 300px;
-                            height: 300px;
-                            background: rgba(255, 255, 255, 0.3);
-                            filter: blur(80px);
-                            border-radius: 50%;
-                            z-index: 0;
-                        }
-                        .blob-1 { top: -100px; right: -100px; }
-                        .blob-2 { bottom: -100px; left: -100px; background: rgba(0,0,0,0.03); }
-                        .ls-2 { letter-spacing: 2px; }
-                        .rot60 { transform: rotate(45deg); }
-
-                        @media (max-width: 1200px) {
-                            .hero-main-box { width: 95%; padding: 60px 0; }
-                            .tech-tag { padding: 4px 10px; font-size: 0.7rem; }
-                        }
-                        @media (max-width: 991px) {
-                            .hero-main-box { 
-                                width: 100%; 
-                                border-radius: 30px; 
-                                padding: 50px 20px;
-                            }
-                            .display-3 { font-size: 2.2rem; }
-                            .hero-badge { margin-bottom: 15px; }
-                            .floating-img { margin-top: 30px; }
-                            .tech-tag { display: none; }
-                            .services-hero-section { padding-top: 120px; }
-                        }
-                    `}</style>
+                    <div className="wd-hero__foot">
+                        <span>Built in Karachi · Serving all of Pakistan</span>
+                        <span className="wd-scroll"><span /> Scroll</span>
+                    </div>
                 </section>
 
-                <section className="brand-marquee-section pt-xxl-20 pb-xxl-30 pt-xl-15 pb-xl-20 pt-10 pb-15 ">
-                    <div className="container mb-xxl-12 mb-10">
-                        <div className="text-center">
-                            <h6 className="white-clr text-uppercase fw-bold letter-spacing-2">Built With the Best Tools in the Industry</h6>
-                        </div>
+                {/* ================= Tools ================= */}
+                <section className="wd-tools" aria-label="Technologies we use">
+                    <div className="wd-tools__track">
+                        {[...TOOLS, ...TOOLS].map((name, i) => (
+                            <img key={i} src={`/assets/img/web-app/${name}.png`} alt={i < TOOLS.length ? name.replace('-logo', '').replace('-', ' ') : ''} aria-hidden={i >= TOOLS.length} loading="lazy" />
+                        ))}
                     </div>
-
-                    <div className="marquee-box mx-auto">
-                        <div className="marquee-wrapper d-flex flex-column">
-                            {/* Single row of brand logos */}
-                            <div className="marquee-row marquee-right">
-                                <div className="marquee-content">
-                                    {[
-                                        '/assets/img/web-app/flutter.png',
-                                        '/assets/img/web-app/kotlin.png',
-                                        '/assets/img/web-app/laravel.png',
-                                        '/assets/img/web-app/nodejs.png',
-                                        '/assets/img/web-app/python.png',
-                                        '/assets/img/web-app/react-native.png',
-                                        '/assets/img/web-app/shopify-logo.png',
-                                        '/assets/img/web-app/swift.png',
-                                        '/assets/img/web-app/webflow.png',
-                                        '/assets/img/web-app/wordpress-logo.png'
-                                    ].concat([
-                                        '/assets/img/web-app/flutter.png',
-                                        '/assets/img/web-app/kotlin.png',
-                                        '/assets/img/web-app/laravel.png',
-                                        '/assets/img/web-app/nodejs.png',
-                                        '/assets/img/web-app/python.png',
-                                        '/assets/img/web-app/react-native.png',
-                                        '/assets/img/web-app/shopify-logo.png',
-                                        '/assets/img/web-app/swift.png',
-                                        '/assets/img/web-app/webflow.png',
-                                        '/assets/img/web-app/wordpress-logo.png'
-                                    ]).map((src, i) => (
-                                        <div className="marquee-item" key={`r1-${i}`}>
-                                            <img src={src} alt="Brand Logo" />
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <style jsx>{`
-                        .brand-marquee-section {
-                            /* Section ke top aur bottom ka space equal */
-                            padding-top: 60px !important;
-                            padding-bottom: 60px !important;
-                        }
-                        .letter-spacing-2 { letter-spacing: 2px; }
-                        .marquee-box {
-                            max-width: 70%;
-                            /* Heading aur icons ke beech + icons ke neeche equal spacing */
-                            padding: 25px 0 25px;
-                            overflow: hidden;
-                            position: relative;
-                        }
-                        .marquee-box::before, .marquee-box::after 
-                            content: "";
-                            position: absolute;
-                            top: 0;
-                            width: 150px;
-                            height: 100%;
-                            z-index: 2;
-                            pointer-events: none;
-                        }
-                        .marquee-box::before {
-                            left: 0;
-                            background: linear-gradient(to right, #030303 20%, transparent 100%);
-                        }
-                        .marquee-box::after {
-                            right: 0;
-                            background: linear-gradient(to left, #030303 20%, transparent 100%);
-                        }
-                        .marquee-wrapper {
-                            width: 100%;
-                            display: flex;
-                            flex-direction: column;
-                        }
-                        .marquee-row {
-                            display: flex;
-                            overflow: hidden;
-                            width: 100%;
-                            height: 90px;
-                            position: relative;
-                        }
-                        .marquee-content {
-                            display: flex;
-                            width: max-content;
-                            flex-shrink: 0;
-                            height: 100%;
-                            align-items: center;
-                        }
-                        .marquee-item {
-                            flex: 0 0 auto;
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            width: 150px;
-                            height: 60px;
-                            padding: 0 40px; /* Spacing between items */
-                        }
-                        .marquee-item img {
-                            width: 100%;
-                            height: 100%;
-                            object-fit: contain;
-                            opacity: 1;
-                            transition: all 0.4s ease;
-                        }
-                        .marquee-item img:hover {
-                            opacity: 1;
-                            transform: scale(1.1);
-                        }
-                        
-                        .marquee-left .marquee-content {
-                            animation: scrollLeft 60s linear infinite;
-                        }
-                        .marquee-right .marquee-content {
-                            animation: scrollRight 60s linear infinite;
-                        }
-                        
-                        .marquee-wrapper:hover .marquee-content {
-                            animation-play-state: paused;
-                        }
-
-                        @keyframes scrollLeft {
-                            0% { transform: translateX(0); }
-                            100% { transform: translateX(-50%); }
-                        }
-                        @keyframes scrollRight {
-                            0% { transform: translateX(-50%); }
-                            100% { transform: translateX(0); }
-                        }
-
-                        @media (max-width: 1400px) {
-                            .marquee-box { max-width: 85%; }
-                        }
-
-                        @media (max-width: 991px) {
-                            .marquee-box { max-width: 95%; border-radius: 20px; padding: 40px 0; }
-                            .marquee-row { height: 80px; }
-                            .marquee-item { width: 100px; height: 40px; }
-                            .marquee-content { gap: 40px; }
-                            @keyframes scrollLeft {
-                                from { transform: translateX(0); }
-                                to { transform: translateX(calc(-100% - 60px)); }
-                            }
-                            @keyframes scrollRight {
-                                from { transform: translateX(calc(-100% - 60px)); }
-                                to { transform: translateX(0); }
-                            }
-                        }
-                    `}</style>
                 </section>
-                <section className="why-section py-xxl-20 mt-10 py-15 bg-black-2 overflow-hidden">
-                    <div className="container">
-                        <div className="row g-xxl-15 g-xl-12 g-10 align-items-center mt-10">
-                            {/* Left Column: Content + Cards */}
-                            <div className="col-lg-6">
-                                <div className="section-title text-start mb-xxl-12 mb-10">
-                                    <div className="radius-btn text-uppercase cmn-border d-inline-flex radius100 py-2 px-4 theme-clr gap-3 mb-4">
-                                        The Problem We Solve
-                                    </div>
-                                    <h2 className="white-clr display-5 fw-bold mb-6">
-                                        The Web & App Challenges We Solve
-                                    </h2>
-                                    {/* <p className="pra-clr fs-5 mb-0">
-                                        Most businesses fail not because of their idea, but because their technology can't keep up with their growth.
-                                    </p> */}
-                                </div>
 
-                                <div className="problem-cards-wrap d-flex flex-column gap-4">
-                                    {/* Card 1 */}
-                                    <div className="problem-card p-xxl-6 p-xl-5 p-4 rounded-4">
-                                        <div className="d-flex align-items-start gap-4">
-                                            <div className="card-icon">
-                                                <i className="fas fa-bolt-slash theme-clr fs-3" />
-                                            </div>
-                                            <div className="card-text">
-                                                <h5 className="white-clr mb-2 fw-bold">Outdated or Slow Websites</h5>
-                                                <p className="pra-clr mb-0 small">
-                                                    Poor performance drives 67% of users away within 3 seconds.
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* Card 2 */}
-                                    <div className="problem-card p-xxl-6 p-xl-5 p-4 rounded-4">
-                                        <div className="d-flex align-items-start gap-4">
-                                            <div className="card-icon">
-                                                <i className="fas fa-user-minus theme-clr fs-3" />
-                                            </div>
-                                            <div className="card-text">
-                                                <h5 className="white-clr mb-2 fw-bold">Low Engagement & Conversions</h5>
-                                                <p className="pra-clr mb-0 small">
-                                                    Bad UI/UX design limits business growth and revenue.
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* Card 3 */}
-                                    <div className="problem-card p-xxl-6 p-xl-5 p-4 rounded-4">
-                                        <div className="d-flex align-items-start gap-4">
-                                            <div className="card-icon">
-                                                <i className="fas fa-mobile-screen-button theme-clr fs-3" />
-                                            </div>
-                                            <div className="card-text">
-                                                <h5 className="white-clr mb-2 fw-bold">Lack of Mobile Optimization</h5>
-                                                <p className="pra-clr mb-0 small">
-                                                    58% of traffic abandons non-responsive platforms.
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* Card 4 */}
-                                    <div className="problem-card p-xxl-6 p-xl-5 p-4 rounded-4">
-                                        <div className="d-flex align-items-start gap-4">
-                                            <div className="card-icon">
-                                                <i className="fas fa-layer-group theme-clr fs-3" />
-                                            </div>
-                                            <div className="card-text">
-                                                <h5 className="white-clr mb-2 fw-bold">Scalability Issues</h5>
-                                                <p className="pra-clr mb-0 small">
-                                                    Web systems fail as traffic increases without proper architecture.
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Right Column: High-Impact Image */}
-                            <div className="col-lg-6">
-                                <div className="why-image-wrapper position-relative">
-                                    <div className="image-hover-effect rounded-4 overflow-hidden">
-                                        <img
-                                            src="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=2070&auto=format&fit=crop"
-                                            alt="Professional Tech Consultation"
-                                            className="img-fluid w-100 h-100 object-fit-cover"
-                                        />
-                                        <div className="image-overlay-glow" />
-                                    </div>
-                                    {/* Decorative Elements */}
-                                    {/* Decorative Elements removed as per user request */}
-                                    <div className="experience-badge position-absolute bottom-0 start-0 mb-n5 ms-n5 p-xxl-5 p-4 bg-theme rounded-4 d-none d-md-block shadow-lg">
-                                        <h3 className="black-clr fw-bold mb-0 text-nowrap fs-4">No Website, No Business Growth</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                {/* ================= 01 Approach (pinned crawl) ================= */}
+                <section className="wd-pin wd-philosophy" data-pin>
+                    <div className="wd-pin__sticky">
+                        <div className="wd-philosophy__glow" aria-hidden="true" />
+                        <p className="wd-eyebrow wd-philosophy__label">01 — Our approach</p>
+                        <Crawl className="wd-philosophy__text" text={PHILOSOPHY} range="0.02,0.72" />
+                        <div className="wd-pinbar"><span className="wd-pinbar__fill" data-pinfill /></div>
                     </div>
-
-                    <style jsx>{`
-                        .why-section {
-                            background: #050505;
-                            position: relative;
-                            /* Top padding aur thora kam kiya */
-                            padding-top: 30px !important;
-                        }
-                        .problem-card {
-                            background: rgba(255, 255, 255, 0.02);
-                            border: 1px solid rgba(255, 255, 255, 0.05);
-                            transition: all 0.4s ease;
-                            /* Removed min-height to fix excessive bottom spacing */
-                        }
-                        .problem-card:hover, .problem-card.active {
-                            background: rgba(255, 255, 255, 0.05);
-                            border-color: rgba(233, 254, 73, 0.2);
-                            transform: translateX(10px);
-                        }
-                        .bg-theme { background-color: #e9fe49; }
-                        .black-clr { color: #000; }
-                        .why-image-wrapper {
-                            padding: 0;
-                        }
-                        .image-hover-effect {
-                            height: 600px;
-                            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
-                            border: 1px solid rgba(255,255,255,0.1);
-                        }
-                        .image-hover-effect img {
-                            transition: transform 0.8s ease;
-                        }
-                        .why-image-wrapper:hover .image-hover-effect img {
-                            transform: scale(1.05);
-                        }
-                        .image-overlay-glow {
-                            position: absolute;
-                            inset: 0;
-                            background: linear-gradient(45deg, rgba(233, 254, 73, 0.1), transparent);
-                            pointer-events: none;
-                        }
-                        .decor-box {
-                            width: 100px;
-                            height: 100px;
-                            border: 2px solid #e9fe49;
-                            border-radius: 20px;
-                            opacity: 0.2;
-                            animation: rotate 10s linear infinite;
-                        }
-                        @keyframes rotate {
-                            from { transform: rotate(0deg); }
-                            to { transform: rotate(360deg); }
-                        }
-                        .italic { font-style: italic; }
-                        .bg-black-2 { background-color: #080808; }
-
-                        @media (max-width: 991px) {
-                            .image-hover-effect { height: 400px; margin-top: 50px; }
-                            .problem-card:hover, .problem-card.active { transform: translateY(-5px); }
-                        }
-                    `}</style>
                 </section>
-                <section className="deliverables-section py-xxl-20 py-15 bg-black position-relative overflow-hidden">
-                    {/* Grid Background */}
-                    <div className="grid-overlay" />
 
-                    <div className="container position-relative z-1 mt-20">
-                        <div className="row g-xxl-15 g-xl-12 g-10">
-                            {/* Left Column: Heading */}
-                            <div className="col-lg-5">
-                                <div className="radius-btn text-uppercase cmn-border d-inline-flex radius100 py-2 px-4 theme-clr gap-3 mb-4">
-                                    Our Expertise
-                                </div>
-                                <h2 className="white-clr display-4 fw-bold mb-6 lh-sm">
-                                    Our Web & App Development Services                                </h2>
-                                <div className="divider-line w-25 bg-theme mb-6" style={{ height: '4px' }} />
-                                <p className="pra-clr fs-5">
-                                    We don't just build products; we deliver competitive advantages. Every line of code is an investment in your market dominance.
-                                </p>
-                            </div>
-
-                            {/* Right Column: Interactive List */}
-                            <div className="col-lg-7">
-                                <div className="deliverables-list">
-                                    {deliverables.map((item, index) => (
-                                        <div key={index}
-                                            className={`deliverable-item py-xxl-6 py-5 border-bottom border-secondary border-opacity-25 transition-all ${activeDeliv === index ? 'active' : ''}`}
-                                            onClick={() => toggleAccordion(index)}
-                                        >
-                                            <div className="d-flex justify-content-between align-items-center mb-0 item-header">
-                                                <h4 className={`white-clr mb-0 fw-medium transition-all ${activeDeliv === index ? 'theme-clr' : ''}`}>{item.title}</h4>
-                                                <div className={`item-arrow transition-all ${activeDeliv === index ? 'rotate-icon' : ''}`}>
-                                                    <i className="fas fa-arrow-right theme-clr fs-4" />
-                                                </div>
-                                            </div>
-                                            <div className={`deliverable-body overflow-hidden transition-all ${activeDeliv === index ? 'show' : ''}`}>
-                                                <p className="pra-clr fs-6 mt-4 mb-2 pe-xxl-15 pe-lg-10">
-                                                    {item.desc}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
+                {/* ================= The problem ================= */}
+                <section className="wd-problems">
+                    <div className="wd-sec-head">
+                        <h2>The problems we solve</h2>
+                        <span className="wd-eyebrow">Why it matters</span>
                     </div>
-
-                    <style jsx>{`
-                        .deliverables-section {
-                            background-color: #030303;
-                            min-height: 80vh;
-                            display: flex;
-                            align-items: center;
-                        }
-                        .grid-overlay {
-                            position: absolute;
-                            inset: 0;
-                            background-image: 
-                                linear-gradient(rgba(233, 254, 73, 0.03) 1px, transparent 1px),
-                                linear-gradient(90deg, rgba(233, 254, 73, 0.03) 1px, transparent 1px);
-                            background-size: 50px 50px;
-                            pointer-events: none;
-                        }
-                        .deliverable-item {
-                            cursor: pointer;
-                        }
-                        .deliverable-item.active {
-                            padding-left: 20px !important;
-                            border-bottom-color: rgba(233, 254, 73, 0.5) !important;
-                            background: linear-gradient(90deg, rgba(233, 254, 73, 0.05), transparent);
-                        }
-                        .deliverable-body {
-                            max-height: 0;
-                            opacity: 0;
-                            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-                        }
-                        .deliverable-body.show {
-                            max-height: 200px;
-                            opacity: 1;
-                        }
-                        .rotate-icon {
-                            transform: rotate(-45deg);
-                        }
-                        .item-arrow {
-                            transition: all 0.4s ease;
-                        }
-                        .item-header h4 {
-                            transition: all 0.4s ease;
-                        }
-                        .bg-theme { background-color: #e9fe49; }
-                        .italic { font-style: italic; }
-                        
-                        @media (max-width: 991px) {
-                            .grid-overlay { background-size: 30px 30px; }
-                            .deliverable-body.show { max-height: 300px; }
-                        }
-                    `}</style>
-                </section>
-                <section className="cta-banner-section py-xxl-15 py-12 bg-black overflow-hidden ">
-                    <div className="container mt-10">
-                        <div className="cta-capsule-wrapper position-relative p-xxl-6 p-xl-5 p-lg-4 p-4 rounded-pill d-flex align-items-center justify-content-between flex-wrap gap-4">
-                            {/* Animated Background Dots */}
-                            <div className="cta-particles" />
-
-                            <div className="d-flex align-items-center gap-xxl-6 gap-xl-5 gap-3 z-1">
-                                <div className="cta-logo-wrap bg-transparent d-flex align-items-center justify-content-center">
-                                    <img src="/assets/img/element/download.png" alt="Aktiva Logo" style={{ width: '85px', height: '85px', objectFit: 'contain' }} />
-                                </div>
-                                <h3 className="white-clr mb-0 fs-5 fw-medium text-center text-sm-start">
-                                    Ready to Build a High-Performing Digital Platform?                                  </h3>
+                    <div className="wd-problems__grid">
+                        {PROBLEMS.map((p) => (
+                            <div className="wd-problem" key={p.title}>
+                                <span className="wd-problem__stat">{p.stat}</span>
+                                <h3>{p.title}</h3>
+                                <p>{p.text}</p>
                             </div>
-
-                            <Link href="/contact" className="cta-btn radius100 py-2 px-xxl-8 px-5 border border-theme bg-transparent white-clr fw-bold text-uppercase z-1 d-flex align-items-center gap-3 fs-6">
-                                Get a Free Strategy Call
-                                <span className="rot60 d-inline-block transition-all">
-                                    <i className="fas fa-arrow-up theme-clr" />
-                                </span>
-                            </Link>
-                        </div>
+                        ))}
                     </div>
-
-                    <style jsx>{`
-                        .cta-banner-section {
-                            padding-top: 40px !important;
-                            padding-bottom: 40px !important;
-                        }
-
-                        .cta-capsule-wrapper {
-                            background: rgba(10, 10, 10, 0.8);
-                            border: 1px solid rgba(233, 254, 73, 0.2);
-                            box-shadow: 0 0 40px rgba(233, 254, 73, 0.03);
-                            overflow: hidden;
-                            backdrop-filter: blur(10px);
-                        }
-                        .cta-particles {
-                            position: absolute;
-                            inset: 0;
-                            background-image: 
-                                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.05) 1px, transparent 1px),
-                                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.05) 1px, transparent 1px),
-                                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 1px, transparent 1px);
-                            background-size: 100px 100px;
-                            animation: floatParticles 30s linear infinite;
-                        }
-                        @keyframes floatParticles {
-                            from { background-position: 0 0; }
-                            to { background-position: 100px 100px; }
-                        }
-                        .border-theme { border-color: #e9fe49 !important; }
-                        .cta-btn {
-                            text-decoration: none;
-                            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-                        }
-                        .cta-btn :global(.theme-clr) {
-                            transition: color 0.4s ease;
-                        }
-                        .cta-btn:hover {
-                            background-color: #e9fe49 !important;
-                            color: #000 !important;
-                            transform: translateY(-2px);
-                        }
-                        .cta-btn:hover :global(.theme-clr) {
-                            color: #000 !important;
-                        }
-                        .cta-logo-wrap {
-                            width: 60px;
-                            height: 60px;
-                        }
-                        .italic { font-style: italic; }
-                        .rot60 { transform: rotate(45deg); transition: transform 0.4s ease; }
-                        .cta-btn:hover .rot60 { transform: rotate(45deg) translateX(5px); }
-                        
-                        @media (max-width: 991px) {
-                            .cta-capsule-wrapper { 
-                                border-radius: 30px !important; 
-                                text-align: center;
-                                justify-content: center;
-                                padding: 25px 20px !important;
-                            }
-                            .cta-logo-wrap { width: 50px; height: 50px; }
-                        }
-                    `}</style>
                 </section>
-                <section className="process-section py-xxl-20 py-15 bg-black position-relative overflow-hidden">
-                    <div className="grid-overlay" />
-                    <div className="container position-relative z-1 mt-10">
-                        <div className="row g-4 align-items-stretch">
-                            {/* Heading Item */}
-                            <div className="col-lg-4 mb-4">
-                                <div className="section-title h-100 d-flex flex-column justify-content-center pe-lg-15">
-                                    <div className="d-flex align-items-center gap-3 mb-5">
-                                        <div className="radius-btn text-uppercase cmn-border d-inline-flex radius100 py-2 px-4 theme-clr gap-3 mb-0">
-                                            Our Process
-                                        </div>
-                                    </div>
-                                    <h2 className="white-clr display-3 fw-bold mb-8 lh-1" style={{ fontSize: "37px" }}>
-                                        Our Streamlined Development Process
-                                    </h2>
-                                    <p className="pra-clr fs-6 lh-base opacity-75" >
-                                        This structured approach eliminates bottlenecks, accelerates launch timelines, and guarantees scalable solutions that evolve with your Karachi business needs.                                    </p>
-                                </div>
-                            </div>
 
-                            {/* Steps */}
-                            {[
-                                {
-                                    step: "01",
-                                    title: "Requirements Analysis",
-                                    points: ["We conduct thorough business goals and user needs analysis tailored specifically for the Karachi market."]
-                                },
-                                {
-                                    step: "02",
-                                    title: "UI/UX Prototyping",
-                                    points: ["We create conversion-focused designs with mobile-first wireframes for optimal user engagement."]
-                                },
-                                {
-                                    step: "03",
-                                    title: "Agile Development",
-                                    points: ["We build web applications and cross-platform mobile apps using proven agile methodologies."]
-                                },
-                                {
-                                    step: "04",
-                                    title: "Testing & Quality Assurance",
-                                    points: ["We perform comprehensive performance testing and ensure device compatibility across platforms."]
-                                },
-                                {
-                                    step: "05",
-                                    title: "Deployment & Maintenance",
-                                    points: ["We handle secure cloud deployment with ongoing optimization and maintenance support."]
-                                }
-                            ].map((item, index) => (
-                                <div key={index} className="col-lg-4 mb-4">
-                                    <div className="process-card p-xxl-8 p-xl-6 p-5 h-100">
-                                        <div className="d-flex align-items-center justify-content-between mb-5">
-                                            <span className="step-num theme-clr fw-bold fs-4">{item.step}</span>
-                                            <div className="card-icon">
-                                                <i className="fas fa-microchip theme-clr opacity-25 fs-2" />
-                                            </div>
-                                        </div>
-                                        <h4 className="white-clr mb-5 fw-bold">{item.title}</h4>
-                                        <ul className="list-unstyled d-flex flex-column gap-3">
-                                            {item.points.map((pt, pIdx) => (
-                                                <li key={pIdx} className="d-flex align-items-center gap-3">
-                                                    <span className="pra-clr fs-xs">{pt}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                </div>
-                            ))}
+                {/* ================= Capabilities (pinned stacking cards) ================= */}
+                <div id="capabilities" className="wd-sec-head wd-sec-head--top">
+                    <h2>What we build</h2>
+                    <span className="wd-eyebrow">Capabilities</span>
+                </div>
+                {CAPABILITIES.map((c, i) => (
+                    <section className="wd-pin wd-card" data-pin key={c.id} aria-labelledby={`cap-${c.id}`}>
+                        <div className="wd-card__sticky">
+                            <div>
+                                <p className="wd-card__tag"><span className="wd-card__num">{pad(i + 2)}</span><span className="wd-eyebrow">Capability</span></p>
+                                <h3 id={`cap-${c.id}`}>{c.title}</h3>
+                                <Crawl className="wd-card__text" text={c.text} />
+                                <a href="#" className="wd-card__link" onClick={openQuote}>Scope a build <span aria-hidden="true">→</span></a>
+                            </div>
+                            <Diagram type={c.diagram} />
                         </div>
+                    </section>
+                ))}
+                <section className="wd-pin wd-card" data-pin aria-labelledby="cap-process">
+                    <div className="wd-card__sticky">
+                        <div>
+                            <p className="wd-card__tag"><span className="wd-card__num">{pad(CAPABILITIES.length + 2)}</span><span className="wd-eyebrow">Process</span></p>
+                            <h3 id="cap-process">From brief to launch.</h3>
+                            <Crawl className="wd-card__text" text={PROCESS_TEXT} />
+                            <a href="#" className="wd-card__link" onClick={openQuote}>Plan your project <span aria-hidden="true">→</span></a>
+                        </div>
+                        <Diagram type="process" />
                     </div>
-
-                    <style jsx>{`
-                        .process-section {
-                            background-color: #030303;
-                            padding-top: 100px;
-                            padding-bottom: 100px;
-                        }
-                        .process-card {
-                            background: rgba(255, 255, 255, 0.02);
-                            border: 1px solid rgba(255, 255, 255, 0.05);
-                            border-radius: 24px;
-                            transition: all 0.4s ease;
-                        }
-                        .process-card:hover {
-                            background: rgba(233, 254, 73, 0.02);
-                            border-color: rgba(233, 254, 73, 0.3);
-                            transform: translateY(-10px);
-                            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-                        }
-                        .step-num {
-                            font-family: 'Montserrat', sans-serif;
-                            letter-spacing: -1px;
-                        }
-                        .fs-xs { font-size: 0.85rem; }
-                        .ls-2 { letter-spacing: 2px; }
-                        .bg-theme { background-color: #e9fe49; }
-                        .section-pill {
-                            display: inline-block;
-                            padding: 8px 22px;
-                            border-radius: 40px;
-                            border: 1px solid rgba(233,254,73,0.45);
-                            color: #e9fe49;
-                            background: transparent;
-                            font-weight: 700;
-                            letter-spacing: 2px;
-                        }
-                        @media (max-width: 991px) {
-                            .section-pill { padding: 6px 16px; font-size: 0.75rem; }
-                        }
-                        .grid-overlay {
-                            position: absolute;
-                            inset: 0;
-                            background-image: 
-                                linear-gradient(rgba(233, 254, 73, 0.03) 1px, transparent 1px),
-                                linear-gradient(90deg, rgba(233, 254, 73, 0.03) 1px, transparent 1px);
-                            background-size: 50px 50px;
-                            pointer-events: none;
-                        }
-                        
-                        @media (max-width: 991px) {
-                            .process-card { min-width: 100%; }
-                            .grid-overlay { background-size: 30px 30px; }
-                        }
-                    `}</style>
                 </section>
-                <section className="portfolio-spotlight-section py-xxl-20 py-15 bg-black position-relative overflow-hidden">
-                    <div className="container mt-20">
-                        <div className="text-center mb-xxl-15 mb-xl-12 mb-10">
-                            <div className="radius-btn text-uppercase cmn-border d-inline-flex radius100 py-2 px-4 theme-clr gap-3 mb-4">
-                                Case Studies
-                            </div>
-                            <h2 className="white-clr display-4 fw-bold mb-0 text-uppercase ls-2">
-                                Real <span className="theme-clr" style={{ fontSize: 'inherit' }}>Digital Results</span>
-                            </h2>
-                        </div>
 
-                        <ShowcaseSlider />
+                {/* ================= Why us ================= */}
+                <section className="wd-why">
+                    <div className="wd-sec-head">
+                        <h2>Why Aktivacity</h2>
+                        <span className="wd-eyebrow">Our edge</span>
                     </div>
-
-                    <style jsx>{`
-                        .portfolio-spotlight-section {
-                            background-color: #030303;
-                        }
-                        .spotlight-card {
-                            background: rgba(255, 255, 255, 0.03);
-                            border: 1px solid rgba(255, 255, 255, 0.08);
-                            border-radius: 60px;
-                            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
-                        }
-                        .bg-white-opacity {
-                            background: rgba(255, 255, 255, 0.01);
-                        }
-                        .category-tag {
-                            font-family: 'Montserrat', sans-serif;
-                        }
-                        .theme-bg { background-color: #e9fe49; }
-                        .overlay-gradient {
-                            position: absolute;
-                            inset: 0;
-                            background: linear-gradient(90deg, #030303 0%, transparent 20%);
-                        }
-                        .italic { font-style: italic; }
-                        
-                        @media (max-width: 991px) {
-                            .spotlight-card { 
-                                border-radius: 30px; 
-                                margin: 0 10px;
-                            }
-                            .overlay-gradient {
-                                background: linear-gradient(0deg, #030303 0%, transparent 40%);
-                            }
-                            .min-vh-50 { min-height: 400px; }
-                        }
-                    `}</style>
-                </section>
-                <section className="why-choose-section py-xxl-20 py-15 bg-black position-relative overflow-hidden">
-                    <div className="grid-overlay" />
-                    <div className="container position-relative z-1 mt-20">
-                        <div className="text-center mb-xxl-15 mb-xl-12 mb-10">
-                            <div className="radius-btn text-uppercase cmn-border d-inline-flex radius100 py-2 px-4 theme-clr gap-3 mb-4">
-                                Our Edge
+                    <div className="wd-why__grid">
+                        {WHY.map((w, i) => (
+                            <div className="wd-why__item" key={w.title}>
+                                <span className="wd-mono-num">{pad(i + 1)}</span>
+                                <h3>{w.title}</h3>
+                                <p>{w.desc}</p>
                             </div>
-                            <h2 className="white-clr display-4 fw-bold mb-0">
-                                Why Choose Aktivacity
-                            </h2>
-                        </div>
-
-                        <WebDevelopmentChooseCarousel />
+                        ))}
                     </div>
-
-                    <style jsx>{`
-                        .why-choose-section {
-                            background-color: #030303;
-                        }
-                        .choose-card {
-                            background: rgba(255, 255, 255, 0.02);
-                            border: 1px solid rgba(255, 255, 255, 0.05);
-                            border-radius: 32px;
-                            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-                            padding-bottom: 80px !important;
-                        }
-                        .choose-card:hover {
-                            background: rgba(233, 254, 73, 0.03);
-                            border-color: rgba(233, 254, 73, 0.3);
-                            transform: translateY(-8px);
-                        }
-                        .plus-btn {
-                            width: 32px;
-                            height: 32px;
-                            transition: all 0.4s ease;
-                        }
-                        .choose-card:hover .plus-btn {
-                            background-color: #e9fe49;
-                            transform: rotate(90deg);
-                        }
-                        .fs-xs { font-size: 0.9rem; }
-                        @media (max-width: 991px) {
-                            .choose-card { border-radius: 24px; }
-                        }
-                    `}</style>
                 </section>
-                <section className="testimonials-section py-xxl-20 py-15 bg-black position-relative overflow-hidden">
-                    <div className="container mt-20">
-                        <div className="row align-items-center mb-xxl-15 mb-xl-12 mb-10">
-                            <div className="col-lg-12">
-                                <div className="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-6">
-                                    <h2 className="white-clr display-5 fw-bold mb-0 text-lg-start lh-sm max-w-700">
-                                        What Our Clients Say
-                                    </h2>
-                                    <div className="review-badge d-inline-flex align-items-center gap-3 py-2 px-4 border border-white-opacity rounded-pill">
-                                        <div className="stars d-flex gap-1">
-                                            {[1, 2, 3, 4, 5].map(s => <i key={s} className="fas fa-star theme-clr fs-xs" />)}
-                                        </div>
-                                        <div className="line bg-white-opacity" style={{ width: '1px', height: '15px' }} />
-                                        <span className="white-clr fs-xs fw-bold ls-1 text-uppercase">Reviews from Multiple Platforms</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <WebDevelopmentTestimonialCarousel />
+
+                {/* ================= Work ================= */}
+                <section className="wd-block" id="work">
+                    <div className="wd-sec-head">
+                        <h2>Real digital results</h2>
+                        <span className="wd-eyebrow">Case studies</span>
                     </div>
-
-                    <style jsx>{`
-                        .testimonials-section {
-                            background-color: #030303;
-                        }
-                        .border-white-opacity { border-color: rgba(255, 255, 255, 0.1) !important; }
-                        .bg-white-opacity { background: rgba(255, 255, 255, 0.05); }
-                        .bg-white-opacity-hover:hover { background: rgba(255, 255, 255, 0.1); }
-                        
-                        .max-w-700 { max-width: 700px; }
-                        
-                        .testimonial-card {
-                            background: rgba(255, 255, 255, 0.02);
-                            border: 1px solid rgba(255, 255, 255, 0.05);
-                            border-radius: 40px;
-                            transition: all 0.4s ease;
-                        }
-                        .testimonial-card:hover {
-                            background: rgba(255, 255, 255, 0.03);
-                            border-color: rgba(233, 254, 73, 0.3);
-                            transform: translateY(-10px);
-                        }
-                        
-                        .corner-decor {
-                            position: absolute;
-                            top: 0;
-                            right: 0;
-                            width: 60px;
-                            height: 60px;
-                            background: linear-gradient(225deg, transparent 50%, rgba(255, 255, 255, 0.02) 50%);
-                            border-radius: 0 40px 0 0;
-                        }
-
-                        @media (max-width: 991px) {
-                            .testimonial-card { border-radius: 30px; }
-                            .max-w-700 { max-width: 100%; }
-                        }
-                    `}</style>
+                    <div className="wd-block__body"><ShowcaseSlider /></div>
                 </section>
-                <section className="faq-section py-xxl-20 py-15 bg-black position-relative overflow-hidden">
-                    <div className="container mt-20">
-                        <div className="row g-xxl-15 g-xl-12 g-10">
-                            {/* Left: Connect Card */}
-                            <div className="col-lg-4">
-                                <div className="connect-card p-xxl-10 p-xl-8 p-6 position-relative overflow-hidden">
-                                    <div className="d-flex align-items-center gap-4 mb-8">
-                                        <div className="profile-img-wrap">
-                                            <img src="/assets/aktivacity_logo.jpg" alt="Aktivacity" className="rounded-circle" style={{ width: '80px', height: '80px', objectFit: 'cover', border: '1px solid rgba(255,255,255,0.2)' }} />
-                                        </div>
-                                    </div>
-                                    <p className="pra-clr fs-5 mb-10 lh-base opacity-75">
-                                        “Have a question or are you planning something new? Let’s connect and explore.”
-                                    </p>
-                                    <a href="https://linkedin.com/company/aktivacity" className="linkedin-btn py-3 px-6 rounded-pill bg-white d-flex align-items-center justify-content-between transition-all">
-                                        <span className="black-clr fw-bold text-uppercase ls-1 fs-xs">Connect on LinkedIn</span>
-                                        <div className="icon-circle bg-theme rounded-circle d-flex align-items-center justify-content-center" style={{ width: '30px', height: '30px', backgroundColor: '#0077B5' }}>
-                                            <i className="fab fa-linkedin-in white-clr fs-xs" />
-                                        </div>
-                                    </a>
-                                </div>
-                            </div>
-                            {/* Right: FAQ Accordion */}
-                            <div className="col-lg-8">
-                                <h2 className="white-clr display-3 fw-bold mb-12">Web & App Development FAQs</h2>
 
-                                <div className="faq-wrapper d-flex flex-column gap-6">
-                                    {[
-                                        {
-                                            q: "How long does web development take in Pakistan?",
-                                            a: "The timeline for web development depends on the complexity and scope of your project. A simple business or portfolio website typically takes 4 to 6 weeks from design to launch. Custom web applications and SaaS platforms require 3 to 6 months, covering architecture, development, testing, and deployment. Mobile app development — both iOS and Android — generally takes 12 to 20 weeks. At our Karachi-based agency, we share a clear project timeline before work begins so you always know exactly where your project stands."
-                                        },
-                                        {
-                                            q: "Do you build mobile-friendly websites in Pakistan?",
-                                            a: "Yes — every website we develop is fully mobile-friendly by default. We follow a mobile-first development approach, meaning your site is designed and optimized for smartphones before scaling up to desktop. All our builds include responsive web design that adapts seamlessly across all screen sizes and devices. We also integrate Progressive Web App (PWA) capabilities, allowing your website to function like a native app — fast, offline-capable, and installable — giving Pakistani users the best possible experience on any device."
-                                        },
-                                        {
-                                            q: "Do you offer web development services across Pakistan?",
-                                            a: "Yes — while our headquarters is based in Karachi, we actively serve clients across all major cities including Lahore, Islamabad, and Faisalabad. Our remote delivery model means geography is never a barrier — we work with businesses from every corner of Pakistan through streamlined digital collaboration, regular video calls, and project management tools that keep communication clear and efficient. Whether you're a startup in Islamabad or an enterprise in Lahore, we deliver the same quality of service."
-                                        },
-                                        {
-                                            q: "Can you develop custom web applications for my business?",
-                                            a: "Absolutely. We specialize in building fully custom web applications tailored to your specific business processes and goals. Our team develops scalable backend systems using modern frameworks, with clean code architecture built to handle growth. We handle complex third-party API integrations — payment gateways, CRMs, ERPs, and more — to make your application work as one connected platform. All our web applications are deployed on cloud infrastructure, ensuring high availability, security, and performance for businesses operating in Pakistan and beyond."
-                                        },
-                                        {
-                                            q: "Do you provide ongoing support after website launch?",
-                                            a: "Yes — our relationship doesn't end at launch. We offer comprehensive monthly maintenance packages that include regular security updates, bug fixes, and software upgrades to keep your website protected and up to date. Our team also provides continuous performance monitoring, ensuring fast load times and a smooth user experience at all times. Whether you need minor content updates or major feature additions down the road, our support plans are flexible and designed to grow with your business needs."
-                                        },
-                                        {
-                                            q: "How much does web development cost in Pakistan?",
-                                            a: "Web development costs in Pakistan vary based on project type and complexity. A basic business website typically ranges from PKR 50,000 to PKR 150,000. A custom web application or e-commerce store can range from PKR 200,000 to PKR 800,000 or more, depending on features and integrations. Mobile app development is generally priced between PKR 300,000 and PKR 1,500,000 for a fully custom native app. We provide detailed proposals with transparent pricing after understanding your specific requirements — no hidden charges, no surprises."
-                                        },
-                                        {
-                                            q: "Which is the best web development company in Karachi, Pakistan?",
-                                            a: "The best web development company for your business is one that combines technical expertise, industry experience, and a deep understanding of the Pakistani market. Our Karachi-based agency offers end-to-end web and app development services — from custom website design and e-commerce development to mobile apps and CMS solutions. We have delivered projects for businesses across retail, real estate, healthcare, and e-commerce sectors throughout Pakistan, with a proven track record of on-time delivery and measurable results."
-                                        },
-                                        {
-                                            q: "Should I choose WordPress or a custom website for my business in Pakistan?",
-                                            a: "Both are valid options — the right choice depends on your business needs and budget. WordPress is ideal for blogs, small business websites, and content-heavy platforms. It is cost-effective, easy to manage, and has a large ecosystem of plugins. A custom-built website is the better choice when you need unique functionality, complex integrations, high performance, or a scalable web application that WordPress cannot accommodate. For most small to medium businesses in Pakistan, we recommend starting with WordPress and migrating to a custom solution as your business grows."
-                                        },
-                                        {
-                                            q: "What is the difference between a website and a web application?",
-                                            a: "A website is primarily informational — it presents your brand, services, and content to visitors, like a digital brochure or blog. A web application is interactive and functional — it allows users to log in, manage data, process transactions, and perform complex tasks, like an online store, booking system, or project management tool. In Pakistan, many growing businesses start with a website and later invest in a custom web application as their operations scale. Our team develops both, and we help you determine which solution best fits your current and future business needs."
-                                        },
-                                        {
-                                            q: "Do I need a mobile app or is a website enough for my business in Pakistan?",
-                                            a: "For most Pakistani businesses, a well-optimized, mobile-first website is the strongest starting point. It covers the majority of your audience across all devices without the added cost of app development. However, a dedicated mobile app becomes valuable when you need push notifications, offline functionality, loyalty programs, or a highly personalized user experience — common in e-commerce, food delivery, health, and fintech sectors. The best approach depends on your audience behavior, business model, and growth stage. We consult with you to recommend the right solution — whether that's a PWA, a native app, or both."
-                                        }
-                                    ].map((item, index) => (
-                                        <div key={index} className="faq-item">
-                                            <div
-                                                className="faq-header py-6 d-flex align-items-center justify-content-between cursor-pointer border-bottom border-white-opacity transition-all hover-theme"
-                                                onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                                            >
-                                                <h4 className="white-clr mb-0 fw-bold fs-5">{item.q}</h4>
-                                                <div className={`plus-icon transition-all ${openFaq === index ? 'rotate-45 theme-clr' : 'white-clr'}`}>
-                                                    <i className="fas fa-plus" />
-                                                </div>
-                                            </div>
-                                            <div className={`faq-body transition-all overflow-hidden ${openFaq === index ? 'max-h-500 py-6' : 'max-h-0'}`}>
-                                                <p className="pra-clr fs-6 mb-0 lh-lg opacity-75">
-                                                    {item.a}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
+                {/* ================= Testimonials ================= */}
+                <section className="wd-block">
+                    <div className="wd-sec-head">
+                        <h2>What our clients say</h2>
+                        <span className="wd-eyebrow">★★★★★ Reviews</span>
                     </div>
-
-                    <style jsx>{`
-                        .faq-section {
-                            background-color: #030303;
-                        }
-                        .connect-card {
-                            background: rgba(255, 255, 255, 0.02);
-                            border: 1px solid #e9fe49;
-                            border-radius: 40px;
-                            border-top-right-radius: 100px;
-                        }
-                        .linkedin-btn:hover {
-                            transform: translateY(-5px);
-                            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-                        }
-                        .border-white-opacity { border-color: rgba(255, 255, 255, 0.1) !important; }
-                        .hover-theme:hover .white-clr { color: #e9fe49 !important; }
-                        
-                        .faq-body {
-                            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), padding 0.5s ease;
-                        }
-                        .max-h-0 { max-height: 0; }
-                        .max-h-500 { max-height: 500px; }
-                        .rotate-45 { transform: rotate(45deg); }
-                        .rotate-45 i { color: #e9fe49; }
-                        
-                        .cursor-pointer { cursor: pointer; }
-                        .bg-theme { background-color: #e9fe49; }
-                        
-                        @media (max-width: 991px) {
-                            .display-3 { font-size: 3rem; }
-                            .connect-card { margin-bottom: 50px; }
-                            .white-clr.fs-5 { font-size: 1.1rem !important; }
-                        }
-                    `}</style>
+                    <div className="wd-block__body"><WebDevelopmentTestimonialCarousel /></div>
                 </section>
-                
 
-                {/* STICKY CTA */}
-                <div className={`sticky-cta-wrap transition-all ${scrolled ? 'visible' : ''}`}>
-                    <button onClick={() => setModalOpen(true)} className="sticky-cta-btn d-flex align-items-center gap-3 py-3 px-6 rounded-pill bg-theme shadow-lg">
-                        <span className="black-clr fw-black text-uppercase ls-1 small">Start Project</span>
-                        <div className="icon-pulse">
-                            <i className="fas fa-comment-alt black-clr" />
-                        </div>
-                    </button>
-
-                    <style jsx>{`
-                        .sticky-cta-wrap {
-                            position: fixed;
-                            bottom: 40px;
-                            right: 40px;
-                            z-index: 9999;
-                            opacity: 0;
-                            transform: translateY(20px);
-                            pointer-events: none;
-                            transition: all 0.4s ease;
-                        }
-                        .sticky-cta-wrap.visible {
-                            opacity: 1;
-                            transform: translateY(0);
-                            pointer-events: auto;
-                        }
-                        .sticky-cta-btn {
-                            border: none;
-                            transition: all 0.4s ease;
-                        }
-                        .sticky-cta-btn:hover {
-                            transform: scale(1.1) translateY(-5px);
-                            box-shadow: 0 20px 40px rgba(233, 254, 73, 0.3);
-                        }
-                        .icon-pulse {
-                            animation: pulse-icon 2s infinite;
-                        }
-                        @keyframes pulse-icon {
-                            0% { transform: scale(1); }
-                            50% { transform: scale(1.2); }
-                            100% { transform: scale(1); }
-                        }
-                        @media (max-width: 575px) {
-                            .cta-banner-section {
-                                padding-top: 20px !important;
-                                padding-bottom: 20px !important;
-                            }
-
-                            .cta-capsule-wrapper { 
-                                border-radius: 30px !important; 
-                                text-align: center;
-                                justify-content: center;
-                                padding: 18px 20px !important;
-                            }
-                        }
-                    `}</style></div>
-                {modalOpen && (
-                    <div className="custom-modal-overlay d-flex align-items-center justify-content-center p-4">
-                        <div className="modal-content-box bg-white rounded-5 p-xxl-12 p-8 position-relative overflow-hidden">
-                            <button onClick={() => setModalOpen(false)} className="close-modal-btn position-absolute top-0 end-0 m-6 border-0 bg-transparent">
-                                <i className="fas fa-times fs-4 opacity-50 grey-clr" />
-                            </button>
-
-                            <div className="text-center mb-10">
-                                <h3 className="black-clr fw-black mb-2">Kickstart Your Vision</h3>
-                                <p className="black-clr opacity-50 small">Fill in the details below and we'll be in touch within 24 hours.</p>
-                            </div>
-
-                            <form className="row g-4 d-flex flex-column align-items-center">
-                                <div className="col-12">
-                                    <input type="text" className="modal-input w-100 p-4 border rounded-3" placeholder="Your Name" />
-                                </div>
-                                <div className="col-12">
-                                    <input type="email" className="modal-input w-100 p-4 border rounded-3" placeholder="Email Address" />
-                                </div>
-                                <div className="col-12">
-                                    <textarea className="modal-input w-100 p-4 border rounded-3" rows="4" placeholder="Briefly describe your project"></textarea>
-                                </div>
-                                <div className="col-12 mt-6">
-                                    <button onClick={(e) => { e.preventDefault(); setModalOpen(false); alert('Inquiry sent! (Demo)'); }} className="w-100 py-4 bg-theme black-clr fw-bold rounded-pill border-0 transition-all font-uppercase ls-1">
-                                        Send Inquiry
+                {/* ================= FAQ ================= */}
+                <section className="wd-faq">
+                    <div className="wd-sec-head">
+                        <h2>Web &amp; app development FAQs</h2>
+                        <span className="wd-eyebrow">Questions</span>
+                    </div>
+                    <div className="wd-faq__list">
+                        {FAQS.map((f, i) => {
+                            const open = openFaq === i
+                            return (
+                                <div className={`wd-faq__item${open ? ' is-open' : ''}`} key={f.q}>
+                                    <button type="button" className="wd-faq__q" aria-expanded={open} onClick={() => setOpenFaq(open ? -1 : i)}>
+                                        <span className="wd-mono-num">{pad(i + 1)}</span>
+                                        <span className="wd-faq__qt">{f.q}</span>
+                                        <span className="wd-faq__icon" aria-hidden="true">+</span>
                                     </button>
+                                    <div className="wd-faq__a"><div><p>{f.a}</p></div></div>
                                 </div>
-                            </form>
-                        </div>
-
-                        <style jsx>{`
-                            .custom-modal-overlay {
-                                position: fixed;
-                                inset: 0;
-                                background: rgba(0,0,0,0.9);
-                                backdrop-filter: blur(10px);
-                                z-index: 10000;
-                            }
-                            .modal-content-box {
-                                width: 100%;
-                                max-width: 550px;
-                                box-shadow: 0 40px 100px rgba(0,0,0,0.5);
-                            }
-                            .modal-input {
-                                background: #f8f8f8;
-                                color: #000;
-                                font-size: 0.95rem;
-                                border: 1px solid rgba(0,0,0,0.05) !important;
-                                transition: 0.3s;
-                            }
-                            .modal-input:focus {
-                                outline: none;
-                                border-color: #2d2b86 !important;
-                                background: #fff;
-                            }
-                            .bg-theme { background-color: #e9fe49; }
-                            .black-clr { color: #000; }
-                        `}</style>
+                            )
+                        })}
                     </div>
-                )}
-            </Layout>
-        </>
+                </section>
+            </div>
+
+            <style jsx global>{`
+                html:has(.wd-lv) { scroll-behavior: auto; }
+                .wd-lv {
+                    --lv-bg: var(--surface);
+                    --lv-acc: #e9fe49;
+                    --lv-muted: color-mix(in srgb, var(--ink) 54%, transparent);
+                    --lv-faint: color-mix(in srgb, var(--ink) 35%, transparent);
+                    --lv-hair: color-mix(in srgb, var(--ink) 8%, transparent);
+                    --lv-hair-strong: color-mix(in srgb, var(--ink) 14%, transparent);
+                    --lv-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+                    --lv-shadow: 0 -50px 90px rgba(0, 0, 0, 0.75);
+                    position: relative; background: var(--lv-bg); color: var(--ink); overflow-x: clip;
+                    -webkit-font-smoothing: antialiased;
+                }
+                [data-theme="light"] .wd-lv { --lv-acc: #110f0c; --lv-shadow: 0 -40px 80px rgba(17, 15, 12, 0.10); }
+                /* the theme styles EVERY span (16px, fixed colour, 0.4s transition). Undo that in this
+                   page's own sections so title lines / crawl words inherit their size and animate per frame.
+                   Kept before the class rules below so those still win. Sliders keep the theme default. */
+                :is(.wd-hero, .wd-tools, .wd-pin, .wd-sec-head, .wd-problems, .wd-why, .wd-faq, .wd-cta) :where(span) { font-size: inherit; font-family: inherit; font-weight: inherit; line-height: inherit; letter-spacing: inherit; color: inherit; transition: none; }
+                .wd-lv h1, .wd-lv h2, .wd-lv h3 { color: var(--ink) !important; text-transform: none !important; }
+                .wd-lv a { text-decoration: none; }
+                /* noise image is set inline (GRAIN): URLs with a double slash break styled-jsx parsing */
+                .wd-grain { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0.05; mix-blend-mode: overlay; }
+                .wd-lv .w { display: inline-block; will-change: filter, opacity, color; }
+                /* light theme: accent words get a lime marker that grows in with the word */
+                [data-theme="light"] .wd-lv .w[data-a] { background: linear-gradient(transparent 62%, var(--mark, transparent) 62%); }
+                .wd-eyebrow { font-family: var(--lv-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lv-faint); }
+                .wd-mono-num { font-family: var(--lv-mono); font-size: 12px; letter-spacing: 0.12em; color: var(--lv-acc); }
+                [data-theme="light"] .wd-mono-num { color: var(--ink); }
+
+                /* ---------- hero ---------- */
+                .wd-hero { position: relative; isolation: isolate; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 120px 6vw 90px; }
+                .wd-hero__glow { position: absolute; top: -20vh; left: -10vw; width: 90vw; height: 90vh; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(233, 254, 73, 0.10), rgba(233, 254, 73, 0) 70%); }
+                .wd-hero__meta { display: flex; align-items: center; gap: 12px; margin: 0 0 38px; font-family: var(--lv-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lv-muted); }
+                .wd-dot { width: 6px; height: 6px; border-radius: 50%; background: #e9fe49; display: inline-block; animation: wd-pulse 2s ease-in-out infinite; }
+                [data-theme="light"] .wd-dot { background: #110f0c; }
+                .wd-sep { color: var(--lv-faint); }
+                .wd-hero__title { display: flex; flex-direction: column; gap: 0.06em; margin: 0; font-size: clamp(2.6rem, 7vw, 7.5rem) !important; font-weight: 500 !important; line-height: 1.02; letter-spacing: -0.04em; }
+                .wd-hero__title span { display: block; white-space: nowrap; }
+                .wd-hero__title .wd-dim { color: var(--lv-muted); }
+                .wd-hero__lede { max-width: 46ch; margin: 40px 0 0; color: var(--lv-muted) !important; font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.55; }
+                .wd-hero__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: 44px; }
+                .wd-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 180px; height: 48px; padding: 0 28px; border-radius: 999px; background: #e9fe49; color: #070708 !important; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; transition: background 0.2s cubic-bezier(.4, 0, .2, 1), transform 0.2s cubic-bezier(.4, 0, .2, 1); }
+                .wd-btn:hover { background: #f1ff7a; transform: translateY(-1px); }
+                .wd-textlink { color: var(--lv-acc) !important; font-size: 14px; padding-bottom: 3px; border-bottom: 1px solid var(--lv-hair-strong); transition: color 0.16s ease; }
+                .wd-textlink:hover { color: var(--ink) !important; }
+                .wd-hero__foot { position: absolute; left: 6vw; right: 6vw; bottom: 34px; display: flex; justify-content: space-between; align-items: flex-end; font-family: var(--lv-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lv-faint); }
+                .wd-scroll { display: flex; align-items: center; gap: 8px; flex-direction: row-reverse; }
+                .wd-scroll span { width: 1px; height: 26px; display: inline-block; background: linear-gradient(var(--lv-faint), transparent); }
+                @keyframes wd-hero-in { 0% { opacity: 0; filter: blur(8px); transform: translateY(28px); } to { opacity: 1; filter: blur(0); transform: none; } }
+                .wd-hero-in > * { animation: wd-hero-in 1.05s cubic-bezier(.22, .61, .36, 1) both; }
+                .wd-hero-in > :nth-child(1) { animation-delay: 80ms; }
+                .wd-hero-in > :nth-child(2) { animation-delay: 0.2s; }
+                .wd-hero-in > :nth-child(3) { animation-delay: 0.32s; }
+                .wd-hero-in > :nth-child(4) { animation-delay: 0.44s; }
+                @keyframes wd-pulse { 0%, 100% { opacity: 0.9; box-shadow: 0 0 0 0 rgba(233, 254, 73, 0.4); } 50% { opacity: 1; box-shadow: 0 0 0 6px rgba(233, 254, 73, 0); } }
+
+                /* ---------- tools strip ---------- */
+                .wd-tools { overflow: hidden; border-top: 1px solid var(--lv-hair); border-bottom: 1px solid var(--lv-hair); padding: 26px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+                .wd-tools__track { display: flex; align-items: center; gap: 72px; width: max-content; animation: wd-marquee 50s linear infinite; }
+                .wd-tools__track img { height: 34px; width: auto; max-width: 120px; object-fit: contain; filter: grayscale(1); opacity: 0.55; transition: filter 0.3s ease, opacity 0.3s ease; }
+                .wd-tools__track img:hover { filter: none; opacity: 1; }
+                @keyframes wd-marquee { to { transform: translateX(-50%); } }
+
+                /* ---------- pinned sections ---------- */
+                /* the theme sets "section { overflow: hidden }", which turns each section into its own
+                   scroll box and stops position: sticky from holding to the screen. Pins must stay visible. */
+                .wd-lv .wd-pin { position: relative; overflow: visible; }
+                .wd-pin__sticky { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 6vw; overflow: hidden; }
+                .wd-philosophy { height: 280vh; }
+                .wd-philosophy__glow { position: absolute; right: -10vw; bottom: -40vh; width: 80vw; height: 90vh; pointer-events: none; background: radial-gradient(closest-side, rgba(233, 254, 73, 0.07), rgba(233, 254, 73, 0) 70%); }
+                .wd-philosophy__label { margin-bottom: 44px; }
+                .wd-philosophy__text { margin: 0; max-width: 100%; font-size: clamp(2rem, 4.6vw, 4.4rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.03em; }
+                .wd-pinbar { position: relative; width: min(420px, 60vw); height: 1px; margin-top: 56px; background: var(--lv-hair); }
+                .wd-pinbar__fill { position: absolute; inset: 0 auto 0 0; width: 0%; background: var(--lv-acc); }
+
+                /* ---------- section heads ---------- */
+                .wd-sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; padding: 14vh 6vw 6vh; border-top: 1px solid var(--lv-hair); }
+                .wd-sec-head h2 { margin: 0; font-size: clamp(1.9rem, 3.6vw, 3rem) !important; font-weight: 500 !important; line-height: 1.05; letter-spacing: -0.03em; }
+
+                /* ---------- capability cards (stack over each other) ---------- */
+                .wd-card { height: 240vh; }
+                .wd-card__sticky { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 4vw; align-items: center; padding: 0 6vw; background: var(--lv-bg); border-top: 1px solid var(--lv-hair); box-shadow: var(--lv-shadow); }
+                .wd-card__tag { display: flex; align-items: baseline; gap: 16px; margin: 0 0 26px; }
+                .wd-card__num { font-family: var(--lv-mono); font-size: 12px; letter-spacing: 0.12em; color: var(--lv-acc); }
+                .wd-card h3 { margin: 0 0 30px; font-size: clamp(1.8rem, 3.4vw, 3rem) !important; font-weight: 500 !important; line-height: 1.05; letter-spacing: -0.03em; }
+                /* body copy: normal paragraph size & weight (only the heading above is medium) */
+                .wd-card__text { margin: 0; max-width: 46ch; font-size: 1.125rem; font-weight: 400; line-height: 1.65; letter-spacing: 0; }
+                .wd-card__link { display: inline-flex; align-items: center; gap: 10px; margin-top: 40px; font-family: var(--lv-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lv-acc) !important; }
+                .wd-card__link:hover { color: var(--ink) !important; }
+                .wd-card__link span { font-size: 15px; transition: transform 0.2s ease; }
+                .wd-card__link:hover span { transform: translateX(4px); }
+                .wd-card__svg { width: 100%; max-height: 70vh; overflow: visible; }
+                .wd-card__svg--wide { max-height: 74vh; }
+                /* diagram strokes / fills / labels */
+                .wd-lv .draw { will-change: stroke-dashoffset, opacity; stroke-width: 1; }
+                .wd-lv .st-a { stroke: var(--lv-acc); }
+                .wd-lv .st-1 { stroke: color-mix(in srgb, var(--ink) 40%, transparent); }
+                .wd-lv .st-2 { stroke: color-mix(in srgb, var(--ink) 30%, transparent); }
+                .wd-lv .st-3 { stroke: color-mix(in srgb, var(--ink) 18%, transparent); }
+                .wd-lv .sw-2 { stroke-width: 2; }
+                .wd-lv .fl-a { fill: var(--lv-acc); stroke: none; }
+                .wd-lv .fl-2 { fill: color-mix(in srgb, var(--ink) 30%, transparent); stroke: none; }
+                .wd-lv svg text { font-family: var(--lv-mono); font-size: 11px; letter-spacing: 1.5px; stroke: none; }
+                .wd-lv .tx-a { fill: var(--lv-acc); }
+                .wd-lv .tx-2 { fill: var(--lv-muted); }
+                .wd-lv .tx-3 { fill: var(--lv-faint); }
+
+                /* ---------- problems ---------- */
+                .wd-problems__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--lv-hair); margin: 0 6vw 10vh; }
+                .wd-problem { padding: 32px 28px 36px 0; border-right: 1px solid var(--lv-hair); }
+                .wd-problem + .wd-problem { padding-left: 28px; }
+                .wd-problem:last-child { border-right: 0; }
+                .wd-problem__stat { display: block; margin-bottom: 26px; font-size: clamp(2.4rem, 4vw, 3.6rem); font-weight: 500; line-height: 1; letter-spacing: -0.04em; color: var(--lv-acc); }
+                .wd-problem h3 { margin: 0 0 10px; font-size: 17px !important; font-weight: 500 !important; line-height: 1.3; }
+                .wd-problem p { margin: 0; color: var(--lv-muted) !important; font-size: 14px; line-height: 1.6; }
+
+                /* ---------- why ---------- */
+                .wd-why__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 6vw 10vh; border-top: 1px solid var(--lv-hair); }
+                .wd-why__item { padding: 34px 32px 40px 0; border-bottom: 1px solid var(--lv-hair); }
+                .wd-why__item:not(:nth-child(3n)) { border-right: 1px solid var(--lv-hair); }
+                .wd-why__item:not(:nth-child(3n + 1)) { padding-left: 32px; }
+                .wd-why__item h3 { margin: 22px 0 10px; font-size: 19px !important; font-weight: 500 !important; line-height: 1.3; }
+                .wd-why__item p { margin: 0; color: var(--lv-muted) !important; font-size: 15px; line-height: 1.6; max-width: 38ch; }
+
+                /* ---------- work / testimonials wrappers ---------- */
+                .wd-block__body { padding: 0 6vw 12vh; }
+
+                /* ---------- faq ---------- */
+                .wd-faq__list { margin: 0 6vw 12vh; border-top: 1px solid var(--lv-hair); }
+                .wd-faq__item { border-bottom: 1px solid var(--lv-hair); }
+                .wd-faq__q { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 56px 1fr 32px; align-items: center; gap: 12px; padding: 24px 0; cursor: pointer; }
+                .wd-faq__q:focus-visible { outline: 1px solid var(--lv-acc); outline-offset: 4px; }
+                .wd-faq__qt { font-size: clamp(1rem, 1.4vw, 1.25rem); font-weight: 500; line-height: 1.35; color: var(--ink); transition: color 0.2s ease; }
+                .wd-faq__q:hover .wd-faq__qt { color: var(--lv-acc); }
+                .wd-faq__icon { justify-self: end; font-family: var(--lv-mono); font-size: 20px; color: var(--lv-muted); transition: transform 0.5s cubic-bezier(.19, 1, .22, 1), color 0.2s ease; }
+                .wd-faq__item.is-open .wd-faq__icon { transform: rotate(45deg); color: var(--lv-acc); }
+                .wd-faq__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s cubic-bezier(.19, 1, .22, 1); }
+                .wd-faq__item.is-open .wd-faq__a { grid-template-rows: 1fr; }
+                .wd-faq__a > div { overflow: hidden; min-height: 0; }
+                .wd-faq__a p { margin: 0; padding: 0 44px 28px 68px; max-width: 900px; color: var(--lv-muted) !important; font-size: 15px; line-height: 1.7; }
+
+                /* ---------- final CTA ---------- */
+                .wd-cta { position: relative; overflow: hidden; min-height: 92vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 6vw; border-top: 1px solid var(--lv-hair); }
+                .wd-cta__glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(58% 46% at 50% 60%, rgba(233, 254, 73, 0.10), rgba(233, 254, 73, 0) 72%); }
+                .wd-cta__label { margin-bottom: 46px; }
+                .wd-cta__link { position: relative; display: flex; align-items: center; gap: 0.35em; font-family: var(--lv-mono); font-size: clamp(1.4rem, 5.2vw, 4.4rem); font-weight: 400; letter-spacing: -0.02em; color: var(--ink) !important; }
+                .wd-cta__link:hover, .wd-cta__chevron { color: var(--lv-acc) !important; }
+                .wd-cta__cursor { display: inline-block; width: 0.55em; height: 1.05em; transform: translateY(0.1em); background: var(--lv-acc); animation: wd-blink 1.05s step-end infinite; }
+                @keyframes wd-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+                .wd-cta__note { position: relative; max-width: 44ch; margin: 44px 0 0; text-align: center; color: var(--lv-muted) !important; font-size: 14px; line-height: 1.6; }
+                .wd-cta__mail { position: relative; margin-top: 18px; padding-bottom: 2px; font-family: var(--lv-mono); font-size: 14px; letter-spacing: 0.02em; color: var(--lv-acc) !important; border-bottom: 1px solid color-mix(in srgb, var(--lv-acc) 35%, transparent); }
+                .wd-cta__mail:hover { color: var(--ink) !important; }
+
+                /* ---------- responsive ---------- */
+                @media (max-width: 1100px) {
+                    .wd-problems__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+                    .wd-problem:nth-child(2) { border-right: 0; }
+                    .wd-problem:nth-child(3) { padding-left: 0; }
+                    .wd-problem:nth-child(-n + 2) { border-bottom: 1px solid var(--lv-hair); }
+                    .wd-why__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+                    .wd-why__item, .wd-why__item:not(:nth-child(3n + 1)) { padding: 30px 24px 34px 0; border-right: 0 !important; }
+                    .wd-why__item:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--lv-hair); }
+                }
+                @media (max-width: 860px) {
+                    .wd-card__sticky { grid-template-columns: 1fr; align-content: center; gap: 6vh; }
+                    .wd-card__svg { order: 2; max-height: 38vh; }
+                    .wd-card__svg--wide { max-height: 40vh; }
+                    .wd-card { height: 200vh; }
+                }
+                @media (max-width: 640px) {
+                    .wd-hero__title { font-size: clamp(2rem, 8.4vw, 2.9rem) !important; line-height: 1.12; }
+                    .wd-hero__title span { white-space: normal; }
+                    .wd-hero__foot { gap: 12px; font-size: 10px; }
+                    .wd-sec-head { flex-direction: column; align-items: flex-start; gap: 20px; padding: 12vh 6vw 6vh; }
+                    .wd-problems__grid, .wd-why__grid { grid-template-columns: 1fr; }
+                    .wd-problem, .wd-problem + .wd-problem, .wd-why__item, .wd-why__item:nth-child(even) { padding: 26px 0; border-right: 0; border-left: 0 !important; border-bottom: 1px solid var(--lv-hair); }
+                    .wd-faq__q { grid-template-columns: 40px 1fr 24px; }
+                    .wd-faq__a p { padding: 0 8px 24px 52px; }
+                }
+                @media (prefers-reduced-motion: reduce) {
+                    .wd-hero-in > *, .wd-dot, .wd-cta__cursor, .wd-tools__track { animation: none; }
+                }
+            `}</style>
+        </Layout>
     )
 }

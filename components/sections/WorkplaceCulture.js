@@ -9,21 +9,21 @@ export default function WorkplaceCulture() {
                     <div className="row g-xxl-10 g-5 align-items-center">
                         {/* Image Column */}
                         <div className="col-lg-6" data-aos="zoom-in-right" data-aos-duration={1500}>
-                            <div className="culture-img-wrapper position-relative p-3 rounded-5" style={{ background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
-                                <div className="rounded-5 overflow-hidden shadow-lg" style={{ height: '450px' }}>
+                            <div className="culture-img-wrapper position-relative p-3 rounded-5">
+                                {/* overlay + badge are positioned inside the image box, so nothing spills into the frame padding */}
+                                <div className="position-relative rounded-5 overflow-hidden" style={{ height: '450px' }}>
                                     <img src="/assets/img/about/about_creative_workspace.png" alt="Aktivacity Workplace Culture" className="img-fluid w-100 h-100 object-fit-cover transition-all" />
-                                    {/* Overlay Gradient */}
                                     <div className="position-absolute top-0 start-0 w-100 h-100" style={{ background: 'linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.6))' }}></div>
-                                </div>
-                                {/* Floating Badges */}
-                                <div className="position-absolute bottom-0 start-0 m-4 p-4 rounded-4" style={{ background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(10px)', borderLeft: '3px solid #E3FF04' }}>
-                                    <div className="d-flex align-items-center gap-3 mb-2">
-                                        <i className="fas fa-microchip theme-clr"></i>
-                                        <span className="white-clr fw-bold">Daily AI Workshops</span>
-                                    </div>
-                                    <div className="d-flex align-items-center gap-3">
-                                        <i className="fas fa-users-viewfinder theme-clr"></i>
-                                        <span className="white-clr fw-bold">Creative Sprints</span>
+                                    {/* Floating badge: always a dark glass chip with white text (both themes) */}
+                                    <div className="culture-badge position-absolute bottom-0 start-0 m-4 px-4 py-3 rounded-4">
+                                        <div className="d-flex align-items-center gap-3 mb-2">
+                                            <i className="fas fa-microchip"></i>
+                                            <span>Daily AI Workshops</span>
+                                        </div>
+                                        <div className="d-flex align-items-center gap-3">
+                                            <i className="fas fa-users"></i>
+                                            <span>Creative Sprints</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -36,9 +36,9 @@ export default function WorkplaceCulture() {
                                     CULTURE
                                 </div>
                                 <h2 className="stitle mb-xxl-8 mb-xl-7 mb-lg-6 mb-5" style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', lineHeight: '1.1' }}>
-                                    More Than a <strong style={{ color: '#E3FF04', fontWeight: 600 }}>Workplace</strong>
+                                    More Than a <span className="theme-clr">Workplace</span>
                                 </h2>
-                                <p className="white-clr opacity-75 fs-5 mb-xxl-8 mb-xl-7 mb-lg-6 mb-5" style={{ lineHeight: '1.8' }}>
+                                <p className="about-sub mb-xxl-8 mb-xl-7 mb-lg-6 mb-5">
                                     The atmosphere at Aktivacity thrives on the dynamic collaboration of engineers, strategists and designers&apos; ideas and energy. We value ongoing growth and focus on daily development in AI-focused workshops, creative sprints, and creating an energetic environment that is favorable for personal development and professional advancement.
                                 </p>
                                 
@@ -65,10 +65,13 @@ export default function WorkplaceCulture() {
                     <div className="row justify-content-center">
                         <div className="col-lg-10" data-aos="fade-up" data-aos-duration={1000}>
                             <div className="bridge-content mb-xxl-10 mb-xl-8 mb-6">
-                                <h2 className="stitle mb-5">
-                                    The Minds Behind <strong style={{ color: '#E3FF04', fontWeight: 600 }}>The Magic</strong>
+                                <div className="radius-btn text-uppercase cmn-border d-inline-flex radius100 py-2 px-4 theme-clr gap-3 mb-4">
+                                    Leadership
+                                </div>
+                                <h2 className="stitle mb-4">
+                                    The Minds Behind <span className="theme-clr">The Magic</span>
                                 </h2>
-                                <p className="white-clr opacity-75 fs-4 mb-xxl-10 mb-xl-8 mb-7 mx-auto" style={{ maxWidth: '800px' }}>
+                                <p className="about-sub mb-xxl-10 mb-xl-8 mb-7 mx-auto">
                                     A cross-functional team of engineers, designers, AI specialists, and strategists working together to turn ideas into scalable solutions.
                                 </p>
                                 
@@ -92,6 +95,15 @@ export default function WorkplaceCulture() {
                     </div>
                 </div>
             </section>
+
+            <style jsx global>{`
+                .workplace-culture .culture-img-wrapper { background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: none; }
+                .culture-badge { background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(10px); border-left: 3px solid #e9fe49; }
+                .culture-badge span { color: #fff !important; font-weight: 500; }
+                .culture-badge i { color: #e9fe49 !important; width: 16px; text-align: center; }
+                .bridge-section .leadership-cta-box { background: var(--card-bg) !important; border-color: var(--card-border) !important; }
+                .bridge-section .leadership-cta-box > span { color: var(--ink-muted) !important; opacity: 1 !important; }
+            `}</style>
         </>
     );
 }

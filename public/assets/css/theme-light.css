@@ -1,0 +1,338 @@
+/* =========================================================
+   Light / dark theme
+   Dark values are the site's existing look; the [data-theme="light"]
+   block only overrides them. Light surface colours follow the
+   reference site (#f3f0e8 cream background).
+   ========================================================= */
+:root {
+    /* dark theme: pure black sections everywhere (no grey bands) */
+    --bg1: #000;
+    --bg2: #000;
+    --accent-strong: #e9fe49;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --ink: #fff;
+    --ink-muted: rgba(255, 255, 255, 0.65);
+    --surface: #000;
+    --surface-2: #070707;
+    --accent-text: #e9fe49;
+}
+
+[data-theme="light"] {
+    --accent-strong: #e9fe49;
+    --card-bg: #fbfaf6;
+    --card-border: rgba(17, 15, 12, 0.1);
+    --surface: #f3f0e8;
+    --surface-2: #eae6dc;
+    --ink: #110f0c;
+    --ink-muted: rgba(17, 15, 12, 0.66);
+    --accent-text: #110f0c;
+
+    /* re-map the template variables so everything that already uses them flips */
+    --black: #f3f0e8;
+    --white: #110f0c;
+    --bg1: #f3f0e8;
+    --bg2: #f3f0e8;
+    --bg3: #110f0c;
+    --border1: rgba(17, 15, 12, 0.2);
+    --pra-clr: rgba(17, 15, 12, 0.68);
+    --dd-clr: #2b2824;
+    --spantext: #5c564c;
+    --place: #6d675c;
+    --tag: #6d675c;
+    --bspan: #5c564c;
+    color-scheme: light;
+}
+
+/* ---------- theme switch animation (circular reveal, like the reference) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade ::before,
+html.theme-fade ::after {
+    transition: background-color 0.5s cubic-bezier(0.65, 0, 0.35, 1), border-color 0.5s cubic-bezier(0.65, 0, 0.35, 1), color 0.5s cubic-bezier(0.65, 0, 0.35, 1), fill 0.5s cubic-bezier(0.65, 0, 0.35, 1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.theme-fade,
+    html.theme-fade * { transition: none !important; }
+}
+
+/* ---------- toggle button ---------- */
+.theme-toggle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.theme-toggle:hover { border-color: #e9fe49; }
+
+.theme-toggle-icon {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    transition: rotate 0.5s cubic-bezier(0.16, 1, 0.3, 1), scale 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] .theme-toggle-sun { rotate: -90deg; scale: 0.5; opacity: 0; }
+[data-theme="dark"] .theme-toggle-moon { rotate: 90deg; scale: 0.5; opacity: 0; }
+
+/* ---------- navbar in light mode (bar turns light once scrolled) ---------- */
+[data-theme="light"] .header-section.header-fixed { background-color: var(--surface) !important; box-shadow: 0 1px 0 rgba(17, 15, 12, 0.12); }
+[data-theme="light"] :is(.header-section.header-fixed, body:not(:has(.hero-section-simple)) .header-section) .navbar-logo { filter: invert(1); }
+[data-theme="light"] :is(.header-section.header-fixed, body:not(:has(.hero-section-simple)) .header-section) .custom-nav .linkss:not(.active-link),
+[data-theme="light"] :is(.header-section.header-fixed, body:not(:has(.hero-section-simple)) .header-section) .custom-nav .linkss:not(.active-link) span { color: rgba(17, 15, 12, 0.6) !important; }
+[data-theme="light"] :is(.header-section.header-fixed, body:not(:has(.hero-section-simple)) .header-section) .custom-nav .linkss.active-link,
+[data-theme="light"] :is(.header-section.header-fixed, body:not(:has(.hero-section-simple)) .header-section) .custom-nav .linkss.active-link span { color: var(--accent-text) !important; }
+[data-theme="light"] :is(.header-section.header-fixed, body:not(:has(.hero-section-simple)) .header-section) .touch-btn { color: var(--ink); border-color: var(--ink); }
+[data-theme="light"] :is(.header-section.header-fixed, body:not(:has(.hero-section-simple)) .header-section) .touch-btn span i { color: var(--accent-text); }
+[data-theme="light"] :is(.header-section.header-fixed, body:not(:has(.hero-section-simple)) .header-section) .fa-bars { color: var(--ink) !important; }
+[data-theme="light"] :is(.header-section.header-fixed, body:not(:has(.hero-section-simple)) .header-section) .theme-toggle { color: var(--ink); border-color: rgba(17, 15, 12, 0.3); }
+
+/* ---------- areas that stay dark in the light theme (image / hero / footer bands) ---------- */
+[data-theme="light"] body:has(.hero-section-simple) .header-section:not(.header-fixed),
+[data-theme="light"] .hero-section-simple,
+[data-theme="light"] .spotlight-card,
+[data-theme="light"] .footer-version-three {
+    --black: #000;
+    --white: #fff;
+    --bg1: #000;
+    --bg2: #000;
+    --pra-clr: #bebebe;
+    --border1: #454750;
+    --ink: #fff;
+    --ink-muted: rgba(255, 255, 255, 0.65);
+    --accent-text: #e9fe49;
+    --accent-strong: #e9fe49;
+    color: #fff;
+}
+
+[data-theme="light"] .hero-section-simple .theme-clr,
+[data-theme="light"] .spotlight-card .theme-clr,
+[data-theme="light"] .footer-version-three .theme-clr { color: #e9fe49 !important; }
+
+/* ---------- generic overrides for hard-coded dark styling ---------- */
+[data-theme="light"] .text-white { color: var(--ink) !important; }
+[data-theme="light"] .border-white { border-color: rgba(17, 15, 12, 0.18) !important; }
+[data-theme="light"] .theme-clr,
+[data-theme="light"] .massive-service-container .theme-clr { color: var(--accent-text) !important; }
+[data-theme="light"] .cmn-border { border-color: rgba(17, 15, 12, 0.22) !important; }
+
+/* ---------- Testimonial section ---------- */
+[data-theme="light"] .testimonial-section .testimonial-card { background: var(--surface-2); border-color: rgba(17, 15, 12, 0.14); }
+[data-theme="light"] .testimonial-section .testimonial-desc { color: var(--ink-muted); }
+[data-theme="light"] .testimonial-section .review-logo { filter: brightness(0); opacity: 0.8; }
+[data-theme="light"] .testimonial-section .nav-btn { color: var(--ink); border-color: rgba(17, 15, 12, 0.3); }
+[data-theme="light"] .testimonial-section .nav-btn:hover { color: var(--accent-text); border-color: var(--accent-text); }
+[data-theme="light"] .testimonial-section .star-rating { color: #110f0c !important; }
+
+/* ---------- FAQ section ---------- */
+[data-theme="light"] .faq-section.bg-black { background: var(--surface) !important; }
+[data-theme="light"] .faq-section .faq-item { background: rgba(17, 15, 12, 0.03); border-color: rgba(17, 15, 12, 0.14); }
+[data-theme="light"] .faq-section .faq-item:hover { background: rgba(17, 15, 12, 0.05); border-color: rgba(95, 112, 0, 0.5); }
+[data-theme="light"] .faq-section .faq-item.active { background: rgba(233, 254, 73, 0.28); border-color: var(--accent-text); }
+[data-theme="light"] .faq-section .icon-box { border-color: rgba(17, 15, 12, 0.15); }
+[data-theme="light"] .faq-section .icon-box.bg-dark-grey { background-color: rgba(17, 15, 12, 0.06); }
+[data-theme="light"] .faq-section .faq-item p { color: var(--ink-muted) !important; opacity: 1 !important; }
+
+
+/* =========================================================
+   Light-theme cards: one soft off-white card on the cream page
+   ========================================================= */
+/* sections keep the page background (no darker bands) */
+[data-theme="light"] .massive-service-container .bg-dark-v1 { background: var(--surface) !important; }
+
+/* industry cards */
+[data-theme="light"] .industry-card { background: var(--card-bg) !important; border-color: var(--card-border) !important; }
+[data-theme="light"] .industry-card:hover { border-color: var(--accent-text) !important; background: var(--card-bg) !important; }
+[data-theme="light"] .ind-btn { border-color: rgba(17, 15, 12, 0.25); }
+
+/* testimonial cards */
+[data-theme="light"] .testimonial-section .testimonial-card { background: var(--card-bg); border-color: var(--card-border); }
+[data-theme="light"] .testimonial-section .testimonial-card:hover { border-color: var(--accent-text); box-shadow: none; }
+
+/* FAQ */
+[data-theme="light"] .faq-section .faq-item { background: var(--card-bg); border-color: var(--card-border); }
+[data-theme="light"] .faq-section .faq-item:hover { background: var(--card-bg); border-color: rgba(95, 112, 0, 0.45); }
+[data-theme="light"] .faq-section .faq-item.active { background: var(--card-bg); border-color: var(--accent-text); }
+[data-theme="light"] .faq-section .icon-box.bg-dark-grey { background-color: rgba(17, 15, 12, 0.05); }
+
+/* CTA band above the footer */
+[data-theme="light"] .footer-cta-band { background: var(--surface) !important; }
+[data-theme="light"] .footer-cta-card { background: var(--card-bg) !important; border: 1px solid var(--card-border); }
+
+
+/* =========================================================
+   Brand lime on the light theme
+   Lime is used as a FILL / highlight (never as thin text on cream);
+   text accents become ink.
+   ========================================================= */
+/* section pills -> solid lime */
+[data-theme="light"] .radius-btn.cmn-border { background: #e9fe49; border-color: transparent !important; color: #110f0c !important; }
+
+/* coloured words inside headings: two-tone like the dark theme (deeper green on cream) */
+[data-theme="light"] .stitle .theme-clr,
+[data-theme="light"] .testimonial-heading .theme-clr,
+[data-theme="light"] h1 .theme-clr,
+[data-theme="light"] h2 .theme-clr { color: var(--accent-strong) !important; background: none; }
+[data-theme="light"] .spotlight-card h1 .theme-clr,
+[data-theme="light"] .spotlight-card h2 .theme-clr,
+[data-theme="light"] .breadcrumnd-banner .theme-clr,
+[data-theme="light"] .footer-version-three .theme-clr { background-image: none; padding: 0; }
+
+
+/* service rows */
+[data-theme="light"] .svc-num { color: #110f0c; }
+[data-theme="light"] .svc-row::after { background: #110f0c; }
+[data-theme="light"] .svc-row:hover .svc-body h3 { color: #110f0c; }
+[data-theme="light"] .svc-tag { background: #e9fe49 !important; color: #110f0c !important; border-color: transparent !important; }
+[data-theme="light"] .svc-tag:hover { background: #110f0c !important; color: #e9fe49 !important; }
+
+/* industries */
+[data-theme="light"] .industry-card:hover { border-color: #110f0c !important; }
+
+/* testimonials / FAQ */
+[data-theme="light"] .testimonial-section .testimonial-card:hover { border-color: #110f0c; }
+[data-theme="light"] .testimonial-section .nav-btn:hover { color: #110f0c; border-color: #110f0c; background: #e9fe49; }
+[data-theme="light"] .faq-section .faq-item:hover { border-color: rgba(17, 15, 12, 0.4); }
+[data-theme="light"] .faq-section .faq-item.active { border-color: #110f0c; }
+[data-theme="light"] .faq-section .icon-box .fa-chevron-down { color: #110f0c !important; }
+
+[data-theme="light"] :is(.header-section.header-fixed, body:not(:has(.hero-section-simple)) .header-section) .custom-nav .linkss:not(.active-link):hover,
+[data-theme="light"] :is(.header-section.header-fixed, body:not(:has(.hero-section-simple)) .header-section) .custom-nav .linkss:not(.active-link):hover span { color: #110f0c !important; }
+
+/* two-tone headings on the services page (beats the generic ink rule) */
+[data-theme="light"] .massive-service-container :is(h1, h2) .theme-clr { color: var(--accent-strong) !important; background: none; }
+[data-theme="light"] .sh-title .theme-clr { color: var(--accent-strong) !important; }
+
+/* coloured heading words: same weight, never italic (both themes) */
+.massive-service-container :is(h1, h2) .theme-clr,
+.sh-title .theme-clr { font-style: normal !important; font-weight: 500 !important; font-size: inherit !important; }
+
+
+/* =========================================================
+   Light theme: brand lime kept as-is.
+   Lime TEXT gets a thin ink outline (same trick as the reference site)
+   and lime ICONS sit on dark tiles so they stay readable on cream.
+   ========================================================= */
+[data-theme="light"] .stitle .theme-clr,
+[data-theme="light"] .testimonial-heading .theme-clr,
+[data-theme="light"] .massive-service-container :is(h1, h2) .theme-clr,
+[data-theme="light"] .sh-title .theme-clr {
+    /* light theme: headings are a single ink colour (two-tone is dark theme only) */
+    color: var(--ink) !important;
+    -webkit-text-stroke: 0;
+    background: none;
+}
+[data-theme="light"] .hero-section-simple .theme-clr,
+[data-theme="light"] .spotlight-card .theme-clr,
+[data-theme="light"] .breadcrumnd-banner .theme-clr,
+[data-theme="light"] .footer-version-three .theme-clr { -webkit-text-stroke: 0; }
+
+/* stat icons */
+[data-theme="light"] .stat-ico-wrap { background: #110f0c; border-color: #110f0c; }
+[data-theme="light"] .stat-ico { color: #e9fe49; }
+[data-theme="light"] .sb-track { background: #110f0c; }
+[data-theme="light"] .stat-cell:hover { border-color: #110f0c; }
+
+/* industry icons: lime on a dark tile in light mode */
+.ind-ico { display: inline-flex; align-items: center; justify-content: center; margin-bottom: 26px; }
+.ind-ico i { font-size: 38px; }
+[data-theme="light"] .ind-ico { width: 60px; height: 60px; border-radius: 18px; background: #110f0c; }
+[data-theme="light"] .ind-ico i { font-size: 26px; color: #e9fe49 !important; }
+[data-theme="light"] .industry-card:hover { border-color: #110f0c !important; }
+
+/* industry card icons: lime glyph on the dark tile (beats the generic .theme-clr rule) */
+[data-theme="light"] .massive-service-container .ind-ico i.theme-clr { color: #e9fe49 !important; }
+
+/* navbar "Get In Touch": readable hover in light theme (lime fill + ink text) */
+[data-theme="light"] .header-section .touch-btn:hover,
+[data-theme="light"] .header-section .touch-btn:hover span,
+[data-theme="light"] .header-section .touch-btn:hover span i {
+    color: #110f0c !important;
+    border-color: #110f0c !important;
+}
+
+/* =========================================================
+   Site-wide typography = the Services page
+   (medium headings, 16px muted section paragraphs, one tag style)
+   ========================================================= */
+h1, h2, h3, h4, h5, h6 { font-weight: 500; }
+.stitle, .stitle span { font-weight: 500; font-style: normal; }
+.section-title p { font-size: 16px; line-height: 1.6; color: var(--ink-muted); }
+.section-title.text-center p { max-width: 640px; margin-left: auto; margin-right: auto; }
+.radius-btn.cmn-border { font-size: 16px; font-weight: 400; }
+
+/* tags / section pills: plain text label everywhere on the site — no border, no
+   background (both themes), flush with the heading below. Lime on dark, ink on
+   light (via .theme-clr). (.cmn-border on buttons is left alone.) */
+.radius-btn.cmn-border,
+[data-theme="light"] .radius-btn.cmn-border { border: 0 !important; background: none !important; padding-left: 0 !important; padding-right: 0 !important; }
+.svc-tag,
+[data-theme="light"] .svc-tag { border: 0 !important; background: none !important; }
+[data-theme="light"] .svc-tag { color: var(--ink) !important; }
+
+/* bootstrap dark utility backgrounds follow the theme */
+[data-theme="light"] .bg-black, [data-theme="light"] .bg-dark { background-color: var(--surface) !important; }
+
+/* service detail pages: sections follow the theme */
+[data-theme="light"] .services-hero-section, [data-theme="light"] .why-section { background: var(--surface) !important; }
+[data-theme="light"] .cta-capsule-wrapper { background: var(--card-bg) !important; border-color: var(--card-border) !important; }
+
+/* inner-page banners follow the theme too */
+[data-theme="light"] .breadcrumnd-banner { background: var(--surface) !important; }
+[data-theme="light"] .breadcrumnd-banner h1, [data-theme="light"] .breadcrumnd-banner .white { color: var(--ink) !important; }
+[data-theme="light"] .breadcrumnd-banner p { color: var(--ink-muted) !important; opacity: 1 !important; }
+[data-theme="light"] .breadcrumnd-banner .breadcrumnd { border-color: rgba(17, 15, 12, 0.25) !important; }
+[data-theme="light"] .breadcrumnd-banner .breadcrumnd li, [data-theme="light"] .breadcrumnd-banner .breadcrumnd a { color: var(--ink) !important; }
+
+/* inline lime words inside headings -> ink on the light theme */
+[data-theme="light"] :is(h1, h2, h3, h4) :is(strong, b, span, em)[style*="E3FF04" i],
+[data-theme="light"] :is(h1, h2, h3, h4) :is(strong, b, span, em)[style*="e9fe49" i] { color: var(--ink) !important; font-weight: 500 !important; }
+
+/* headings inside page content: medium weight everywhere (same as Services) */
+main :is(h1, h2, h3, h4, h5) { font-weight: 500 !important; }
+
+/* blog titles: lighter weight */
+.blog-widget-item .blog-cont h5, .blog-widget-item .blog-cont h5 a, .blog-cont h5 a { font-weight: 500 !important; }
+
+main :is(h1, h2, h3, h4, h5, h6):is(.fw-bold, .fw-bolder, .fw-black, .fw-semibold, .fw-medium, .fw-normal) { font-weight: 500 !important; }
+
+/* footer keeps its original dark grey in both themes */
+.footer-version-three.bg1-clr, .footer-version-three { background: #161616 !important; }
+
+/* blog card titles: smaller */
+.blog-widget-item .blog-cont h5, .blog-widget-item .blog-cont h5 a, .blog-cont h5 a { font-size: 19px !important; line-height: 1.4 !important; }
+
+/* =========================================================
+   Light theme: lime TEXT inside content becomes ink with a lime marker
+   underneath (same look as the Web Development page). Only inline words
+   inside headings / paragraphs / list items are touched — icons, buttons and
+   tag pills keep their own styling, and the bands that stay dark in the light
+   theme (footer, dark hero, case-study card) keep plain lime text.
+   ========================================================= */
+[data-theme="light"] :is(h1, h2, h3, h4, h5, h6, p, li, blockquote) :is(span, strong, b, em, a).theme-clr:not(.footer-version-three *):not(.hero-section-simple *):not(.spotlight-card *),
+[data-theme="light"] :is(h1, h2, h3, h4, h5, h6, p, li) :is(span, strong, b, em):is([style*="E3FF04" i], [style*="e9fe49" i]):not(.footer-version-three *):not(.hero-section-simple *):not(.spotlight-card *),
+[data-theme="light"] :is(.wd-h2, .sv-h2, .svl-title-text) span {
+    color: var(--ink) !important;
+    -webkit-text-stroke: 0;
+    background-image: linear-gradient(transparent 62%, rgba(233, 254, 73, 0.9) 62%) !important;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}

@@ -36,7 +36,7 @@ export default async function ServicePage() {
                 { title: "Web Development Services", href: "/services/web-development-services" },
                 { title: "Software Development", href: "/services/software-development" }
             ],
-            image: "/assets/img/external/unsplash1.jpg"
+            image: "/assets/img/service/service-development.png"
         },
         {
             id: '02',
@@ -46,7 +46,32 @@ export default async function ServicePage() {
                 { title: "SEO Optimization", href: "/services/seo-services" },
                 { title: "Digital Marketing", href: "/services/digital-marketing-services" }
             ],
-            image: "/assets/img/external/unsplash2.jpg"
+            image: "/assets/img/service/service-digital-marketing.png"
+        },
+        {
+            id: '03',
+            title: "AI Services",
+            desc: "AI-driven solutions that enhance content creation, automate workflows, and improve decision-making.",
+            subCapabilities: [
+                { title: "AI Strategy & Marketing", href: "/services/ai-strategy-marketing" },
+                { title: "AI Automation", href: "/services/ai-automation-services" },
+                { title: "AI Film Making & Video Production", href: "/services/ai-film-making-video-production" },
+                { title: "Motion Graphics" },
+                { title: "3D Animation" }
+            ],
+            image: "/assets/img/service/service-ai.png"
+        },
+        {
+            id: '04',
+            title: "Creative & Branding",
+            desc: "Creative design and brand systems that improve user experience, strengthen identity, and increase conversions.",
+            subCapabilities: [
+                { title: "Graphic Design & Branding", href: "/services/graphic-design-branding" },
+                { title: "Logo & Visual Identity" },
+                { title: "UI/UX Design", href: "/services/ui-ux-design" },
+                { title: "Brand Strategy" }
+            ],
+            image: "/assets/img/service/service-creative-branding.png"
         }
     ]
 
@@ -59,7 +84,9 @@ export default async function ServicePage() {
 
     const fallbackIndustries = [
         { name: "Enterprises", desc: "Scalable solutions built for complex systems and long-term growth.", icon: "fa-building" },
-        { name: "E-commerce", desc: "Performance-driven strategies to increase sales, conversions, and retention.", icon: "fa-shopping-cart" }
+        { name: "E-commerce", desc: "Performance-driven strategies to increase sales, conversions, and retention.", icon: "fa-shopping-cart" },
+        { name: "Healthcare", desc: "Secure, compliant digital platforms that improve patient experience and operations.", icon: "fa-heartbeat" },
+        { name: "FinTech", desc: "Reliable, high-performance products built for trust, speed, and scale.", icon: "fa-chart-line" }
     ]
 
     const fallbackStack = [

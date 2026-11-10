@@ -13,9 +13,6 @@ export default function Product1({ data }) {
                             <div className="about-product-thumb w-100" data-aos="zoom-in" data-aos-duration={2000}>
                                 <img src={data?.image ? urlForImage(data.image).url() : "/assets/img/element/about.png"} alt="img" className="w-100" />
                             </div>
-                            <div className="about-product-thumb w-100 mt-4" data-aos="zoom-in" data-aos-duration={2100}>
-                                <img src="/assets/img/element/image2.jpg" alt="Decorative image" className="w-100 rounded-4" />
-                            </div>
                         </div>
                         <div className="col-lg-6">
                             <div className="about-product-content ps-xxl-10">

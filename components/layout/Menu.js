@@ -1,11 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-// import { usePathname } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { useState, useEffect, useRef } from 'react'
 
 export default function Menu() {
-    // const pathname = usePathname()
+    const pathname = usePathname() || '/'
+    const isActive = (path) => path === '/' ? pathname === '/' : pathname.startsWith(path)
+    const cls = (path) => `linkss${isActive(path) ? ' active-link' : ''}`
     // const [currentMenuItem, setCurrentMenuItem] = useState("")
 
     // useEffect(() => {
@@ -82,7 +84,7 @@ export default function Menu() {
             <ul className="custom-nav d-lg-flex d-grid align-items-center gap-xxl-8 gap-xl-6 gap-lg-4 gap-md-2 gap-2 pt-lg-0 pt-5">
                 {/* <li className="menu-item position-relative"> */}
                 <li className="menu-item hover-this">
-                    <Link href="/" className='linkss'><span>Home</span></Link>
+                    <Link href="/" className={cls('/')}><span>Home</span></Link>
                 </li>
                 {/* <ul className="sub-menu px-lg-4 py-xxl-3 py-2" style={{ display: `${isAccordion == 1 ? "block" : "none"}` }}>
                         <li className="menu-link py-1">
@@ -101,7 +103,7 @@ export default function Menu() {
                 {/* </li> */}
                 {/* <li className="menu-item position-relative"> */}
                 <li className="menu-item hover-this">
-                    <Link href="/about" className='linkss'><span>About</span></Link>
+                    <Link href="/about" className={cls('/about')}><span>About</span></Link>
                 </li>
 
                 {/* <ul className="sub-menu px-lg-4 py-xxl-3 py-2" style={{ display: `${isAccordion == 2 ? "block" : "none"}` }}>
@@ -133,7 +135,7 @@ export default function Menu() {
                     <Link href="/portfolio" className='linkss'><span>Portfolio</span></Link>
                 </li> */}
                 <li className="menu-item hover-this">
-                    <Link href="/blogs/" className='linkss'><span>Blog</span></Link>
+                    <Link href="/blogs/" className={cls('/blog')}><span>Blog</span></Link>
                 </li>
                 {/* <ul className="sub-menu px-lg-4 py-xxl-3 py-2" style={{ display: `${isAccordion == 3 ? "block" : "none"}` }}>
                         <li className="menu-link py-1">
@@ -147,7 +149,7 @@ export default function Menu() {
                 {/* <li className="menu-item position-relative"> */}
                 <li className="menu-item mega-menu-parent position-relative">
                     <button className="mega-menu-trigger fw_500 white-clr cus-z1 no-arrow">
-                        <Link href="/services" className='linkss'><span>Services</span></Link>
+                        <Link href="/services" className={cls('/services')}><span>Services</span></Link>
                     </button>
 
                     {/* Mega Menu Content */}
@@ -181,7 +183,7 @@ export default function Menu() {
                                         ]
                                     },
                                     {
-                                        category: "Brand Design",
+                                        category: "Creative & Branding",
                                         titleHref: null,
                                         links: [
                                             { title: "Graphic Design & Branding", href: "/services/graphic-design-branding" },
@@ -213,10 +215,6 @@ export default function Menu() {
                         </div>
                     </div>
                 </li>
-
-                <li className="menu-item hover-this">
-                    <Link href="/contact" className='linkss'><span>Contact Us</span></Link>
-                </li>
                 <div className="custom-cursor" ref={cursorRef}></div>
             </ul>
 
@@ -244,6 +242,7 @@ export default function Menu() {
                     padding: 10px 20px;
                 }
 
+                .linkss.active-link { color: #e9fe49 !important; }
                 .linkss span {
                     display: inline-block;
                     pointer-events: none;
