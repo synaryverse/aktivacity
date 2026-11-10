@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef } from "react";
+import HeroTrustBar from "../elements/HeroTrustBar";
 
 export default function Hero1({ data }) {
     const videoRef = useRef(null);
@@ -37,8 +38,8 @@ export default function Hero1({ data }) {
                 {/* Hero Content */}
                 <div className="container hero-content-wrapper h-100 d-flex flex-column align-items-center justify-content-center text-center">
                     <div className="hero-content">
-                        <h1 className="hero-title mb-xxl-4 mb-4 " style={{ fontSize: "32px" }} dangerouslySetInnerHTML={{ __html: '<span class="theme-clr" style="font-size: inherit; line-height: inherit;">AI-Powered</span> Creative & Digital Agency' }} />
-                        <p className="hero-subtitle  text-white mb-xxl-5 mb-5 mx-auto" style={{ maxWidth: '800px', fontSize: '1rem' }}>
+                        <h1 className="hero-title mb-xxl-4 mb-4 " style={{ fontSize: "clamp(1.9rem, 3.1vw, 2.75rem)", fontWeight: 500 }} dangerouslySetInnerHTML={{ __html: '<span class="theme-clr" style="font-size: inherit; line-height: inherit;">AI-Powered</span> Creative & Digital Agency' }} />
+                        <p className="hero-subtitle  text-white mb-xxl-5 mb-5 mx-auto" style={{ maxWidth: '800px', fontSize: '1rem', fontWeight: 400 }}>
                             {data?.subtitle || 'We combine AI, creativity, and technology to help brands grow, scale, and stay ahead in a competitive market.'}                        </p>
                         <div className="d-flex justify-content-center mt-4" style={{ marginTop: '10px' }}>
                             <a href={data?.buttonLink || "/contact"} className="animated-btn">
@@ -50,6 +51,8 @@ export default function Hero1({ data }) {
                         </div>
                     </div>
                 </div>
+
+                <HeroTrustBar onMedia />
             </section>
 
             {/* SVG Filter for Blob Effect */}
@@ -98,12 +101,12 @@ export default function Hero1({ data }) {
                 .hero-content-wrapper {
                     position: relative;
                     z-index: 10;
-                    padding-top: 62vh;
+                    padding-top: 45vh;
                 }
 
                 .hero-title {
                     font-size: 4rem;
-                    font-weight: 700;
+                    font-weight: 500;
                     line-height: 1.2;
                     color: white;
                 }

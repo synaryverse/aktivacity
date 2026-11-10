@@ -16,7 +16,7 @@ import Footer4 from './footer/Footer4'
 import Header1 from "./header/Header1"
 import Header2 from './header/Header2'
 
-export default function Layout({ headerStyle, footerStyle, breadcrumbTitle, breadcrumbSubTitle, breadcrumbLabel, children }) {
+export default function Layout({ headerStyle, footerStyle, breadcrumbTitle, breadcrumbSubTitle, breadcrumbLabel, breadcrumbFullScreen, breadcrumbHero, footerCta, children }) {
     const [scroll, setScroll] = useState(0)
     // Moblile Menu
     const [isMobileMenu, setMobileMenu] = useState(false)
@@ -54,23 +54,19 @@ export default function Layout({ headerStyle, footerStyle, breadcrumbTitle, brea
     return (
         <>
             <div id="toper" />
-            {!headerStyle && <Header1 scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} isSidebar={isSidebar} handleSidebar={handleSidebar} isSearch={isSearch} handleSearch={handleSearch} />}
-            {headerStyle == 1 ? <Header1 scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} isSidebar={isSidebar} handleSidebar={handleSidebar} isSearch={isSearch} handleSearch={handleSearch} /> : null}
-            {headerStyle == 2 ? <Header2 scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} isSidebar={isSidebar} handleSidebar={handleSidebar} isSearch={isSearch} handleSearch={handleSearch} /> : null}
+            {/* one navbar for every page (same height/alignment as the Services page) */}
+            <Header2 scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} isSidebar={isSidebar} handleSidebar={handleSidebar} isSearch={isSearch} handleSearch={handleSearch} />
 
             <Search isSearch={isSearch} handleSearch={handleSearch} />
 
             <main className="main">
-                {breadcrumbTitle && <Breadcrumb breadcrumbTitle={breadcrumbTitle} breadcrumbSubTitle={breadcrumbSubTitle} breadcrumbLabel={breadcrumbLabel} />}
+                {breadcrumbTitle && <Breadcrumb breadcrumbTitle={breadcrumbTitle} breadcrumbSubTitle={breadcrumbSubTitle} breadcrumbLabel={breadcrumbLabel} fullScreen={breadcrumbFullScreen} hero={breadcrumbHero} />}
 
                 {children}
             </main>
 
-            {!footerStyle && < Footer3 />}
-            {Number(footerStyle) === 1 ? < Footer1 /> : null}
-            {Number(footerStyle) === 2 ? < Footer2 /> : null}
-            {Number(footerStyle) === 3 ? < Footer3 /> : null}
-            {Number(footerStyle) === 4 ? < Footer4 /> : null}
+            {/* one footer for every page (same as the Services page) */}
+            <Footer3 cta={footerCta} />
 
             <Sidebar isSidebar={isSidebar} handleSidebar={handleSidebar} />
 
@@ -130,7 +126,8 @@ function FloatingQuoteButton({ onClick }) {
     }
 
     return (
-        <button 
+        <button
+            className="floating-quote-btn"
             onClick={onClick}
             style={btnStyle}
             onMouseEnter={() => setIsHovered(true)}
@@ -145,7 +142,7 @@ function ContactModal({ isOpen, onClose }) {
     if (!isOpen) return null
 
     return (
-        <div className="quote-modal-overlay" onClick={onClose}>
+        <div className="quote-modal-overlay" data-lenis-prevent onClick={onClose}>
             <div className="quote-modal-content" onClick={e => e.stopPropagation()}>
                 <button className="quote-modal-close" onClick={onClose}>&times;</button>
                 <div className="quote-modal-header">
@@ -216,7 +213,7 @@ function ContactModal({ isOpen, onClose }) {
                 }
                 .quote-modal-header h3 {
                     font-size: 2rem;
-                    font-weight: 800;
+                    font-weight: 500;
                     margin-bottom: 5px;
                     color: #000;
                 }

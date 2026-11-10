@@ -1,0 +1,87 @@
+/* =========================================================
+   ScrollCrawl (components/elements/ScrollCrawl.js)
+   Pinned statement whose words sharpen as you scroll.
+   ========================================================= */
+
+/* the theme sets "section { overflow: hidden }", which would stop the sticky frame */
+.scx {
+    position: relative;
+    height: var(--scx-h, 260vh);
+    overflow: visible !important;
+    background: var(--surface, #000);
+}
+
+.scx-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 80px; /* clear the fixed header */
+    overflow: hidden;
+}
+
+.scx-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--ink, #fff) 45%, transparent);
+    margin: 0 0 40px;
+}
+
+.scx-text {
+    margin: 0;
+    max-width: 100%;
+    font-size: clamp(2.1rem, 5vw, 4.6rem) !important;
+    font-family: var(--manrope), var(--jakarta), sans-serif !important;
+    font-weight: 500 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.03em;
+    color: var(--ink, #fff);
+    text-transform: none;
+}
+
+/* the theme gives every <span> its own size/colour: words must follow the statement */
+.scx-text .scx-w {
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    transition: none;
+    will-change: filter, opacity, color;
+}
+
+[data-theme="light"] .scx-text .scx-w[data-a] {
+    background: linear-gradient(transparent 62%, var(--mark, transparent) 62%);
+}
+
+.scx-bar {
+    position: relative;
+    width: min(420px, 60vw);
+    height: 2px;
+    margin-top: 56px;
+    background: color-mix(in srgb, var(--ink, #fff) 12%, transparent);
+}
+
+.scx-bar span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background: #e9fe49;
+}
+
+[data-theme="light"] .scx-bar span { background: #110f0c; }
+
+/* reduced motion: no pin, text shown solid */
+.scx.is-static { height: auto; }
+.scx.is-static .scx-sticky { position: relative; height: auto; padding: 160px 0 100px; }
+.scx.is-static .scx-w[data-a] { color: #e9fe49; }
+[data-theme="light"] .scx.is-static .scx-w[data-a] { color: #110f0c; }
+.scx.is-static .scx-bar { display: none; }
+
+@media (max-width: 767px) {
+    .scx { height: min(var(--scx-h, 260vh), 200vh); }
+    .scx-label { margin-bottom: 28px; }
+    .scx-bar { margin-top: 36px; }
+}

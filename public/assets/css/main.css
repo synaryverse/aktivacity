@@ -527,8 +527,12 @@ footer {
     overflow: hidden;
 }
 
+html, body { scrollbar-width: none; -ms-overflow-style: none; }
+
 ::-webkit-scrollbar {
-    width: 4px;
+    display: none;
+    width: 0;
+    height: 0;
 }
 
 /* Track */
@@ -976,7 +980,14 @@ footer {
     width: 50px;
     min-width: 50px;
     height: 50px;
-    background: var(--bg1);
+    background: transparent !important;
+}
+
+@media (min-width: 992px) {
+    .header-section .header-grid {
+        display: grid !important;
+        grid-template-columns: 1fr auto 1fr;
+    }
 }
 
 @media (max-width: 991px) {
@@ -6232,7 +6243,7 @@ input.main-search-input::placeholder {
     max-width: 460px !important;
     width: 100% !important;
     position: relative !important;
-    box-shadow: 0 0 60px rgba(233, 254, 73, 0.08), 0 30px 80px rgba(0, 0, 0, 0.6) !important;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6) !important;
     animation: svcPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
 }
 
@@ -6421,3 +6432,35 @@ input.main-search-input::placeholder {
 
 
 
+
+.custom-nav .linkss.active-link,
+.custom-nav .linkss.active-link span {
+    color: #e9fe49 !important;
+}
+
+.header-section .main-navbar .custom-nav .menu-item a,
+.header-section .main-navbar .custom-nav .menu-item button,
+.header-section .main-navbar .custom-nav .linkss {
+    font-weight: 400 !important;
+}
+
+.header-section .touch-btn {
+    padding: 9px 18px !important;
+    font-size: 14px !important;
+    line-height: 1.2;
+}
+
+@media (min-width: 992px) {
+    /* tall hover area for the mega menu, without making the navbar tall */
+    .header-section .main-navbar .custom-nav > .menu-item {
+        padding-top: 45px !important;
+        padding-bottom: 45px !important;
+        margin-top: -45px !important;
+        margin-bottom: -45px !important;
+    }
+
+    .header-section.header-fixed.py-lg-0 {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+}

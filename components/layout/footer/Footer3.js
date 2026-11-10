@@ -4,39 +4,29 @@ import { FaInstagram, FaAward, FaStar } from "react-icons/fa";
 import { SiGoogle, SiTrustpilot } from "react-icons/si";
 
 
-export default function Footer3() {
+export default function Footer3({ cta }) {
     return (
         <>
             {/* ===== Ready to Build Smarter - About Conversion Section ===== */}
-            <section style={{
-                background: 'radial-gradient(circle at top, rgba(233, 254, 73, 0.15) 0%, #030303 70%)',
+            <section className="footer-cta-band" style={{
+                background: '#000',
                 padding: '80px 0',
                 position: 'relative',
                 overflow: 'hidden'
             }}>
-                {/* Atmospheric Glow */}
-                <div style={{
-                    position: 'absolute',
-                    top: 0, left: '50%',
-                    transform: 'translateX(-50%)',
-                    width: '100%', height: '100%',
-                    background: 'radial-gradient(ellipse at center, rgba(233, 254, 73, 0.1) 0%, transparent 60%)',
-                    zIndex: 0,
-                    pointerEvents: 'none'
-                }} />
                 <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-                    <div style={{
+                    <div className="footer-cta-card" style={{
                         background: '#fff',
                         width: '100%',
                         maxWidth: '1100px',
                         borderRadius: '40px',
                         padding: '60px 80px',
                         textAlign: 'center',
-                        margin: '0 auto',
-                        boxShadow: '0 50px 100px rgba(0,0,0,0.4)'
+                        margin: '0 auto'
                     }}>
-                        <h2 style={{ fontSize: '3.5rem', fontWeight: 900, color: '#000', marginBottom: '24px', lineHeight: 1.1 }}>
-                            Ready to Build Smarter?
+                        {/* medium weight like every other heading (Services page style) */}
+                        <h2 className="footer-cta-title" style={{ fontSize: 'clamp(2rem, 4.2vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', color: '#000', marginBottom: '24px', lineHeight: 1.15 }}>
+                            {cta?.heading || "Ready to Build Smarter?"}
                         </h2>
                         <p style={{ color: '#000', fontSize: '1.25rem', opacity: 0.75, marginBottom: '40px', maxWidth: '700px', margin: '0 auto 40px auto' }}>
                             Work with a team that understands how to connect AI, creativity, and technology for real business growth.
@@ -48,32 +38,30 @@ export default function Footer3() {
                                 color: '#000',
                                 border: 'none',
                                 borderRadius: '50px',
-                                padding: '16px 40px',
-                                fontSize: '1rem',
+                                padding: '10px 10px 10px 28px',
+                                fontSize: '0.85rem',
                                 fontWeight: 700,
                                 textTransform: 'uppercase',
-                                letterSpacing: '2px',
+                                letterSpacing: '1.5px',
                                 cursor: 'pointer',
                                 display: 'inline-flex',
                                 alignItems: 'center',
-                                gap: '16px',
-                                boxShadow: '0 10px 40px rgba(227, 255, 4, 0.6)',
+                                gap: '14px',
                                 transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)'
                             }}
-                            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-5px) scale(1.02)'; e.currentTarget.style.boxShadow = '0 15px 50px rgba(227, 255, 4, 0.8)'; }}
-                            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0) scale(1)'; e.currentTarget.style.boxShadow = '0 10px 40px rgba(227, 255, 4, 0.6)'; }}
+                            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-5px) scale(1.02)'; }}
+                            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0) scale(1)'; }}
                         >
-                            <span style={{ paddingTop: '2px', paddingLeft: '10px', color: 'black' }}>Start Your Partnership</span>
+                            <span style={{ paddingTop: '2px', paddingLeft: '0', color: 'black' }}>{cta?.buttonText || "Start Your Partnership"}</span>
                             <div style={{
-                                width: '45px', height: '45px',
+                                width: '34px', height: '34px',
                                 background: '#fff',
                                 borderRadius: '50%',
                                 display: 'flex',
                                 alignItems: 'center',
-                                justifyContent: 'center',
-                                boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
+                                justifyContent: 'center'
                             }}>
-                                <i className="far fa-calendar-alt" style={{ color: '#000', fontSize: '1.2rem' }} />
+                                <i className="far fa-calendar-alt" style={{ color: '#000', fontSize: '0.95rem' }} />
                             </div>
                         </button>
                     </div>
@@ -85,14 +73,15 @@ export default function Footer3() {
                 <div className="container">
                     <div className="footer-topversion-one pb-10">
                         <div className="footer-v3-titlewrap d-flex align-items-center gap-xxl-15 gap-xl-10 gap-md-8 gap-sm-5 gap-3 pb-xxl-15 pb-xl-10 pb-8">
-                            <span className="footer-v3-title" data-aos="zoom-in-right" data-aos-duration={1800}>
+                            {/* one line, scales with the screen: the theme's 85px line-height made a wrapped title overlap itself */}
+                            <span className="footer-v3-title" data-aos="zoom-in-right" data-aos-duration={1800} style={{ whiteSpace: 'nowrap', lineHeight: 1, fontSize: 'clamp(2.4rem, 9vw, 150px)' }}>
                                 Let’s talk!
                             </span>
                             <Link href="/contact">
                                 <img src="/assets/img/element/download.png" alt="arrow" data-aos="zoom-in" data-aos-duration={2000} className="lets-talk-logo" />
                             </Link>
                         </div>
-                        <div className="container">
+                        <div>
                             <div className="footer-topversion-one pt-20 pb-10">
                                 <div className="row gy-lg-0 gy-10 mt-xxl-5 mb-xxl-5 justify-content-sm-between justify-content-center">
                                     <div className="col-xxl-3 col-xl-3 col-lg-3 col-md-6 col-sm-6">
@@ -101,7 +90,7 @@ export default function Footer3() {
                                                 <img
                                                     src="/assets/img/logo/aktivacity.png"
                                                     alt="Aktivacity Logo"
-                                                    style={{ height: '180px', width: 'auto', marginTop: '-70px', marginLeft: '-50px' }}
+                                                    style={{ height: '180px', width: 'auto', marginTop: '-70px', marginLeft: '-55px' }}
                                                 />
                                             </Link>
                                             <p className="pra-clr mb-xxl-7 mb-6 " data-aos="zoom-in" data-aos-duration={1600} style={{ marginTop: '-80px' }}>
@@ -326,7 +315,7 @@ export default function Footer3() {
                                 </div>
                             </div>
                             <div className="footer-bottom-redesign pt-0 pb-4">
-                                <div className="container">
+                                <div>
                                     {/* Review Cards Row */}
                                     <div className="d-flex flex-wrap justify-content-center gap-4 mb-8" data-aos="fade-up" data-aos-duration={1000}>
                                         <a href="https://clutch.co/profile/aktivacity" target="_blank" rel="noopener noreferrer" className="review-card-modern" style={{ color: 'inherit', textDecoration: 'none' }}>

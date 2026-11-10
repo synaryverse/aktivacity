@@ -4,7 +4,7 @@ import { blogs } from "@/components/data/blogs"
 export default function Blog1({ data }) {
     return (
         <>
-            <section className="home-blog-version1 pb-space pt-space" style={{ paddingTop: '1px' }}>
+            <section className="home-blog-version1 pb-space pt-space" style={{ paddingTop: '110px' }}>
                 <div className="container zindex position-relative">
                     <div className="mb-xxl-15 mb-xl-12 mb-lg-10 mb-md-10 mb-sm-10 mb-9 d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-4">
                         <div className="pricing-title">

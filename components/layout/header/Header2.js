@@ -1,7 +1,10 @@
 import Link from "next/link"
 import Menu from "../Menu"
+import ThemeToggle from "../../elements/ThemeToggle"
 
 export default function Header2({ scroll, isMobileMenu, handleMobileMenu, isSidebar, handleSidebar, isSearch, handleSearch }) {
+    const logoH = scroll ? 110 : 125
+    const logoPad = (logoH - (scroll ? 76 : 84)) / 2
     return (
         <>
 
@@ -14,28 +17,28 @@ export default function Header2({ scroll, isMobileMenu, handleMobileMenu, isSide
                     border: 'none'
                 }}
             >
-                <div className="container-fluid">
-                    <div className="main-navbar">
+                <div className="container">
+                    <div className="main-navbar" style={{ height: 'auto' }}>
                         <nav className="navbar-custom">
                             {/* Match Header1 layout: simple left logo, center menu, right actions */}
-                            <div className="d-flex align-items-center justify-content-between px-lg-10" style={{ marginRight: '50px' }}>
+                            <div className="d-flex align-items-center justify-content-between header-grid">
                                 {/* Logo - Left */}
                                 <Link href="/" className="brand-logo d-flex align-items-center">
                                     <img
                                         className="navbar-logo"
                                         src="/assets/img/logo/aktivacity.png"
                                         alt="Aktivacity Logo"
-                                        style={{ height: '150px', width: 'auto', marginTop: '-25px', marginBottom: '-25px' }}
+                                        style={{ height: `${logoH}px`, width: 'auto', marginTop: `-${logoPad}px`, marginBottom: `-${logoPad}px`, marginLeft: `-${Math.round(logoH * 0.307)}px`, transition: 'all 0.3s ease' }}
                                     />
                                 </Link>
 
                                 {/* Desktop Menu - Center */}
-                                <div className="navbar-toggle-item d-none d-lg-block" style={{ marginLeft: '-50px' }}>
+                                <div className="navbar-toggle-item d-none d-lg-block">
                                     <Menu />
                                 </div>
 
                                 {/* Right Side: Phone & Toggles */}
-                                <div className="d-flex align-items-center gap-3">
+                                <div className="d-flex align-items-center gap-3 header-right" style={{ justifySelf: 'end' }}>
                                     <Link href="#" className="d-none d-xl-flex align-items-center header-ph gap-2">
                                         {/* <svg width={24} height={24} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <g clipPath="url(#clip0_6577_1298)">
@@ -55,7 +58,16 @@ export default function Header2({ scroll, isMobileMenu, handleMobileMenu, isSide
                                     </Link>
 
                                     <div className="d-flex align-items-center gap-3 ">
-                                        <div className="d-none d-lg-flex remove-click remove-clickbg-adding d-center m-auto rounded-circle " onClick={handleSidebar} style={{ background: 'rgba(255,255,255,0.1)', cursor:  'pointer'  }}>
+                                        <ThemeToggle className="d-none d-lg-grid" />
+                                        <div className="d-none d-lg-flex">
+                                            <Link href="/contact" className="d-flex align-items-center gap-2 touch-btn cmn-btn">
+                                                <span className="rot60">
+                                                    <i className="fas fa-arrow-up" />
+                                                </span>
+                                                Get In Touch
+                                            </Link>
+                                        </div>
+                                        <div className="d-none d-lg-flex remove-click remove-clickbg-adding d-center m-auto rounded-circle " onClick={handleSidebar} style={{ background: 'transparent', cursor: 'pointer' }}>
                                             <i className="fas fa-bars text-white" />
                                         </div>
                                         <button className={`navbar-toggle-btn d-block d-lg-none ${isMobileMenu ? "open" : ""}`} type="button" onClick={handleMobileMenu}>

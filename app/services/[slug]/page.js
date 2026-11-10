@@ -269,7 +269,7 @@ export default function DynamicServicePage({ params }) {
                     </div>
                 </section>
 
-                <section className="portfolio-spotlight-section py-xxl-20 py-15 bg-black position-relative overflow-hidden">
+                <section className="portfolio-spotlight-section csx-host py-xxl-20 py-15 bg-black position-relative">
                     <div className="container mt-20">
                         <div className="text-center mb-xxl-15 mb-xl-12 mb-10">
                             <div className="radius-btn text-uppercase cmn-border d-inline-flex radius100 py-2 px-4 theme-clr gap-3 mb-4">
@@ -377,7 +377,7 @@ export default function DynamicServicePage({ params }) {
 
             <style jsx global>{`
                 .services-hero-section { padding-top: 140px; padding-bottom: 60px; background: #000; }
-                .hero-main-box { background: #e9fe49; border-radius: 40px; padding: 70px 0; box-shadow: 0 30px 100px rgba(233, 254, 73, 0.15); border: 1px solid rgba(0, 0, 0, 0.05); margin: 0 auto; width: 92%; max-width: 1500px; position: relative; overflow: hidden; }
+                .hero-main-box { background: #e9fe49; border-radius: 40px; padding: 70px 0; box-shadow: none; border: 1px solid rgba(0, 0, 0, 0.05); margin: 0 auto; width: 92%; max-width: 1500px; position: relative; overflow: hidden; }
                 .noise-texture { position: absolute; inset: 0; background-image: url("https://grainy-gradients.vercel.app/noise.svg"); opacity: 0.1; pointer-events: none; z-index: 1; }
                 .black-clr { color: #000 !important; }
                 .hero-badge { background: rgba(0, 0, 0, 0.05); padding: 8px 18px; border-radius: 100px; border: 1px solid rgba(0, 0, 0, 0.08); }
@@ -408,7 +408,7 @@ export default function DynamicServicePage({ params }) {
                 .connect-card { background: rgba(255, 255, 255, 0.02); border: 1px solid #e9fe49; border-radius: 40px; }
                 .conversion-card { background: #fff; border-radius: 40px; }
                 .bg-theme { background-color: #e9fe49; }
-                .atmospheric-glow { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100%; height: 100%; background: radial-gradient(ellipse at center, rgba(233, 254, 73, 0.1) 0%, transparent 60%); pointer-events: none; z-index: 0; }
+                .atmospheric-glow { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100%; height: 100%; display: none; pointer-events: none; z-index: 0; }
             `}</style>
         </>
     )

@@ -1,0 +1,441 @@
+/* =========================================================
+   About page sections: Story, Compass (vision / mission / values), Culture
+   Same language as the homepage case-study cards: flat, square,
+   borderless panels, lime accents and hairline dividers.
+   Components: AboutStory.js, CompanyCompass.js, WorkplaceCulture.js
+   ========================================================= */
+
+.abx-story,
+.abx-compass,
+.abx-culture {
+    position: relative;
+    background: var(--surface, #000);
+    padding: 100px 0;
+}
+
+/* editorial label: short lime rule + uppercase text */
+.abx-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #e9fe49;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.abx-label::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: currentColor;
+}
+
+/* ---------- Story ---------- */
+.abx-visual {
+    position: relative;
+    padding: 0 0 60px 0;
+    max-width: 600px;
+}
+
+.abx-visual-main {
+    width: 84%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+}
+
+.abx-visual-inset {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 46%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    outline: 8px solid var(--surface, #000);
+}
+
+.abx-visual img,
+.abx-culture-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.abx-visual:hover .abx-visual-main img,
+.abx-culture-media:hover img { transform: scale(1.05); }
+
+.abx-chip {
+    position: absolute;
+    left: 0;
+    top: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px 6px 6px;
+    background: rgba(10, 10, 10, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.abx-chip i,
+.abx-culture-tag i {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    background: #e9fe49;
+    color: #000;
+    font-size: 12px;
+}
+
+.abx-copy p {
+    color: var(--ink-muted);
+    font-size: 17px;
+    line-height: 1.75;
+    margin-bottom: 18px;
+}
+
+.abx-copy p:last-child { margin-bottom: 0; }
+
+.abx-copy .abx-lead {
+    color: var(--ink);
+    font-size: 20px;
+    line-height: 1.6;
+    padding-left: 20px;
+    border-left: 2px solid #e9fe49;
+    margin-bottom: 24px;
+}
+
+/* ---------- shared soft card (theme-aware, rounded like the homepage) ---------- */
+.abx-card {
+    position: relative;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, background 0.4s ease;
+}
+
+.abx-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(233, 254, 73, 0.45);
+}
+
+.abx-card-ico {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(233, 254, 73, 0.12);
+    color: #e9fe49;
+    font-size: 19px;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.4s ease;
+}
+
+.abx-card:hover .abx-card-ico {
+    background: #e9fe49;
+    color: #000;
+    transform: rotate(-8deg);
+}
+
+/* ---------- Story: built differently ---------- */
+.abx-diff { margin-top: 100px; }
+
+.abx-diff-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.abx-diff-title { font-size: clamp(1.8rem, 3vw, 2.6rem) !important; }
+.abx-diff-head .about-sub { max-width: 420px !important; }
+
+.abx-diff-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.abx-diff-list .abx-card { padding: 36px 32px; }
+.abx-diff-list .abx-card-ico { margin-bottom: 28px; }
+
+.abx-diff-list h4 {
+    color: var(--ink) !important;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.abx-diff-list p {
+    color: var(--ink-muted);
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* ---------- Compass: vision & mission ---------- */
+.abx-head { margin-bottom: 64px; }
+
+.abx-vm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 110px;
+}
+
+.abx-vm-card { padding: 44px; }
+
+.abx-vm-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.abx-vm-card h3 {
+    color: var(--ink) !important;
+    font-size: clamp(24px, 2.2vw, 30px);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin: 0;
+}
+
+.abx-vm-card p {
+    color: var(--ink-muted);
+    font-size: 19px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ---------- Compass: core values ---------- */
+.abx-values-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 48px;
+}
+
+.abx-values-head .about-sub { max-width: 380px !important; }
+
+.abx-values {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--card-border);
+}
+
+.abx-value {
+    position: relative;
+    padding: 36px 28px 8px;
+}
+
+.abx-value + .abx-value { border-left: 1px solid var(--card-border); }
+
+/* lime line draws across the top on hover */
+.abx-value::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    height: 2px;
+    width: 0;
+    background: #e9fe49;
+    transition: width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.abx-value:hover::before { width: 100%; }
+
+.abx-value-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.abx-value-ico {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: rgba(233, 254, 73, 0.12);
+    color: #e9fe49;
+    font-size: 18px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.abx-value:hover .abx-value-ico { background: #e9fe49; color: #000; }
+
+.abx-value-num {
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.abx-value h4 {
+    color: var(--ink) !important;
+    font-size: 21px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.abx-value p {
+    color: var(--ink-muted);
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* ---------- Culture ---------- */
+.abx-culture-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--card-border);
+}
+
+.abx-culture-list li {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--card-border);
+    transition: padding 0.35s ease;
+}
+
+.abx-culture-list li:hover { padding-left: 10px; }
+
+.abx-culture-ico {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    background: rgba(233, 254, 73, 0.12);
+    color: #e9fe49;
+    font-size: 17px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.abx-culture-list li:hover .abx-culture-ico { background: #e9fe49; color: #000; }
+
+.abx-culture-list strong {
+    display: block;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.abx-culture-list small {
+    display: block;
+    color: var(--ink-muted);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.abx-culture-media {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+}
+
+.abx-culture-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.55));
+    pointer-events: none;
+}
+
+.abx-culture-media::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 64px;
+    height: 4px;
+    background: #e9fe49;
+    z-index: 2;
+}
+
+.abx-culture-tag {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px 6px 6px;
+    background: rgba(10, 10, 10, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ---------- light theme ---------- */
+[data-theme="light"] .abx-copy .abx-lead { border-left-color: #110f0c; }
+[data-theme="light"] .abx-card-ico,
+[data-theme="light"] .abx-value-ico,
+[data-theme="light"] .abx-culture-ico { background: #110f0c; color: #e9fe49; }
+[data-theme="light"] .abx-value::before { background: #110f0c; }
+[data-theme="light"] .abx-card:hover { border-color: #110f0c; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1199px) {
+    .abx-values { grid-template-columns: repeat(2, 1fr); }
+    .abx-value:nth-child(3) { border-left: 0; }
+    .abx-value:nth-child(n + 3) { border-top: 1px solid var(--card-border); }
+}
+
+@media (max-width: 991px) {
+    .abx-story,
+    .abx-compass,
+    .abx-culture { padding: 64px 0; }
+    .abx-visual { margin: 0 auto; }
+    .abx-diff { margin-top: 72px; }
+    .abx-diff-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .abx-diff-list { grid-template-columns: 1fr; gap: 16px; }
+    .abx-vm { grid-template-columns: 1fr; gap: 16px; margin-bottom: 72px; }
+    .abx-vm-card { padding: 32px; }
+    .abx-values-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .abx-head { margin-bottom: 44px; }
+}
+
+@media (max-width: 575px) {
+    .abx-visual { padding-bottom: 0; }
+    .abx-visual-main { width: 100%; }
+    .abx-chip { top: 14px; left: 14px; }
+    .abx-copy .abx-lead { font-size: 18px; }
+    .abx-vm-card,
+    .abx-diff-list .abx-card { padding: 26px 22px; }
+    .abx-vm-top { padding-bottom: 20px; margin-bottom: 20px; }
+    .abx-vm-card p { font-size: 16px; }
+    .abx-values { grid-template-columns: 1fr; }
+    .abx-value + .abx-value { border-left: 0; border-top: 1px solid var(--card-border); }
+    .abx-value { padding: 28px 4px 24px; }
+    .abx-value-top { margin-bottom: 24px; }
+    .abx-culture-tag { left: 12px; bottom: 12px; }
+}

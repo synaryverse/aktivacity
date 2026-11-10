@@ -3,6 +3,7 @@ import Blog1 from "@/components/sections/Blog1"
 import CaseStudy1 from "@/components/sections/CaseStudy1"
 import Hero1 from "@/components/sections/Hero1"
 import IntroSection from "@/components/sections/IntroSection"
+import SmoothScroll from "@/components/elements/SmoothScroll"
 import Product1 from "@/components/sections/Product1"
 import Service1 from "@/components/sections/Service1"
 import Team1 from "@/components/sections/Team1"
@@ -10,7 +11,6 @@ import HomeTestimonial from "@/components/sections/HomeTestimonial"
 // import TextSLider1 from "@/components/sections/TextSLider1"
 // import TextSLider2 from "@/components/sections/TextSLider2"
 import TextSLider3 from "@/components/sections/TextSLider3"
-import Watch1 from "@/components/sections/Watch1"
 import Faq1 from "@/components/sections/Faq1"
 import ContactCTA from "@/components/sections/ContactCTA"
 import AboutConversion from "@/components/sections/AboutConversion"
@@ -55,7 +55,8 @@ export default async function Home() {
     return (
         <>
             <Layout headerStyle={1} footerStyle={3}>
-                <div className="position-relative overflow-hidden">
+                <SmoothScroll />
+                <div className="position-relative" style={{ overflow: "clip" }}>
                     <div className="line-shape cus-z-1 first w-100 h-100 d-flex flex-wrap" />
 
                     {pageBuilder && pageBuilder.length > 0 && pageBuilder.some(b => ['heroBlock', 'introBlock', 'aboutBlock', 'serviceBlock', 'caseStudyBlock', 'testimonialBlock', 'teamBlock', 'blogBlock', 'faqBlock', 'videowatchBlock', 'contactCtaBlock'].includes(b._type)) ? (
@@ -71,7 +72,8 @@ export default async function Home() {
                                     case 'teamBlock': return <Team1 key={index} data={block} />
                                     case 'blogBlock': return <Blog1 key={index} data={block} />
                                     case 'faqBlock': return <Faq1 key={index} data={block} />
-                                    case 'videowatchBlock': return <Watch1 key={index} data={block} />
+                                    // video "watch" section removed from the homepage
+                                    case 'videowatchBlock': return null
                                     case 'contactCtaBlock': return <ContactCTA key={index} data={block} />
                                     default: return null
                                 }

@@ -1,15 +1,24 @@
 import Link from "next/link"
+import ServicesHero from "../elements/ServicesHero"
 
-export default function Breadcrumb({ breadcrumbTitle, breadcrumbSubTitle, breadcrumbLabel }) {
+export default function Breadcrumb({ breadcrumbTitle, breadcrumbSubTitle, breadcrumbLabel, fullScreen, hero }) {
+    if (hero) {
+        return (
+            <section className="sh-banner position-relative">
+                <ServicesHero title={breadcrumbTitle} subtitle={breadcrumbSubTitle} {...hero} />
+            </section>
+        )
+    }
     return (
         <>
 
-            <section className="breadcrumnd-banner position-relative">
-                <div className="container">
+            {fullScreen && <style>{`.bc-full .breadcrumnd{transition:border-color .3s ease}.bc-full .breadcrumnd:hover{border-color:#e9fe49 !important}.bc-full .breadcrumnd li,.bc-full .breadcrumnd a{transition:color .3s ease}.bc-full .breadcrumnd:hover li,.bc-full .breadcrumnd:hover a{color:#e9fe49 !important}`}</style>}
+            <section className={"breadcrumnd-banner position-relative" + (fullScreen ? " bc-full" : "")} style={fullScreen ? { minHeight: "100vh", paddingTop: "100px", paddingBottom: "60px", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center" } : undefined}>
+                <div className="container" style={fullScreen ? { width: "100%" } : undefined}>
                     <div className="row g-5 justify-content-center">
                         <div className="col-lg-10">
                             <div className="breadcrumnd-content text-center">
-                                <h1 className="white mb-xxl-10 mb-xl-8 mb-6" data-aos="zoom-in-left" data-aos-duration={1800} style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', lineHeight: '1.3' }} dangerouslySetInnerHTML={{ __html: breadcrumbTitle }}>
+                                <h1 className="white mb-xxl-10 mb-xl-8 mb-6" data-aos="zoom-in-left" data-aos-duration={1800} style={{ fontSize: fullScreen ? 'clamp(2.4rem, 5.5vw, 4.2rem)' : 'clamp(1.8rem, 4vw, 2.8rem)', lineHeight: fullScreen ? '1.25' : '1.3', fontWeight: fullScreen ? 500 : undefined }} dangerouslySetInnerHTML={{ __html: breadcrumbTitle }}>
                                 </h1>
                                 {breadcrumbSubTitle && (
                                     <p className="text-white fs-5 opacity-75 mb-xxl-10 mb-xl-8 mb-6 mx-auto" style={{ maxWidth: '800px' }} data-aos="fade-up" data-aos-duration={1900}>

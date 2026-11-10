@@ -5,7 +5,15 @@ import "/public/assets/css/nice-select.css";
 import "/public/assets/css/swiper.min.css";
 import "/public/assets/css/aos.css";
 import "/public/assets/css/main.css";
+import "/public/assets/css/theme-light.css";
+import "/public/assets/css/why-choose-us.css";
+import "/public/assets/css/case-study-stack.css";
+import "/public/assets/css/about-sections.css";
+import "/public/assets/css/scroll-crawl.css";
+import "/public/assets/css/preloader.css";
+import "/public/assets/css/buttons.css";
 import { Manrope, Plus_Jakarta_Sans } from "next/font/google";
+import InitialLoader from "@/components/elements/InitialLoader";
 
 const manrope = Manrope({
   weight: ["300", "400", "500", "600", "700"],
@@ -77,8 +85,13 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("aktivacity-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}`,
+          }}
+        />
         <meta name="google-site-verification" content="qg3q8Efm3UnoYGTVBquSsBQUy0tJYIzeehTjJnhwUsE" />
         <link
           rel="icon"
@@ -105,6 +118,8 @@ export default function RootLayout({ children }) {
         /> */}
 
 
+        {/* page loader: only on the first full load of the website, not on page changes */}
+        <InitialLoader />
         {children}
       </body>
     </html>

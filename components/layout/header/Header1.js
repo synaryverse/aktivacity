@@ -1,5 +1,6 @@
 import Link from "next/link"
 import Menu from "../Menu"
+import ThemeToggle from "../../elements/ThemeToggle"
 
 export default function Header1({ scroll, isMobileMenu, handleMobileMenu, isSidebar, handleSidebar, isSearch, handleSearch }) {
     return (
@@ -40,6 +41,7 @@ export default function Header1({ scroll, isMobileMenu, handleMobileMenu, isSide
                                 {/* Right Side: CTA & Toggle */}
                                 <div className="d-flex align-items-center ">
                                     {/* Desktop CTA */}
+                                    <ThemeToggle className="d-none d-lg-grid me-3" />
                                     <div className="d-none d-lg-flex">
                                         <Link href="/contact" className="d-flex align-items-center gap-2 touch-btn cmn-btn">
                                             <span className="rot60">
@@ -47,6 +49,11 @@ export default function Header1({ scroll, isMobileMenu, handleMobileMenu, isSide
                                             </span>
                                             Get In Touch
                                         </Link>
+                                    </div>
+
+                                    {/* Desktop menu icon (opens sidebar) */}
+                                    <div className="d-none d-lg-flex remove-click remove-clickbg-adding d-center rounded-circle ms-3" onClick={handleSidebar} style={{ background: 'transparent', cursor: 'pointer' }}>
+                                        <i className="fas fa-bars text-white" />
                                     </div>
 
                                     {/* Mobile Toggle Button */}
